@@ -117,7 +117,7 @@ namespace Toolbox
 
         // MARK: 冲突
 
-        /// 工具箱自己已经登记的快捷键里，有没有会和它同时触发的。
+        /// Penknife 自己已经登记的快捷键里，有没有会和它同时触发的。
         public KeyCombo Conflict(KeyCombo combo, KeyCombo excluding) =>
             entries.Values.Select(e => e.Combo).FirstOrDefault(c => !c.Equals(excluding) && c.Overlaps(combo));
 

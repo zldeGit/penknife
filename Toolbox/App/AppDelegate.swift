@@ -61,12 +61,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
 
     private func setUpStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        item.button?.image = NSImage(
-            systemSymbolName: "wrench.and.screwdriver.fill", accessibilityDescription: String(localized: "工具箱")
-        )
+        let icon = NSImage(resource: .menuBarIcon)
+        icon.accessibilityDescription = "Penknife"
+        item.button?.image = icon
 
         let menu = NSMenu()
-        menu.addItem(withTitle: String(localized: "打开工具箱…"), action: #selector(showMainWindow), keyEquivalent: "")
+        menu.addItem(withTitle: String(localized: "打开 Penknife…"), action: #selector(showMainWindow), keyEquivalent: "")
             .target = self
         menu.addItem(withTitle: String(localized: "截图"), action: #selector(startScreenshot), keyEquivalent: "")
             .target = self
@@ -91,7 +91,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         loginItem.target = self
         self.loginItem = loginItem
         menu.addItem(
-            withTitle: String(localized: "退出工具箱"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
+            withTitle: String(localized: "退出 Penknife"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
         )
         menu.delegate = self
         item.menu = menu
@@ -106,7 +106,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
         let appMenuItem = NSMenuItem()
         let appMenu = NSMenu()
         appMenu.addItem(
-            withTitle: String(localized: "退出工具箱"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
+            withTitle: String(localized: "退出 Penknife"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"
         )
         appMenuItem.submenu = appMenu
         mainMenu.addItem(appMenuItem)
@@ -180,16 +180,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                         self?.stores?.navigation.selection = .textAI
                         self?.showMainWindow()
                     } else {
-                        Toast.show("设置好了。工具箱在屏幕右上角的菜单栏里。", seconds: 3)
+                        Toast.show("设置好了。Penknife 在屏幕右上角的菜单栏里。", seconds: 3)
                     }
                 },
                 onSkip: { [weak self] in
                     self?.welcomeWindow?.close()
-                    Toast.show("想用的时候，点菜单栏里的工具箱图标。", seconds: 3)
+                    Toast.show("想用的时候，点菜单栏里的 Penknife 图标。", seconds: 3)
                 }
             )))
             window.styleMask = [.titled, .closable]
-            window.title = String(localized: "工具箱")
+            window.title = String(localized: "Penknife")
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.center()
@@ -219,7 +219,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWind
                 backing: .buffered,
                 defer: false
             )
-            window.title = String(localized: "工具箱")
+            window.title = String(localized: "Penknife")
             window.contentViewController = NSHostingController(
                 rootView: RootView(stores: stores)
             )

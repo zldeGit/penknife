@@ -1,10 +1,12 @@
+<img src="docs/images/icon.png" width="128" alt="Penknife">
+
 # Penknife
 
 [简体中文](README.md) | English
 
 A lightweight macOS menu bar toolkit that appears only when you press a hotkey. Written in Swift 6 with no third-party libraries.
 
-This is an early version (0.1.0). The app itself is currently named “Toolbox”.
+**[Download the latest version](https://github.com/zldeGit/penknife/releases/latest)** · Requires macOS 26 or later on Apple silicon
 
 ## Three things worth trying first
 
@@ -30,21 +32,29 @@ The images use demo data.
 
 ## All features
 
-| Tool | What it does |
-|---|---|
-| Screenshot | Freezes the screen when you press the hotkey and detects windows and areas inside them. Draw arrows and boxes, pixelate, pick colors, extract text, pin images to the screen, or ask AI about them |
-| Clipboard History | Remembers text and images you copy, with search, pinning and ⌘1–⌘9 to paste directly. Offers one-click conversion for timestamps, JSON, Base64, URL-encoded text and JWTs |
-| Window Management | Halves, maximize, center, shrink and center, move to the next display |
-| App Hotkeys | One hotkey per app: launch it, bring it to the front, or hide it if it’s already in front |
-| AI Assistant | Select text in any app and press a hotkey to translate, polish, explain or summarize it. Add your own commands |
-| Keyboard & Mouse | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, Option/Command swap in Windows App |
-| Prevent Sleep | Keeps your Mac awake on power, with separate options for lid open and closed, and an optional timer |
+| | Tool | What it does |
+|---|---|---|
+| <img src="docs/images/tool-screenshot.png" width="32" alt=""> | **Screenshot** | Freezes the screen when you press the hotkey and detects windows and areas inside them. Draw arrows and boxes, pixelate, pick colors, extract text, pin images to the screen, or ask AI about them |
+| <img src="docs/images/tool-clipboard.png" width="32" alt=""> | **Clipboard History** | Remembers text and images you copy, with search, pinning and ⌘1–⌘9 to paste directly. Offers one-click conversion for timestamps, JSON, Base64, URL-encoded text and JWTs |
+| <img src="docs/images/tool-windows.png" width="32" alt=""> | **Window Management** | Halves, maximize, center, shrink and center, move to the next display |
+| <img src="docs/images/tool-apps.png" width="32" alt=""> | **App Hotkeys** | One hotkey per app: launch it, bring it to the front, or hide it if it’s already in front |
+| <img src="docs/images/tool-ai.png" width="32" alt=""> | **AI Assistant** | Select text in any app and press a hotkey to translate, polish, explain or summarize it. Add your own commands |
+| <img src="docs/images/tool-input.png" width="32" alt=""> | **Keyboard & Mouse** | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, Option/Command swap in Windows App |
+| <img src="docs/images/tool-sleep.png" width="32" alt=""> | **Prevent Sleep** | Keeps your Mac awake on power, with separate options for lid open and closed, and an optional timer |
 
 Hotkeys can also be a three-finger tap on a trackpad, and can tell left and right modifier keys apart.
 
 ## Install
 
-There are no prebuilt downloads yet, so you need to build it yourself.
+1. Download `Penknife-<version>.zip` from the [releases page](https://github.com/zldeGit/penknife/releases/latest), unzip it, and drag `Penknife.app` into Applications.
+2. The first time you open it, macOS blocks it because it can’t verify the developer. The project has no paid Apple developer account, so the app isn’t notarized. Click Done.
+3. Open System Settings › Privacy & Security, scroll down to Penknife, click Open Anyway, and enter your password. You only need to do this once.
+
+The first time it opens, a setup guide suggests three hotkeys and explains the permissions. Nothing you copy is recorded until you click Get Started.
+
+To update, download the new version and replace the old one in Applications. Your settings are kept.
+
+### Build it yourself
 
 Requirements:
 
@@ -57,12 +67,10 @@ brew install xcodegen
 git clone https://github.com/zldeGit/penknife.git
 cd penknife
 make install
-open /Applications/Toolbox.app
+open /Applications/Penknife.app
 ```
 
-`make install` puts the app at `/Applications/Toolbox.app` and replaces any app already there with that name.
-
-The first time you open it, a setup guide suggests three hotkeys and explains the permissions. Nothing you copy is recorded until you click Get Started.
+`make install` puts the app at `/Applications/Penknife.app` and replaces any app already there with that name.
 
 Builds are ad-hoc signed by default, so no Apple developer account is needed. The downside is that macOS asks for permissions again after every rebuild. If you rebuild often, copy `Config/Signing.local.xcconfig.example` to `Config/Signing.local.xcconfig` and fill in your own team ID.
 
@@ -85,7 +93,7 @@ Each one is needed only for the features listed:
 
 - No analytics and no account. The app goes online only when you use an AI feature, and sends content only to the service you set up.
 - AI requests use the OpenAI format. You provide the address, model and API key. The key is stored in the macOS Keychain.
-- Clipboard history is stored unencrypted on your Mac in `~/Library/Application Support/Toolbox`. Content that password managers mark as private is skipped. You can pause recording or clear the history at any time.
+- Clipboard history is stored unencrypted on your Mac in `~/Library/Application Support/Toolbox` (an earlier name). Content that password managers mark as private is skipped. You can pause recording or clear the history at any time.
 
 ## Known limitations
 

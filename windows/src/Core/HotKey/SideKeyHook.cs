@@ -73,7 +73,7 @@ namespace Toolbox
             if (code >= 0)
             {
                 var info = (Native.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(l, typeof(Native.KBDLLHOOKSTRUCT));
-                // 工具箱自己替用户按的键不处理，免得转圈触发。
+                // Penknife 自己替用户按的键不处理，免得转圈触发。
                 if (info.dwExtraInfo != KeySender.Tag)
                 {
                     int message = (int)w;

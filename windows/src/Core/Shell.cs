@@ -5,7 +5,7 @@ using System.Windows.Controls;
 
 namespace Toolbox
 {
-    /// 工具箱里的一个工具。加新工具：写一个类实现它，再到 App/ToolboxApp.cs 的清单里加一行。
+    /// Penknife 里的一个工具。加新工具：写一个类实现它，再到 App/ToolboxApp.cs 的清单里加一行。
     public interface ITool : IDisposable
     {
         /// 固定的英文编号，用来跳转到它的设置页。

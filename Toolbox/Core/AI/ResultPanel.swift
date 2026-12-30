@@ -47,7 +47,7 @@ final class ResultPanel {
         panel.setFrame(NSRect(origin: Self.origin(near: anchor), size: Self.size), display: true)
         panel.onCancel = { [weak self] in self?.close() }
         // 让它接收按键，这样一出现就能按 Esc 关掉，也能直接选中里面的文字。
-        // 它不会把工具箱切成当前应用；关掉之后，按键回到用户原来的应用，所以"替换原文"仍然能贴回原处。
+        // 它不会把 Penknife 切成当前应用；关掉之后，按键回到用户原来的应用，所以"替换原文"仍然能贴回原处。
         panel.makeKeyAndOrderFront(nil)
         panel.orderFrontRegardless()
         Self.open.append(self)

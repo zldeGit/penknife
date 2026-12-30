@@ -47,7 +47,7 @@ namespace Toolbox
                 active = false;
                 HotKeyCenter.Shared.Resume();
                 Log.Info("录制快捷键启动失败：" + e.Message);
-                Toast.Show("没法开始录制，请重新打开工具箱再试。", 3);
+                Toast.Show("没法开始录制，请重新打开 Penknife 再试。", 3);
                 return;
             }
             Owner = owner;
@@ -72,7 +72,7 @@ namespace Toolbox
         private IntPtr Handle(int code, IntPtr w, IntPtr l)
         {
             var info = code >= 0 ? (Native.KBDLLHOOKSTRUCT)Marshal.PtrToStructure(l, typeof(Native.KBDLLHOOKSTRUCT)) : default;
-            // 工具箱不在最前面时不碰用户的按键。
+            // Penknife 不在最前面时不碰用户的按键。
             if (code < 0 || !active || info.dwExtraInfo == KeySender.Tag || !FrontWindow.IsOurs())
                 return Native.CallNextHookEx(hook, code, w, l);
 

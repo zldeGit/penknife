@@ -125,6 +125,7 @@ final class PowerHardware {
     }
 
     /// 这个状态和 powerd 共用，热插拔后需要重新写；关闭连接本身不会撤销。
+    /// 关之前先问 LidSwitch，系统自己需要它开着时不能关。
     func setLidOverride(_ enabled: Bool) throws {
         let port = IOPMFindPowerManagement(kIOMainPortDefault)
         guard port != 0 else { throw Failure(agentText("无法连接系统电源服务")) }
@@ -146,7 +147,7 @@ final class PowerHardware {
         if enabled, id == nil {
             var newID: IOPMAssertionID = 0
             let status = IOPMAssertionCreateWithName(type as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                                     agentText("Toolbox 保持唤醒") as CFString, &newID)
+                                                     agentText("Penknife 保持唤醒") as CFString, &newID)
             try check(status, agentText("无法保持唤醒"))
             id = newID
         } else if !enabled, let oldID = id {

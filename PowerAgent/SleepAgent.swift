@@ -1,6 +1,6 @@
 import Foundation
 
-/// 内嵌在工具箱里的用户级登录项。启动、异常退出后的重启和注销由 launchd 管理。
+/// 内嵌在 Penknife 里的用户级登录项。启动、异常退出后的重启和注销由 launchd 管理。
 @main @MainActor
 enum SleepAgent {
     static func main() {

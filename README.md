@@ -1,10 +1,12 @@
+<img src="docs/images/icon.png" width="128" alt="Penknife">
+
 # Penknife
 
 简体中文 | [English](README.en.md)
 
 一个轻量的 macOS 菜单栏工具合集，按快捷键时才出现。用 Swift 6 写成，不带任何第三方库。
 
-目前是早期版本（0.1.0）。应用里显示的名字是“工具箱”。
+**[下载最新版](https://github.com/zldeGit/penknife/releases/latest)** · 需要 macOS 26 或更新的版本、苹果芯片的 Mac
 
 ## 最值得一试的三件事
 
@@ -30,21 +32,29 @@
 
 ## 全部功能
 
-| 工具 | 能做什么 |
-|---|---|
-| 截图 | 按下快捷键就定格画面，自动框选窗口和窗口里的区域。可以画箭头、画方框、打码、取色、提取文字、贴在屏幕上，或发给 AI 提问 |
-| 剪贴板历史 | 记住复制过的文字和图片，可以搜索、置顶，按 ⌘1 到 ⌘9 直接粘贴。识别到时间戳、JSON、Base64、网址编码、JWT 时，旁边会出现转换按钮 |
-| 窗口管理 | 左右上下半屏、最大化、居中、缩小居中、移到下一块显示器 |
-| 快捷键打开应用 | 给任意应用设快捷键：没开就启动，开着就切到最前面，再按一次隐藏 |
-| AI 助手 | 在任何软件里选中文字，按快捷键翻译、润色、解释、总结。指令可以自己增删 |
-| 键盘与鼠标 | 触控板防误触、鼠标滚轮反向（触控板不变）、点击反馈、显示按键、在 Windows App 里互换 Option 和 Command |
-| 防止休眠 | 接电时保持唤醒，合盖、开盖可以分开设，可以定时结束 |
+| | 工具 | 能做什么 |
+|---|---|---|
+| <img src="docs/images/tool-screenshot.png" width="32" alt=""> | **截图** | 按下快捷键就定格画面，自动框选窗口和窗口里的区域。可以画箭头、画方框、打码、取色、提取文字、贴在屏幕上，或发给 AI 提问 |
+| <img src="docs/images/tool-clipboard.png" width="32" alt=""> | **剪贴板历史** | 记住复制过的文字和图片，可以搜索、置顶，按 ⌘1 到 ⌘9 直接粘贴。识别到时间戳、JSON、Base64、网址编码、JWT 时，旁边会出现转换按钮 |
+| <img src="docs/images/tool-windows.png" width="32" alt=""> | **窗口管理** | 左右上下半屏、最大化、居中、缩小居中、移到下一块显示器 |
+| <img src="docs/images/tool-apps.png" width="32" alt=""> | **快捷键打开应用** | 给任意应用设快捷键：没开就启动，开着就切到最前面，再按一次隐藏 |
+| <img src="docs/images/tool-ai.png" width="32" alt=""> | **AI 助手** | 在任何软件里选中文字，按快捷键翻译、润色、解释、总结。指令可以自己增删 |
+| <img src="docs/images/tool-input.png" width="32" alt=""> | **键盘与鼠标** | 触控板防误触、鼠标滚轮反向（触控板不变）、点击反馈、显示按键、在 Windows App 里互换 Option 和 Command |
+| <img src="docs/images/tool-sleep.png" width="32" alt=""> | **防止休眠** | 接电时保持唤醒，合盖、开盖可以分开设，可以定时结束 |
 
 快捷键除了键盘组合，还支持妙控板三指轻点，也能区分左右两侧的修饰键。
 
 ## 安装
 
-目前只提供源码，需要自己编译。
+1. 从[发布页](https://github.com/zldeGit/penknife/releases/latest)下载 `Penknife-版本号.zip`，解压后把 `Penknife.app` 拖进“应用程序”。
+2. 第一次打开会被系统拦住，提示无法验证开发者。这是因为项目没有购买苹果开发者账号，没经过苹果的公证。先点“完成”。
+3. 打开“系统设置 › 隐私与安全性”，往下找到 Penknife，点“仍要打开”，再输入电脑密码。只需要做一次。
+
+第一次打开时会出现引导页，推荐三个快捷键，并说明需要哪些授权。在你点“开始使用”之前，不会记录剪贴板。
+
+更新时下载新版，替换掉“应用程序”里的旧版就行，设置都会保留。
+
+### 自己编译
 
 需要：
 
@@ -57,12 +67,10 @@ brew install xcodegen
 git clone https://github.com/zldeGit/penknife.git
 cd penknife
 make install
-open /Applications/Toolbox.app
+open /Applications/Penknife.app
 ```
 
-`make install` 会把编译好的应用放到 `/Applications/Toolbox.app`，已经有同名应用时会替换它。
-
-第一次打开时会出现引导页，推荐三个快捷键，并说明需要哪些授权。在你点“开始使用”之前，不会记录剪贴板。
+`make install` 会把编译好的应用放到 `/Applications/Penknife.app`，已经有同名应用时会替换它。
 
 默认用临时签名，不需要苹果开发者账号。缺点是每次重新编译后，系统授权要重新给一遍。经常改代码的话，按 [Config/Signing.xcconfig](Config/Signing.xcconfig) 里的说明换成自己的证书。
 
@@ -85,7 +93,7 @@ open /Applications/Toolbox.app
 
 - 没有统计，没有账号。只有使用 AI 功能时才联网，内容只发给你自己填的那个服务。
 - AI 接口按 OpenAI 的格式调用，地址、模型、密钥都由你填。密钥存在系统钥匙串里。
-- 剪贴板历史存在本机的 `~/Library/Application Support/Toolbox`，没有加密。密码管理器声明不要记录的内容会跳过，也可以随时暂停或清空。
+- 剪贴板历史存在本机的 `~/Library/Application Support/Toolbox`（沿用早期的名字），没有加密。密码管理器声明不要记录的内容会跳过，也可以随时暂停或清空。
 
 ## 已知限制
 

@@ -4,7 +4,7 @@ import Observation
 import SwiftUI
 
 /// 按快捷键呼出的剪贴板历史列表：一个浮在其他应用上面的小窗口。
-/// 它能接收按键（打字搜索、上下选择、回车粘贴），但不会把工具箱切成当前应用，
+/// 它能接收按键（打字搜索、上下选择、回车粘贴），但不会把 Penknife 切成当前应用，
 /// 所以关掉之后，粘贴的内容还是落在用户原来正在用的那个应用里。
 @MainActor
 final class ClipboardPanel {

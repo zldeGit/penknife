@@ -83,7 +83,7 @@ private struct AskAIView: View {
             }
 
             if !isConfigured {
-                Label("还没有配置 AI 接口，请先到工具箱的“AI 助手”页填写。", systemImage: "exclamationmark.triangle.fill")
+                Label("还没有配置 AI 接口，请先到 Penknife 的“AI 助手”页填写。", systemImage: "exclamationmark.triangle.fill")
                     .font(.callout)
                     .foregroundStyle(.orange)
             }

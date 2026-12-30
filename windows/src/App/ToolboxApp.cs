@@ -30,7 +30,7 @@ namespace Toolbox
         {
             this.background = background;
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            // 界面代码里没接住的错误只记日志，不让整个工具箱退出，否则快捷键会全部失效。
+            // 界面代码里没接住的错误只记日志，不让整个 Penknife 退出，否则快捷键会全部失效。
             DispatcherUnhandledException += (s, e) =>
             {
                 Log.Info("界面出错：" + e.Exception);
@@ -45,12 +45,12 @@ namespace Toolbox
             SetWindowText(hub.Handle, WindowName);
             Shell.Window = HotKeyCenter.Shared.Window = hub.Handle;
             Shell.OpenPage = ShowMain;
-            // 工具箱以管理员身份运行时，这两条消息会被系统拦住，放行它们。
+            // Penknife 以管理员身份运行时，这两条消息会被系统拦住，放行它们。
             foreach (var m in new[] { taskbarCreated, (uint)ShowMessage, (uint)QuitMessage }) Native.ChangeWindowMessageFilterEx(hub.Handle, m, 1, IntPtr.Zero);
 
             var watch = Stopwatch.StartNew();
             Tools = CreateTools();
-            tray = new TrayIcon(hub.Handle, "工具箱");
+            tray = new TrayIcon(hub.Handle, "Penknife");
             Log.Info($"已启动，准备各个工具用了 {watch.ElapsedMilliseconds} 毫秒");
 
             // 第一次用、还什么都没设置时，直接把窗口打开。
@@ -125,7 +125,7 @@ namespace Toolbox
         private void ShowTrayMenu()
         {
             Theme.Load();
-            var items = new List<object> { Ui.Item("打开工具箱…", () => ShowMain(null)) };
+            var items = new List<object> { Ui.Item("打开 Penknife…", () => ShowMain(null)) };
             foreach (var tool in Tools)
             {
                 try { items.AddRange(tool.TrayItems()); }
@@ -133,7 +133,7 @@ namespace Toolbox
             }
             items.Add(new Separator());
             items.Add(Ui.Item("开机时启动", () => AutoStart.Enabled = !AutoStart.Enabled, AutoStart.Enabled));
-            items.Add(Ui.Item("退出工具箱", Quit));
+            items.Add(Ui.Item("退出 Penknife", Quit));
 
             var menu = Ui.Menu(items);
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Mouse;
@@ -215,8 +215,26 @@ namespace Toolbox
     /// 开机时自动启动，只对当前用户生效。
     public static class AutoStart
     {
-        private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", Name = "Toolbox";
+        private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", Name = "Penknife", OldName = "Toolbox";
         private static string Command => "\"" + Process.GetCurrentProcess().MainModule.FileName + "\" --background";
+
+        /// 早期叫“工具箱”，开机启动项登记的是旧名字和旧程序。发现它就换成现在的。
+        public static void MoveFromOldName()
+        {
+            try
+            {
+                using (var key = Registry.CurrentUser.OpenSubKey(RunKey, true))
+                {
+                    if (!(key?.GetValue(OldName) is string old) || old.IndexOf(@"\Programs\Toolbox\Toolbox.exe", StringComparison.OrdinalIgnoreCase) < 0) return;
+                    key.SetValue(Name, Command);
+                    key.DeleteValue(OldName, false);
+                }
+            }
+            catch (Exception e) when (e is UnauthorizedAccessException || e is System.Security.SecurityException)
+            {
+                Log.Info("更换旧的开机启动项失败：" + e.Message);
+            }
+        }
 
         public static bool Enabled
         {

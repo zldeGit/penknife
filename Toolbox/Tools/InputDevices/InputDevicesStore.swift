@@ -142,7 +142,7 @@ final class InputDevicesStore {
             stopGuard()
             guardIssue = String(localized: "角落保护已停止，请检查辅助功能权限后重新开启。")
         } else if trackpads.contains(where: { options.selectedIDs.contains($0.id) && !online.contains($0) }) {
-            guardIssue = String(localized: "部分所选触控板无法读取触点，请重新连接或重启工具箱。")
+            guardIssue = String(localized: "部分所选触控板无法读取触点，请重新连接或重启 Penknife。")
         } else if !options.alwaysProtect && guardTap?.timingAvailable != true {
             guardIssue = String(localized: "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。")
         }
@@ -210,7 +210,7 @@ final class InputDevicesStore {
             isShowingKeystrokes = true
             Toast.show("开始显示按键")
         } else {
-            Toast.show("显示按键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。", seconds: 5)
+            Toast.show("显示按键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。", seconds: 5)
             KeySender.promptForTrust()
         }
     }

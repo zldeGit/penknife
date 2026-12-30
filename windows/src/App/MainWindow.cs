@@ -23,7 +23,7 @@ namespace Toolbox
         {
             Theme.Load();
             this.tools = tools;
-            Title = "工具箱";
+            Title = "Penknife";
             FontFamily = Theme.Font;
             FontSize = 13;
             UseLayoutRounding = true;
@@ -31,7 +31,7 @@ namespace Toolbox
             MinHeight = 480;
             SetResourceReference(BackgroundProperty, "Window");
             SetResourceReference(ForegroundProperty, "Text");
-            using (var s = typeof(MainWindow).Assembly.GetManifestResourceStream("Toolbox.ico"))
+            using (var s = typeof(MainWindow).Assembly.GetManifestResourceStream("Penknife.ico"))
                 if (s != null) Icon = BitmapFrame.Create(s, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
 
             var saved = SettingsFile.Load(FileName).Dict();

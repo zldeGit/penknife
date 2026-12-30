@@ -22,7 +22,7 @@ final class ModifierSwapper {
     private var pendingRefresh: Task<Void, Never>?
     private var notifyPort: IONotificationPortRef?
     private var iterators: [io_iterator_t] = []
-    // 只记录本次连接中工具箱改过的接口。关闭开关或退出时还原这些接口原有的映射。
+    // 只记录本次连接中 Penknife 改过的接口。关闭开关或退出时还原这些接口原有的映射。
     private var originals: [UInt64: [[String: Int]]] = [:]
 
     var onKeyboardsChanged: () -> Void = {}

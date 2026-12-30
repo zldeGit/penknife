@@ -92,7 +92,7 @@ namespace Toolbox
             {
                 var warn = Ui.Row(4, Ui.Glyph(Glyphs.Warning, 13, "Warn"), Ui.Text(problem, 12, "Warn"));
                 warn.Margin = new Thickness(0, 0, 8, 0);
-                warn.ToolTip = problem == "已占用" ? "这组快捷键登记不上，多半被系统或别的软件占用了。其他几组不受影响。" : "区分左右修饰键的监听没有启动，请重新打开工具箱。";
+                warn.ToolTip = problem == "已占用" ? "这组快捷键登记不上，多半被系统或别的软件占用了。其他几组不受影响。" : "区分左右修饰键的监听没有启动，请重新打开 Penknife。";
                 row.Children.Add(warn);
             }
 

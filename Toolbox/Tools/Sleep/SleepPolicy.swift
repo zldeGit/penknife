@@ -74,11 +74,37 @@ struct SleepPlan: Codable, Equatable, Sendable {
     }
 }
 
-/// 只有控制进程写状态，工具箱只写计划。ended 对应已结束的那一次 startedAt。
+/// “合盖不睡”是整台电脑共用的一个开关，macOS 自己也用它：接着电源和外接显示器时，系统会把它打开，
+/// 这样合着盖子也能用外接显示器；拔掉其中一样时，系统再把它关上。
+///
+/// 系统只在自己的判断有变化时才去动这个开关。我们如果在它需要开着的时候关掉，它不会发现，电脑当场就睡。
+/// 所以撤掉防休眠时要先看是不是系统也需要它开着。
+struct LidSwitch: Equatable {
+    /// 是我们让它开着的，防休眠正在生效。
+    var armed = false
+    /// 防休眠已经撤掉，但系统这时也需要它开着，所以没关。等系统不需要了，由我们关上。
+    var handedOver = false
+
+    /// 下一步怎么做。set 为 true 打开，false 关上，nil 不碰；动作成功后再换成 next。
+    func step(wanted: Bool, sensors: SleepSensors) -> (set: Bool?, next: LidSwitch) {
+        if wanted { return (true, LidSwitch(armed: true)) }
+        guard armed || handedOver else { return (nil, self) }
+        return Self.systemNeedsIt(sensors) ? (nil, LidSwitch(handedOver: true)) : (false, LidSwitch())
+    }
+
+    /// 读不到显示器或供电情况时按“不需要”算：宁可多睡一次，也不能让电脑合着盖子在包里一直不睡。
+    static func systemNeedsIt(_ sensors: SleepSensors) -> Bool {
+        sensors.ac == true && sensors.external == true
+    }
+}
+
+/// 只有控制进程写状态，Penknife 只写计划。ended 对应已结束的那一次 startedAt。
 struct SleepReport: Codable, Equatable {
     var sensors = SleepSensors()
     var ended: Date?
     var armed = false
+    /// 见 LidSwitch.handedOver。旧版的状态文件里没有这一项，所以允许为空。
+    var lidHandedOver: Bool?
     var idleHeld = false
     var displayHeld = false
     var problem: String?
@@ -87,6 +113,12 @@ struct SleepReport: Codable, Equatable {
     var pid: Int32 = 0
     var appliedPlan: SleepPlan?
     var released: Bool { !armed && !idleHeld && !displayHeld }
+    /// 后台程序还有事没做完，不能撤掉。
+    var mustKeepRunning: Bool { !released || lidHandedOver == true }
+    var lid: LidSwitch {
+        get { LidSwitch(armed: armed, handedOver: lidHandedOver == true) }
+        set { armed = newValue.armed; lidHandedOver = newValue.handedOver ? true : nil }
+    }
 }
 
 enum SleepFiles {

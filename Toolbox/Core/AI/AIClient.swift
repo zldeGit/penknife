@@ -29,7 +29,7 @@ enum AIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured:
-            String(localized: "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。")
+            String(localized: "还没有配置 AI 接口。请打开 Penknife 的“AI 助手”页，填写接口地址、模型和密钥。")
         case .badURL(let url):
             String(localized: "接口地址不对：\(url)")
         case .http(let status, let body):

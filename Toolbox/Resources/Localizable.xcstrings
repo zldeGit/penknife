@@ -222,6 +222,39 @@
         }
       }
     },
+    "Penknife" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penknife"
+          }
+        }
+      }
+    },
+    "Penknife 保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penknife is keeping this Mac awake"
+          }
+        }
+      }
+    },
+    "Penknife 要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给 Penknife 授权。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Penknife opens this by pressing keys for you, so it needs to be allowed in Privacy & Security › Accessibility."
+          }
+        }
+      }
+    },
     "Scroll Reverser 还开着，两边同时反向会抵消，请先退出它。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -229,17 +262,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scroll Reverser is also running and the two cancel each other out. Quit it first."
-          }
-        }
-      }
-    },
-    "Toolbox 保持唤醒" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toolbox is keeping this Mac awake"
           }
         }
       }
@@ -272,13 +294,13 @@
         }
       }
     },
-    "“%@”需要“辅助功能”授权才能取到选中的文字。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+    "“%@”需要“辅助功能”授权才能取到选中的文字。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@” needs Accessibility access to read the selected text.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+            "value" : "“%@” needs Accessibility access to read the selected text.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility."
           }
         }
       }
@@ -921,13 +943,13 @@
         }
       }
     },
-    "区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱，再设置一次。" : {
+    "区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telling left and right modifier keys apart needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility, then set the hotkey again."
+            "value" : "Telling left and right modifier keys apart needs Accessibility access.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility, then set the hotkey again."
           }
         }
       }
@@ -1504,28 +1526,6 @@
         }
       }
     },
-    "工具箱" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toolbox"
-          }
-        }
-      }
-    },
-    "工具箱要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给工具箱授权。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Toolbox opens this by pressing keys for you, so it needs to be allowed in Privacy & Security › Accessibility."
-          }
-        }
-      }
-    },
     "左" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2098,13 +2098,13 @@
         }
       }
     },
-    "想用的时候，点菜单栏里的工具箱图标。" : {
+    "想用的时候，点菜单栏里的 Penknife 图标。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Click the Toolbox icon in the menu bar whenever you need it."
+            "value" : "Click the Penknife icon in the menu bar whenever you need it."
           }
         }
       }
@@ -2164,24 +2164,24 @@
         }
       }
     },
-    "截图要用，允许后需要重新打开工具箱" : {
+    "截图要用，允许后需要重新打开 Penknife" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For screenshots. Reopen Toolbox after allowing it."
+            "value" : "For screenshots. Reopen Penknife after allowing it."
           }
         }
       }
     },
-    "截图需要“屏幕录制”授权。\n请在 系统设置 › 隐私与安全性 › 屏幕录制 里打开工具箱，然后退出并重新打开工具箱。" : {
+    "截图需要“屏幕录制”授权。\n请在 系统设置 › 隐私与安全性 › 屏幕录制 里打开 Penknife，然后退出并重新打开 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Screenshots need Screen Recording access.\nTurn on Toolbox in System Settings › Privacy & Security › Screen & System Audio Recording, then quit and reopen Toolbox."
+            "value" : "Screenshots need Screen Recording access.\nTurn on Penknife in System Settings › Privacy & Security › Screen & System Audio Recording, then quit and reopen Penknife."
           }
         }
       }
@@ -2230,13 +2230,13 @@
         }
       }
     },
-    "打开工具箱…" : {
+    "打开 Penknife…" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Toolbox…"
+            "value" : "Open Penknife…"
           }
         }
       }
@@ -2417,13 +2417,13 @@
         }
       }
     },
-    "按下后，工具箱替你按 %@ 打开聚焦，再按 %@ 切到剪贴板历史；再按一次收起。" : {
+    "按下后，Penknife 替你按 %@ 打开聚焦，再按 %@ 切到剪贴板历史；再按一次收起。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox presses %1$@ to open Spotlight, then %2$@ to switch to clipboard history. Press again to close it."
+            "value" : "Penknife presses %1$@ to open Spotlight, then %2$@ to switch to clipboard history. Press again to close it."
           }
         }
       }
@@ -2802,13 +2802,13 @@
         }
       }
     },
-    "摆放窗口需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+    "摆放窗口需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Arranging windows needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+            "value" : "Arranging windows needs Accessibility access.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility."
           }
         }
       }
@@ -2912,24 +2912,24 @@
         }
       }
     },
-    "无法启动左右修饰键监听，已保留原设置。请重新打开工具箱再试。" : {
+    "无法启动左右修饰键监听，已保留原设置。请重新打开 Penknife 再试。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can’t tell left and right modifier keys apart. Your previous setting was kept. Reopen Toolbox and try again."
+            "value" : "Can’t tell left and right modifier keys apart. Your previous setting was kept. Reopen Penknife and try again."
           }
         }
       }
     },
-    "无法启动左右修饰键监听，请重新打开工具箱。" : {
+    "无法启动左右修饰键监听，请重新打开 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can’t tell left and right modifier keys apart. Reopen Toolbox."
+            "value" : "Can’t tell left and right modifier keys apart. Reopen Penknife."
           }
         }
       }
@@ -3011,13 +3011,13 @@
         }
       }
     },
-    "无法监听鼠标点击，请检查工具箱的辅助功能权限后再试。" : {
+    "无法监听鼠标点击，请检查 Penknife 的辅助功能权限后再试。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can’t detect mouse clicks. Check Toolbox’s Accessibility access and try again."
+            "value" : "Can’t detect mouse clicks. Check Penknife’s Accessibility access and try again."
           }
         }
       }
@@ -3088,13 +3088,13 @@
         }
       }
     },
-    "显示按键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+    "显示按键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Showing keystrokes needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+            "value" : "Showing keystrokes needs Accessibility access.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility."
           }
         }
       }
@@ -3275,13 +3275,13 @@
         }
       }
     },
-    "未授权。授权后要退出并重新打开工具箱才生效。" : {
+    "未授权。授权后要退出并重新打开 Penknife 才生效。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not allowed. Reopen Toolbox after allowing it."
+            "value" : "Not allowed. Reopen Penknife after allowing it."
           }
         }
       }
@@ -3484,13 +3484,13 @@
         }
       }
     },
-    "欢迎使用工具箱" : {
+    "欢迎使用 Penknife" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Toolbox"
+            "value" : "Welcome to Penknife"
           }
         }
       }
@@ -3825,13 +3825,13 @@
         }
       }
     },
-    "照常复制。工具箱会把复制过的文字和图片记下来，重启后还在。" : {
+    "照常复制。Penknife 会把复制过的文字和图片记下来，重启后还在。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy as usual. Toolbox keeps the text and images you copy, even after a restart."
+            "value" : "Copy as usual. Penknife keeps the text and images you copy, even after a restart."
           }
         }
       }
@@ -4287,13 +4287,13 @@
         }
       }
     },
-    "系统现在设的是始终拒绝，工具箱读不到你复制的内容，历史记不下来。" : {
+    "系统现在设的是始终拒绝，Penknife 读不到你复制的内容，历史记不下来。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS is set to always deny. Toolbox can’t read what you copy, so nothing is recorded."
+            "value" : "macOS is set to always deny. Penknife can’t read what you copy, so nothing is recorded."
           }
         }
       }
@@ -4612,7 +4612,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How long the AI thinks before answering. More thinking usually gives better answers but is slower and costs more. Available levels depend on the model. If a level isn’t accepted, Toolbox retries without it and tells you."
+            "value" : "How long the AI thinks before answering. More thinking usually gives better answers but is slower and costs more. Available levels depend on the model. If a level isn’t accepted, Penknife retries without it and tells you."
           }
         }
       }
@@ -4650,13 +4650,13 @@
         }
       }
     },
-    "设置好了。工具箱在屏幕右上角的菜单栏里。" : {
+    "设置好了。Penknife 在屏幕右上角的菜单栏里。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All set. Toolbox is in the menu bar at the top right."
+            "value" : "All set. Penknife is in the menu bar at the top right."
           }
         }
       }
@@ -4694,46 +4694,46 @@
         }
       }
     },
-    "请在 系统设置 › 隐私与安全性 里，找到管理“从其他应用粘贴”或“剪贴板”之类的那一项（确切名称以你的系统为准），把工具箱设成始终允许。工具箱要先读过一次剪贴板，才会出现在那个列表里。" : {
+    "请在 系统设置 › 隐私与安全性 里，找到管理“从其他应用粘贴”或“剪贴板”之类的那一项（确切名称以你的系统为准），把 Penknife 设成始终允许。Penknife 要先读过一次剪贴板，才会出现在那个列表里。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In System Settings › Privacy & Security, find the entry about pasting from other apps or the clipboard (the exact name depends on your macOS version) and set Toolbox to always allow. Toolbox appears in that list only after it has read the clipboard once."
+            "value" : "In System Settings › Privacy & Security, find the entry about pasting from other apps or the clipboard (the exact name depends on your macOS version) and set Penknife to always allow. Penknife appears in that list only after it has read the clipboard once."
           }
         }
       }
     },
-    "请在“登录项与扩展”里允许工具箱。" : {
+    "请在“登录项与扩展”里允许 Penknife 在后台运行。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Toolbox in Login Items & Extensions."
+            "value" : "Allow Penknife to run in the background in Login Items & Extensions."
           }
         }
       }
     },
-    "请在“登录项与扩展”里允许工具箱在后台运行。" : {
+    "请在“登录项与扩展”里允许 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Toolbox to run in the background in Login Items & Extensions."
+            "value" : "Allow Penknife in Login Items & Extensions."
           }
         }
       }
     },
-    "请在辅助功能里允许工具箱区分左右修饰键。" : {
+    "请在辅助功能里允许 Penknife 区分左右修饰键。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Allow Toolbox in Accessibility to tell left and right modifier keys apart."
+            "value" : "Allow Penknife in Accessibility to tell left and right modifier keys apart."
           }
         }
       }
@@ -4892,18 +4892,18 @@
         }
       }
     },
-    "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。" : {
+    "还没有配置 AI 接口。请打开 Penknife 的“AI 助手”页，填写接口地址、模型和密钥。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The AI service isn’t set up yet. Open Toolbox, go to AI Assistant, and fill in the address, model and API key."
+            "value" : "The AI service isn’t set up yet. Open Penknife, go to AI Assistant, and fill in the address, model and API key."
           }
         }
       }
     },
-    "还没有配置 AI 接口，请先到工具箱的“AI 助手”页填写。" : {
+    "还没有配置 AI 接口，请先到 Penknife 的“AI 助手”页填写。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -5035,24 +5035,24 @@
         }
       }
     },
-    "退出工具箱" : {
+    "退出 Penknife" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quit Toolbox"
+            "value" : "Quit Penknife"
           }
         }
       }
     },
-    "退出工具箱后规则仍然有效。关闭上方开关可停用后台工具。合盖运行时请保持通风。" : {
+    "退出 Penknife 后规则仍然有效。关闭上方开关可停用后台工具。合盖运行时请保持通风。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This keeps working after you quit Toolbox. Turn off the switch above to stop the background helper. Keep the Mac well ventilated when running with the lid closed."
+            "value" : "This keeps working after you quit Penknife. Turn off the switch above to stop the background helper. Keep the Mac well ventilated when running with the lid closed."
           }
         }
       }
@@ -5090,13 +5090,13 @@
         }
       }
     },
-    "部分所选触控板无法读取触点，请重新连接或重启工具箱。" : {
+    "部分所选触控板无法读取触点，请重新连接或重启 Penknife。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can’t read touches from some of the selected trackpads. Reconnect them or restart Toolbox."
+            "value" : "Can’t read touches from some of the selected trackpads. Reconnect them or restart Penknife."
           }
         }
       }

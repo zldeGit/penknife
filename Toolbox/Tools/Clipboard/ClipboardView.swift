@@ -58,7 +58,7 @@ struct ClipboardView: View {
                 }
 
                 Section("怎么用") {
-                    tip("1", "照常复制。工具箱会把复制过的文字和图片记下来，重启后还在。")
+                    tip("1", "照常复制。Penknife 会把复制过的文字和图片记下来，重启后还在。")
                     tip("2", "按呼出快捷键打开列表，默认选中最近的那条。打字可以搜索，↑↓ 选择，回车粘贴到你正在用的应用里。前九条可以按 ⌘1 到 ⌘9 直接粘贴。")
                     tip("3", "常用的内容可以按 ⌘P 置顶：置顶的排在最前面，清理旧记录时不会被删。不要的按 ⌘D 删除。")
                     tip("4", "复制了时间戳、挤在一行的 JSON、Base64、网址编码、JWT 这类内容时，那一条旁边会多出转换按钮，点一下得到转换结果。")
@@ -104,13 +104,13 @@ struct ClipboardView: View {
             VStack(alignment: .trailing, spacing: 6) {
                 Text(
                     store.readAccess == .alwaysDeny
-                        ? "系统现在设的是始终拒绝，工具箱读不到你复制的内容，历史记不下来。"
+                        ? "系统现在设的是始终拒绝，Penknife 读不到你复制的内容，历史记不下来。"
                         : "系统规定，程序自己去读剪贴板要先问你。不改的话，每次记录都可能被询问或被拒绝。"
                 )
                 .font(.callout)
                 .foregroundStyle(.orange)
                 .multilineTextAlignment(.trailing)
-                Text("请在 系统设置 › 隐私与安全性 里，找到管理“从其他应用粘贴”或“剪贴板”之类的那一项（确切名称以你的系统为准），把工具箱设成始终允许。工具箱要先读过一次剪贴板，才会出现在那个列表里。")
+                Text("请在 系统设置 › 隐私与安全性 里，找到管理“从其他应用粘贴”或“剪贴板”之类的那一项（确切名称以你的系统为准），把 Penknife 设成始终允许。Penknife 要先读过一次剪贴板，才会出现在那个列表里。")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.trailing)

@@ -2,7 +2,7 @@ import AppKit
 import Observation
 import ServiceManagement
 
-/// 工具箱写入计划。实际电源状态和执行结果由包内的用户登录项回报。
+/// Penknife 写入计划。实际电源状态和执行结果由包内的用户登录项回报。
 @Observable @MainActor
 final class SleepStore {
     private(set) var plan = SleepPlan()
@@ -14,6 +14,7 @@ final class SleepStore {
     private(set) var failure: String?
     @ObservationIgnored private let service = SMAppService.agent(plistName: SleepFiles.label + ".plist")
     @ObservationIgnored private let shortcutKey = "sleep.shortcut"
+    @ObservationIgnored private let pathKey = "sleep.registeredPath"
     @ObservationIgnored private var observer: NSObjectProtocol?
     @ObservationIgnored private var check: Task<Void, Never>?
     @ObservationIgnored private var cleanup: Task<Void, Never>?
@@ -33,7 +34,20 @@ final class SleepStore {
             MainActor.assumeIsolated { self?.refresh() }
         }
         refresh()
-        if enabled && !needsApproval { synchronize() }
+        guard enabled && !needsApproval else { return }
+        // 合着盖子又没接外接显示器时，电脑全靠后台程序撑着，一换就会睡着，留到下次打开再换。
+        let mustStayRunning = running && report.sensors.closed == true && !LidSwitch.systemNeedsIt(report.sensors)
+        if service.status == .enabled, !mustStayRunning,
+           UserDefaults.standard.string(forKey: pathKey) != Bundle.main.bundlePath {
+            // 应用改过名或挪过位置：系统登记的还是旧地方的后台程序，撤掉重新登记。
+            Task {
+                do { try await service.unregister() }
+                catch { Log.info("撤掉旧位置的防休眠登录项失败：\(error.localizedDescription)") }
+                synchronize()
+            }
+        } else {
+            synchronize()
+        }
     }
 
     var enabled: Bool { plan.isEnabled(at: Date(), ended: report.ended) }
@@ -56,7 +70,7 @@ final class SleepStore {
     var warning: String? {
         if let failure { return failure }
         if !enabled { return report.released ? nil : report.problem }
-        if needsApproval { return String(localized: "请在“登录项与扩展”里允许工具箱在后台运行。") }
+        if needsApproval { return String(localized: "请在“登录项与扩展”里允许 Penknife 在后台运行。") }
         return report.appliedPlan == plan ? report.problem : nil
     }
 
@@ -68,13 +82,13 @@ final class SleepStore {
         running = service.status == .enabled && report.pid > 0 && kill(report.pid, 0) == 0
         if running && report.appliedPlan == plan && failure == Self.timeout { failure = nil }
         if report.released && failure == Self.notReleased { failure = nil }
-        if !enabled, service.status == .enabled, report.released, cleanup == nil {
+        if !enabled, service.status == .enabled, !report.mustKeepRunning, cleanup == nil {
             // 临时任务合盖拔电后，留出 2 秒让后台完成睡眠复核。
             cleanup = Task { [weak self] in
                 try? await Task.sleep(for: .seconds(2.5))
                 guard let self, !Task.isCancelled else { return }
                 self.cleanup = nil
-                guard !self.enabled && self.report.released && self.service.status == .enabled else { return }
+                guard !self.enabled && !self.report.mustKeepRunning && self.service.status == .enabled else { return }
                 self.unregister()
             }
         }
@@ -134,6 +148,7 @@ final class SleepStore {
                 let status = service.status
                 if status == .notRegistered || status == .notFound {
                     try service.register()
+                    UserDefaults.standard.set(Bundle.main.bundlePath, forKey: pathKey)
                 }
                 refresh()
                 guard !needsApproval else { return }

@@ -2,7 +2,7 @@ import CoreGraphics
 import Darwin
 import Foundation
 
-/// 工具箱没有前台窗口时，系统通常不允许它改变指针可见性。
+/// Penknife 没有前台窗口时，系统通常不允许它改变指针可见性。
 /// 只在配对隐藏期间临时启用本进程连接的属性，不能改变别的应用的隐藏计数。
 private enum BackgroundCursor {
     typealias Connection = @convention(c) () -> Int32

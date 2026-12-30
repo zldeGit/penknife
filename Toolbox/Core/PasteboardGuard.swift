@@ -4,7 +4,7 @@ import ApplicationServices
 /// 标记"哪些剪贴板内容不该进历史记录"。剪贴板历史在记录前要先问这里。
 ///
 /// 两类内容要跳过：
-/// 1. 工具箱自己为了取选中的文字、替换原文而临时放进剪贴板的东西。
+/// 1. Penknife 自己为了取选中的文字、替换原文而临时放进剪贴板的东西。
 /// 2. 密码管理器这类软件放进去、并且声明了"别记录我"的东西。
 @MainActor
 enum PasteboardGuard {
@@ -24,7 +24,7 @@ enum PasteboardGuard {
     }
 
     /// 声明：这段内容是密钥之类的敏感信息，剪贴板历史里如果记了它，请删掉。
-    /// 用在保存 AI 密钥的时候：用户通常是先复制密钥、再粘贴进工具箱，复制的那一下已经被历史记下来了。
+    /// 用在保存 AI 密钥的时候：用户通常是先复制密钥、再粘贴进 Penknife，复制的那一下已经被历史记下来了。
     static func forget(_ secret: String) {
         guard !secret.isEmpty else { return }
         for handler in forgetHandlers {
@@ -32,10 +32,10 @@ enum PasteboardGuard {
         }
     }
 
-    /// 剪贴板每变一次，它的"变化次数"加一。这里记下工具箱自己造成的那几次。
+    /// 剪贴板每变一次，它的"变化次数"加一。这里记下 Penknife 自己造成的那几次。
     private static var ignoredChangeCounts: Set<Int> = []
 
-    /// 声明：剪贴板的这一次变化是工具箱自己造成的，历史记录不要管它。
+    /// 声明：剪贴板的这一次变化是 Penknife 自己造成的，历史记录不要管它。
     static func ignore(changeCount: Int) {
         ignoredChangeCounts.insert(changeCount)
         // 只需要记最近的几次，太旧的清掉。
@@ -56,7 +56,7 @@ enum PasteboardGuard {
 }
 
 /// 向别的应用询问界面信息（辅助功能接口）时最多等多久。
-/// 对方卡住不回话时，不能让工具箱跟着卡死（系统默认要等 6 秒）。
+/// 对方卡住不回话时，不能让 Penknife 跟着卡死（系统默认要等 6 秒）。
 @MainActor
 enum AccessibilityTimeout {
     private static var applied = false

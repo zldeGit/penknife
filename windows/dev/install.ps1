@@ -8,28 +8,37 @@ $root = Split-Path $PSScriptRoot
 & "$PSScriptRoot\compile.ps1"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
-$dir = "$env:LOCALAPPDATA\Programs\Toolbox"
-$exe = "$dir\Toolbox.exe"
-function Start-App([string]$arguments) {
-    if ($Remote) { & "$PSScriptRoot\insession.ps1" -Exe $exe -ArgLine $arguments -Task ToolboxInstall }
-    elseif ($arguments) { Start-Process $exe $arguments } else { Start-Process $exe }
+$dir = "$env:LOCALAPPDATA\Programs\Penknife"
+$exe = "$dir\Penknife.exe"
+# 早期叫“工具箱”，装在这里。装新版时让它退出，装好后删掉旧程序和旧的开始菜单图标，设置不动。
+$oldDir = "$env:LOCALAPPDATA\Programs\Toolbox"
+$oldExe = "$oldDir\Toolbox.exe"
+$menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs"
+function Start-App([string]$arguments, [string]$path = $script:exe) {
+    if ($Remote) { & "$PSScriptRoot\insession.ps1" -Exe $path -ArgLine $arguments -Task ToolboxInstall }
+    elseif ($arguments) { Start-Process $path $arguments } else { Start-Process $path }
 }
 # 只认安装目录里的这一份，不按名字找。
-function Get-Running { Get-Process Toolbox -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } }
+function Get-Running { Get-Process Penknife, Toolbox -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe -or $_.Path -eq $oldExe } }
 
 # 旧版以管理员身份运行时，普通权限的脚本看不到它的路径，也没法让它退出。
-if (Get-Process Toolbox -ErrorAction SilentlyContinue | Where-Object { !$_.Path }) { throw '有一个以管理员身份运行的工具箱，请先在托盘菜单里退出它，再重新安装。' }
+if (Get-Process Penknife, Toolbox -ErrorAction SilentlyContinue | Where-Object { !$_.Path }) { throw '有一个以管理员身份运行的 Penknife，请先在托盘菜单里退出它，再重新安装。' }
 if (Get-Running) {
-    Start-App '--quit'
+    Start-App '--quit' (Get-Running | Select-Object -First 1).Path
     for ($i = 0; $i -lt 50 -and (Get-Running); $i++) { Start-Sleep -Milliseconds 200 }
     if (Get-Running) { throw '旧版没有退出，请在托盘菜单里手动退出后再装。' }
 }
 New-Item -ItemType Directory -Force $dir | Out-Null
-Copy-Item "$root\build\Toolbox.exe" $exe -Force
-if ((Get-FileHash $exe).Hash -ne (Get-FileHash "$root\build\Toolbox.exe").Hash) { throw '安装的文件和编译出来的不一致。' }
+Copy-Item "$root\build\Penknife.exe" $exe -Force
+if ((Get-FileHash $exe).Hash -ne (Get-FileHash "$root\build\Penknife.exe").Hash) { throw '安装的文件和编译出来的不一致。' }
 
-$link = (New-Object -ComObject WScript.Shell).CreateShortcut("$env:APPDATA\Microsoft\Windows\Start Menu\Programs\工具箱.lnk")
-$link.TargetPath = $exe; $link.WorkingDirectory = $dir; $link.Description = '工具箱'; $link.Save()
+$link = (New-Object -ComObject WScript.Shell).CreateShortcut("$menu\Penknife.lnk")
+$link.TargetPath = $exe; $link.WorkingDirectory = $dir; $link.Description = 'Penknife'; $link.Save()
+
+if (Test-Path $oldExe) {
+    Remove-Item $oldExe, "$menu\工具箱.lnk" -ErrorAction SilentlyContinue
+    if (!(Get-ChildItem $oldDir -Force)) { Remove-Item $oldDir }
+}
 
 Start-App ''
 Start-Sleep 2

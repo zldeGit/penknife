@@ -30,7 +30,7 @@ enum SelectedText {
     }
 
     /// 用一段文字替换掉当前选中的部分：把文字放进剪贴板，替用户按 ⌘V，再把剪贴板恢复原样。
-    /// 调用前要保证原来的应用仍然在接收按键（工具箱自己的小窗口要先关掉）。
+    /// 调用前要保证原来的应用仍然在接收按键（Penknife 自己的小窗口要先关掉）。
     static func replace(with text: String) async {
         guard AXIsProcessTrusted() else { return }
         let pasteboard = NSPasteboard.general

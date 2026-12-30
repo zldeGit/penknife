@@ -1,16 +1,16 @@
-APP_NAME := Toolbox
+APP_NAME := Penknife
 BUILD_DIR := build
 APP := $(BUILD_DIR)/Build/Products/Release/$(APP_NAME).app
 INSTALL_DIR := /Applications
 INSTALLED_APP := $(INSTALL_DIR)/$(APP_NAME).app
 
-.PHONY: gen build test check-text run install clean
+.PHONY: gen build test check-text package run install clean
 
 # 根据 project.yml 生成 Xcode 工程文件
 gen:
 	xcodegen generate --quiet
 
-# 编译出 build/Build/Products/Release/Toolbox.app
+# 编译出 build/Build/Products/Release/Penknife.app
 build: gen
 	xcodebuild -project $(APP_NAME).xcodeproj -scheme $(APP_NAME) -configuration Release \
 		-derivedDataPath $(BUILD_DIR) -quiet build
@@ -29,11 +29,15 @@ test:
 check-text: build
 	python3 -I Tests/check-text.py $(BUILD_DIR)
 
+# 打包给别人下载的安装包，放在 build/release
+package: gen
+	Config/package.sh
+
 # 编译并启动
 run: build
 	open $(APP)
 
-# 安装前请先退出工具箱。确认安装副本完整后，只删除编译目录里的 .app，保留编译缓存。
+# 安装前请先退出 Penknife。确认安装副本完整后，只删除编译目录里的 .app，保留编译缓存。
 install: build
 	test -x "$(APP)/Contents/MacOS/$(APP_NAME)"
 	test ! "$(APP)" -ef "$(INSTALLED_APP)"

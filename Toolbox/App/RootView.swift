@@ -24,15 +24,16 @@ enum Tool: String, CaseIterable, Identifiable {
         }
     }
 
-    var systemImage: String {
+    /// 侧栏里的图标，和应用图标是同一套。
+    var icon: ImageResource {
         switch self {
-        case .appLauncher: "keyboard"
-        case .screenshot: "camera.viewfinder"
-        case .clipboard: "list.clipboard"
-        case .windowManager: "rectangle.split.2x1"
-        case .textAI: "sparkles"
-        case .inputDevices: "computermouse"
-        case .sleep: "cup.and.saucer"
+        case .appLauncher: .toolApps
+        case .screenshot: .toolScreenshot
+        case .clipboard: .toolClipboard
+        case .windowManager: .toolWindows
+        case .textAI: .toolAI
+        case .inputDevices: .toolInput
+        case .sleep: .toolSleep
         }
     }
 }
@@ -69,7 +70,12 @@ struct RootView: View {
         @Bindable var navigation = stores.navigation
         NavigationSplitView {
             List(Tool.allCases, selection: $navigation.selection) { tool in
-                Label(tool.title, systemImage: tool.systemImage).tag(tool)
+                Label {
+                    Text(tool.title)
+                } icon: {
+                    Image(tool.icon).resizable().frame(width: 20, height: 20)
+                }
+                .tag(tool)
             }
             .navigationSplitViewColumnWidth(min: 170, ideal: 190, max: 260)
             .safeAreaInset(edge: .bottom) {

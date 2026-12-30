@@ -1,6 +1,6 @@
-# 工具箱（Windows 版）
+# Penknife（Windows 版）
 
-和上一级目录里的 Mac 版功能对应。C# 写成，只用 Windows 11 自带的 .NET Framework 4.8.1，不装运行库，不带第三方组件，装好后只有一个 `Toolbox.exe`。
+和上一级目录里的 Mac 版功能对应。C# 写成，只用 Windows 11 自带的 .NET Framework 4.8.1，不装运行库，不带第三方组件，装好后只有一个 `Penknife.exe`。
 
 ## 编译和安装
 
@@ -10,7 +10,7 @@
 powershell -ExecutionPolicy Bypass -File dev\install.ps1
 ```
 
-它会编译、退出旧版、装到 `%LOCALAPPDATA%\Programs\Toolbox`，再重新打开。不需要管理员权限。
+它会编译、退出旧版、装到 `%LOCALAPPDATA%\Programs\Penknife`，再重新打开。不需要管理员权限。
 
 编译器用 Visual Studio 生成工具或 .NET SDK 里自带的那一份，有其中一个就行，不会下载东西。
 
@@ -45,6 +45,8 @@ SESSION=1 dev/check.sh all "" ""        # 放到已登录的桌面上跑（热�
 加一个新工具：在 `src/Tools` 下写一个实现 `ITool` 的类，再到 `src/App/ToolboxApp.cs` 的清单里加一行。
 
 ## 数据放在哪
+
+早期叫“工具箱”（Toolbox），数据的位置沿用旧名字，升级后设置不丢。
 
 | 内容 | 位置 |
 |---|---|

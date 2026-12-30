@@ -92,7 +92,7 @@ namespace Toolbox
                 case WindowMover.Outcome.NoWindow: Toast.Show("没有找到可以摆放的窗口"); break;
                 case WindowMover.Outcome.FullScreen: Toast.Show("这个窗口正处于全屏状态，先退出全屏再摆放"); break;
                 case WindowMover.Outcome.SingleDisplay: Toast.Show("现在只接了一块显示器"); break;
-                case WindowMover.Outcome.Elevated: Toast.Show("这个窗口以管理员身份运行，工具箱没有权限挪它", 3); break;
+                case WindowMover.Outcome.Elevated: Toast.Show("这个窗口以管理员身份运行，Penknife 没有权限挪它", 3); break;
                 case WindowMover.Outcome.NotResponding: Toast.Show("这个窗口没有响应，等它恢复后再摆放"); break;
                 case WindowMover.Outcome.Refused: Toast.Show("这个窗口不允许被移动"); break;
             }
@@ -109,7 +109,7 @@ namespace Toolbox
                 "动作作用在当前最前面的那个窗口上，窗口在哪块显示器，就在哪块显示器上摆。",
                 "摆放时会避开任务栏。",
                 "大小固定的窗口只会被挪动，不会被拉伸。",
-                "以管理员身份运行的窗口，系统不让工具箱挪动。",
+                "以管理员身份运行的窗口，系统不让 Penknife 挪动。",
                 "默认不预设任何快捷键，免得和你已经装的其他工具抢键。"));
 
         /// 一个外框代表屏幕，里面一块填充代表窗口。

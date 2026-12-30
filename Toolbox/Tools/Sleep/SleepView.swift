@@ -81,7 +81,7 @@ struct SleepView: View {
                         }
                     }
                 } footer: {
-                    Text("退出工具箱后规则仍然有效。关闭上方开关可停用后台工具。合盖运行时请保持通风。")
+                    Text("退出 Penknife 后规则仍然有效。关闭上方开关可停用后台工具。合盖运行时请保持通风。")
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

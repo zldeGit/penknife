@@ -23,7 +23,7 @@ final class SleepController {
             state.lastClosure = previous.lastClosure
             state.darkConfirmed = previous.darkConfirmed
             // 与普通电源断言不同，合盖标志可能在上个进程异常退出后留下。
-            state.armed = previous.armed
+            state.lid = previous.lid
         }
         state.pid = getpid()
         observer = DistributedNotificationCenter.default().addObserver(
@@ -84,11 +84,10 @@ final class SleepController {
             try hardware.setIdleHold(actions.preventIdle)
             state.idleHeld = actions.preventIdle
         }
-        if actions.armLid || state.armed {
-            apply(agentText("控制合盖睡眠")) {
-                try hardware.setLidOverride(actions.armLid)
-                state.armed = actions.armLid
-            }
+        let lid = state.lid.step(wanted: actions.armLid, sensors: sensors)
+        apply(agentText("控制合盖睡眠")) {
+            if let on = lid.set { try hardware.setLidOverride(on) }
+            state.lid = lid.next
         }
 
         if sensors.closed != true || sensors.ac != true {
@@ -133,7 +132,7 @@ final class SleepController {
             recheck = once(after: 1.2) { [weak self] in self?.update(verify: true) }
         }
         // 断电后清除控制失败要继续尝试，已恢复时不做周期性检查。
-        let needsRelease = (state.armed && !actions.armLid) || (state.idleHeld && !actions.preventIdle) ||
+        let needsRelease = state.lid != lid.next || (state.idleHeld && !actions.preventIdle) ||
             (state.displayHeld && !actions.keepDisplay)
         if needsRelease {
             if retry?.isValid != true {
@@ -169,10 +168,12 @@ final class SleepController {
         for timer in [deadline, recheck, retry, fallback] { timer?.invalidate() }
         try? hardware.setDisplayHold(false)
         try? hardware.setIdleHold(false)
-        for attempt in 1...3 where state.armed {
+        for attempt in 1...3 where state.lid != LidSwitch() {
             do {
-                try hardware.setLidOverride(false)
-                state.armed = false
+                let lid = state.lid.step(wanted: false, sensors: hardware.read())
+                if let on = lid.set { try hardware.setLidOverride(on) }
+                state.lid = lid.next
+                if lid.next.handedOver { break }
             } catch {
                 if attempt == 3 { state.problem = agentText("恢复合盖睡眠失败。\(error.localizedDescription)") }
             }

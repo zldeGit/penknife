@@ -24,7 +24,7 @@ final class TextAIStore {
     }
 
     private(set) var registrations: [UUID: HotKeyCenter.Registration] = [:]
-    /// 用户是否已经给工具箱“辅助功能”授权。取选中的文字、替换原文都要它。
+    /// 用户是否已经给 Penknife“辅助功能”授权。取选中的文字、替换原文都要它。
     private(set) var accessibilityGranted = false
     /// 正在测试连接。
     private(set) var isTesting = false
@@ -240,7 +240,7 @@ final class TextAIStore {
 
         guard KeySender.isTrusted else {
             Toast.show(
-                "“\(command.name)”需要“辅助功能”授权才能取到选中的文字。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。",
+                "“\(command.name)”需要“辅助功能”授权才能取到选中的文字。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。",
                 seconds: 5
             )
             KeySender.promptForTrust()
@@ -248,7 +248,7 @@ final class TextAIStore {
         }
         // 先看配置，没配好就不去取文字（取文字可能要替用户按一次 ⌘C，没必要白按）。
         guard settings.isConfigured else {
-            Toast.show("还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。", seconds: 5)
+            Toast.show("还没有配置 AI 接口。请打开 Penknife 的“AI 助手”页，填写接口地址、模型和密钥。", seconds: 5)
             return
         }
         guard !command.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

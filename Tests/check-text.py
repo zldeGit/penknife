@@ -14,9 +14,14 @@ catalog = json.loads((root / 'Toolbox/Resources/Localizable.xcstrings').read_tex
 files = glob.glob(f'{build}/Build/Intermediates.noindex/**/*.stringsdata', recursive=True)
 if not files: sys.exit('没有找到编译结果，请先运行 make build')
 
-used, lines = set(), {}
-for file in files:
+# 工程改过名时，编译目录里会留着旧的一份。同一个源文件只认最新的结果。
+newest = {}
+for file in sorted(files, key=lambda f: pathlib.Path(f).stat().st_mtime):
     data = json.loads(pathlib.Path(file).read_text())
+    newest[data['source']] = data
+
+used, lines = set(), {}
+for data in newest.values():
     name = pathlib.Path(data['source']).name
     if not any(root.glob(f'*/**/{name}')): continue  # 已删除的源文件留下的旧结果
     for entry in (e for table in data['tables'].values() for e in table):

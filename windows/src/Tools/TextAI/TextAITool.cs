@@ -41,7 +41,7 @@ namespace Toolbox
         internal Func<string, AIRequest, RECT?, IntPtr, Action> OpenPanel = (title, request, near, previous) =>
         {
             // 用户自己关掉的小窗口不该因为这里还记着就占着内存。
-            // 选中的是工具箱自己小窗口里的回答时，没有"原文"可以替换。
+            // 选中的是 Penknife 自己小窗口里的回答时，没有"原文"可以替换。
             Native.GetWindowThreadProcessId(previous, out uint pid);
             var weak = new WeakReference<ResultPanel>(AIRunner.Run(title, request, near, allowReplace: pid != FrontWindow.OwnPid, previous: previous));
             return () => { if (weak.TryGetTarget(out var panel)) panel.Close(); };
@@ -240,7 +240,7 @@ namespace Toolbox
                 if (disposed.IsCancellationRequested) return;
                 if (selection == null)
                 {
-                    if (FrontWindow.IsProtected(front)) Toast.Show("这个窗口以管理员身份运行，工具箱取不到里面选中的文字。", 3);
+                    if (FrontWindow.IsProtected(front)) Toast.Show("这个窗口以管理员身份运行，Penknife 取不到里面选中的文字。", 3);
                     else Toast.Show("没有选中文字");
                     return;
                 }

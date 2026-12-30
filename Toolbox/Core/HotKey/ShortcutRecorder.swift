@@ -3,7 +3,7 @@ import Carbon.HIToolbox
 import Observation
 import SwiftUI
 
-/// 录制快捷键：用户点了某个"录制"按钮后，把接下来在工具箱窗口里按下的第一组有效按键记下来。
+/// 录制快捷键：用户点了某个"录制"按钮后，把接下来在 Penknife 窗口里按下的第一组有效按键记下来。
 /// 各个工具共用这一个，所以同一时间只会有一处在录制。
 @MainActor
 @Observable
@@ -148,14 +148,14 @@ struct ShortcutRecorderButton: View {
                 if KeySender.isTrusted {
                     Text("未启用")
                         .foregroundStyle(.orange)
-                        .help("无法启动左右修饰键监听，请重新打开工具箱。")
+                        .help("无法启动左右修饰键监听，请重新打开 Penknife。")
                 } else {
                     Button("需授权") {
                         KeySender.promptForTrust()
                         KeySender.openAccessibilitySettings()
                     }
                     .buttonStyle(.link)
-                    .help("请在辅助功能里允许工具箱区分左右修饰键。")
+                    .help("请在辅助功能里允许 Penknife 区分左右修饰键。")
                 }
             }
             HStack(spacing: 0) {
@@ -298,10 +298,10 @@ struct ShortcutRecorderButton: View {
                 if !next.hasSideRestrictions {
                     Toast.show("这组快捷键已被系统或其他应用占用，已保留原设置。", seconds: 4)
                 } else if KeySender.isTrusted {
-                    Toast.show("无法启动左右修饰键监听，已保留原设置。请重新打开工具箱再试。", seconds: 4)
+                    Toast.show("无法启动左右修饰键监听，已保留原设置。请重新打开 Penknife 再试。", seconds: 4)
                 } else {
                     KeySender.promptForTrust()
-                    Toast.show("区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱，再设置一次。", seconds: 5)
+                    Toast.show("区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。", seconds: 5)
                 }
                 return
             }
@@ -310,7 +310,7 @@ struct ShortcutRecorderButton: View {
         if editor?.index == index { editor = SideEditor(index: index, draft: next) }
     }
 
-    /// 启动时就没登记上的绑定：是工具箱里另一项占着就说出是哪一项，否则是系统或其他应用。
+    /// 启动时就没登记上的绑定：是 Penknife 里另一项占着就说出是哪一项，否则是系统或其他应用。
     private func failureHint(for value: KeyCombo) -> LocalizedStringKey {
         if let owner = HotKeyCenter.shared.conflict(for: value, excluding: nil)?.owner {
             return "已用于“\(owner)”，请改掉其中一个。其他绑定仍可使用。"

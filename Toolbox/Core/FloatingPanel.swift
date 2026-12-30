@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// 浮在其他应用上面的小窗口，没有标题栏。
-/// 它出现和被点击时不会把工具箱切成当前应用，用户正在用的应用不受打扰，但它自己能接收按键。
+/// 它出现和被点击时不会把 Penknife 切成当前应用，用户正在用的应用不受打扰，但它自己能接收按键。
 final class FloatingPanel: NSPanel {
     init(contentRect: NSRect) {
         super.init(
@@ -16,7 +16,7 @@ final class FloatingPanel: NSPanel {
         hasShadow = true
         level = .floating
         isReleasedWhenClosed = false
-        // 工具箱平时不是当前应用。不关掉这一项，窗口一出现就会被系统自动藏起来。
+        // Penknife 平时不是当前应用。不关掉这一项，窗口一出现就会被系统自动藏起来。
         hidesOnDeactivate = false
         // 切换桌面、别的应用全屏时也跟着显示。
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]

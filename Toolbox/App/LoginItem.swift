@@ -1,7 +1,7 @@
 import Observation
 import ServiceManagement
 
-/// 开机（登录系统）时自动打开工具箱。默认关，由用户自己打开。
+/// 开机（登录系统）时自动打开 Penknife。默认关，由用户自己打开。
 /// 开关状态由系统保管，用户也能在“系统设置 › 登录项与扩展”里改，所以每次显示前都重新读一次。
 @MainActor
 @Observable
@@ -10,7 +10,19 @@ final class LoginItem {
 
     private(set) var isOn = false
 
-    private init() { refresh() }
+    private let pathKey = "loginItem.registeredPath"
+
+    private init() {
+        refresh()
+        // 应用改过名或挪过位置：系统登记的还是旧地方，撤掉重新登记。
+        if SMAppService.mainApp.status == .enabled,
+           UserDefaults.standard.string(forKey: pathKey) != Bundle.main.bundlePath {
+            Task {
+                try? await SMAppService.mainApp.unregister()
+                set(true)
+            }
+        }
+    }
 
     func refresh() {
         // 等用户批准时也算已打开，否则开关会自己弹回去，看起来像没点上。
@@ -22,6 +34,7 @@ final class LoginItem {
         do {
             if on {
                 try SMAppService.mainApp.register()
+                UserDefaults.standard.set(Bundle.main.bundlePath, forKey: pathKey)
             } else {
                 try SMAppService.mainApp.unregister()
             }
@@ -34,7 +47,7 @@ final class LoginItem {
         }
         refresh()
         if on, SMAppService.mainApp.status == .requiresApproval {
-            Toast.show("请在“登录项与扩展”里允许工具箱。", seconds: 4)
+            Toast.show("请在“登录项与扩展”里允许 Penknife。", seconds: 4)
             SMAppService.openSystemSettingsLoginItems()
         }
     }

@@ -8,7 +8,7 @@ final class WindowManagerStore {
     /// 每个动作设的快捷键；没设的动作不在里面。默认一个都不设，免得和用户已装的其他工具抢键。
     private(set) var combos: [WindowAction: ShortcutBindings] = [:]
     private(set) var registrations: [WindowAction: HotKeyCenter.Registration] = [:]
-    /// 用户是否已经给工具箱"辅助功能"授权。没有它挪不了别的应用的窗口。
+    /// 用户是否已经给 Penknife"辅助功能"授权。没有它挪不了别的应用的窗口。
     private(set) var accessibilityGranted = false
 
     @ObservationIgnored private let settingsURL: URL
@@ -89,7 +89,7 @@ final class WindowManagerStore {
         refreshPermission()
         guard accessibilityGranted else {
             Toast.show(
-                "摆放窗口需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。",
+                "摆放窗口需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife。",
                 seconds: 5
             )
             return

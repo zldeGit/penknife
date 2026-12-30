@@ -104,7 +104,7 @@ namespace Toolbox
                 Ui.Section(battery ? "接电时" : "开启后", ScopeNote + DurationNote, scope, screen,
                     Ui.Line("有效期", null, Ui.Choice(Durations.Select(v => new KeyValuePair<SleepDuration, string>(v, DurationTitle(v))), plan.Duration, v => Change(p => p.Duration = v))),
                     end),
-                Ui.Section(null, "规则在工具箱运行期间有效，退出工具箱就恢复系统设置。" + (plan.Scope == SleepScope.Open ? ""
+                Ui.Section(null, "规则在 Penknife 运行期间有效，退出 Penknife 就恢复系统设置。" + (plan.Scope == SleepScope.Open ? ""
                         : "合盖不休眠是靠临时修改电源计划里的合盖动作实现的，关闭、到期、拔电或退出时会自动改回。合盖运行时请保持通风。"),
                     Ui.Line("开关快捷键", null, new ShortcutEditor("防休眠开关", combo, () => registration, SetShortcut)), last));
         }

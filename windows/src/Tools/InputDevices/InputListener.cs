@@ -142,7 +142,7 @@ namespace Toolbox
             if (length > capacity || !RawPacket.TryRead(data, (int)length, out var packet)) return;
             packets++;
             if (packet.IsMouse) clicks.Handle(packet.Down, packet.Up);
-            // 工具箱自己替用户按的键（例如取选中文字时的 Ctrl + C）不显示。
+            // Penknife 自己替用户按的键（例如取选中文字时的 Ctrl + C）不显示。
             else if (packet.Extra != (uint)KeySender.Tag)
             {
                 // 后面还有没处理的消息时，系统的按键记录已经走到前面去了，不能拿来核对。

@@ -112,7 +112,7 @@ namespace Toolbox
             return IntPtr.Zero;
         }
 
-        /// 一次滚动，带着工具箱自己的标记，免得又被自己反过来。
+        /// 一次滚动，带着 Penknife 自己的标记，免得又被自己反过来。
         public static Native.INPUT Wheel(int delta, bool sideways) => new Native.INPUT
         {
             u = new Native.INPUTUNION

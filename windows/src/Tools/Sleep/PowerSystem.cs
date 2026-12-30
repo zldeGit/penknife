@@ -113,7 +113,7 @@ namespace Toolbox
             if (held[type] == on) return;
             if (request == IntPtr.Zero)
             {
-                var text = Marshal.StringToHGlobalUni("工具箱正在保持电脑唤醒");
+                var text = Marshal.StringToHGlobalUni("Penknife 正在保持电脑唤醒");
                 var reason = new REASON { Flags = 1, Text = text };
                 var h = PowerCreateRequest(ref reason);
                 int error = Marshal.GetLastWin32Error();

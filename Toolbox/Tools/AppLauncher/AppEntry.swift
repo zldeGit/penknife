@@ -1,6 +1,6 @@
 import AppKit
 
-/// 不是应用形式的系统功能。它们没有可以直接打开的入口，只能由工具箱替你按键来呼出。
+/// 不是应用形式的系统功能。它们没有可以直接打开的入口，只能由 Penknife 替你按键来呼出。
 /// 以后要加别的系统功能：在这里加一项，再在 AppLauncherStore 里写它要按哪些键。
 enum SystemFunction: String, Codable, CaseIterable, Sendable {
     /// 系统搜索框"聚焦"里的剪贴板历史。
@@ -8,7 +8,7 @@ enum SystemFunction: String, Codable, CaseIterable, Sendable {
 
     var name: String {
         switch self {
-        // 工具箱现在有自己的"剪贴板历史"工具，这里的名字写明是系统那一份，免得混淆。
+        // Penknife 现在有自己的"剪贴板历史"工具，这里的名字写明是系统那一份，免得混淆。
         case .clipboardHistory: String(localized: "系统的粘贴板历史（聚焦）")
         }
     }

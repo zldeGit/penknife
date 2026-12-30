@@ -181,7 +181,7 @@ namespace Toolbox
                     break;
                 case AppStep.Minimize:
                     if (AppWindows.Minimize(plan.Windows)) hidden[entry.Id] = plan.Windows;
-                    else Toast.Show($"“{entry.Name}”是以管理员身份运行的，系统不允许工具箱收起它。", 3);
+                    else Toast.Show($"“{entry.Name}”是以管理员身份运行的，系统不允许 Penknife 收起它。", 3);
                     break;
             }
         }

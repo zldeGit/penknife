@@ -99,7 +99,7 @@ struct AppLauncherView: View {
         }
         guard store.accessibilityGranted else {
             return SystemHint(
-                text: "工具箱要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给工具箱授权。",
+                text: "Penknife 要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给 Penknife 授权。",
                 isWarning: true,
                 buttonTitle: "去授权",
                 action: {
@@ -110,7 +110,7 @@ struct AppLauncherView: View {
         }
         let second = AppLauncherStore.clipboardKeyInSpotlight.displayString
         return SystemHint(
-            text: "按下后，工具箱替你按 \(spotlight.displayString) 打开聚焦，再按 \(second) 切到剪贴板历史；再按一次收起。",
+            text: "按下后，Penknife 替你按 \(spotlight.displayString) 打开聚焦，再按 \(second) 切到剪贴板历史；再按一次收起。",
             isWarning: false,
             buttonTitle: nil,
             action: {}

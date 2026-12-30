@@ -1,5 +1,5 @@
-# 工程定义。改完这个文件后运行 `make gen` 重新生成 Toolbox.xcodeproj。
-name: Toolbox
+# 工程定义。改完这个文件后运行 `make gen` 重新生成 Penknife.xcodeproj。
+name: Penknife
 options:
   bundleIdPrefix: com.local
   deploymentTarget:
@@ -13,7 +13,7 @@ configFiles:
   Debug: Config/Signing.xcconfig
   Release: Config/Signing.xcconfig
 targets:
-  Toolbox:
+  Penknife:
     type: application
     platform: macOS
     sources:
@@ -32,8 +32,9 @@ targets:
           subpath: Contents/Helpers
     settings:
       base:
+        # 早期叫“工具箱”（Toolbox）。编号和数据文件夹名沿用不改，改了会丢授权、密钥和设置。
         PRODUCT_BUNDLE_IDENTIFIER: com.local.toolbox
-        PRODUCT_NAME: Toolbox
+        PRODUCT_NAME: Penknife
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "6.0"
@@ -44,9 +45,10 @@ targets:
         ENABLE_HARDENED_RUNTIME: NO
         # Info.plist 由编译时自动生成，不单独维护文件。
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Toolbox
+        INFOPLIST_KEY_CFBundleDisplayName: Penknife
         # 只在菜单栏显示图标，不占程序坞位置。
         INFOPLIST_KEY_LSUIElement: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
   ToolboxSleep:
     type: tool

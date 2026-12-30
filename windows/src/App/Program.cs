@@ -4,8 +4,8 @@ using System.Runtime.InteropServices;
 using System.Threading;
 
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly: System.Reflection.AssemblyTitle("工具箱")]
-[assembly: System.Reflection.AssemblyProduct("工具箱")]
+[assembly: System.Reflection.AssemblyTitle("Penknife")]
+[assembly: System.Reflection.AssemblyProduct("Penknife")]
 [assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
 
 namespace Toolbox
@@ -18,6 +18,7 @@ namespace Toolbox
         [STAThread]
         public static int Main(string[] args)
         {
+            // 这几个内部名字沿用早期的，新旧两版才认得出对方，不会同时运行两份。
             using (var only = new Mutex(true, "Local\\Toolbox.SingleInstance", out bool isFirst))
             {
                 bool quit = args.Contains("--quit");
@@ -31,6 +32,7 @@ namespace Toolbox
                     return 0;
                 }
                 AppDomain.CurrentDomain.UnhandledException += (s, e) => Log.Info("程序崩溃：" + e.ExceptionObject);
+                AutoStart.MoveFromOldName();
                 new ToolboxApp(args.Contains("--background")).Run();
                 return 0;
             }

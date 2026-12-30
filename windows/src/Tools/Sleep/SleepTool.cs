@@ -7,7 +7,7 @@ using System.Windows.Threading;
 namespace Toolbox
 {
     /// 防止休眠。只在系统通知、规则变化和一次性定时器时工作，平时没有任何开销。
-    /// 工具箱开着就有效，退出就恢复。界面在 SleepPage.cs。
+    /// Penknife 开着就有效，退出就恢复。界面在 SleepPage.cs。
     public sealed partial class SleepTool : ITool
     {
         private const string FileName = "sleep.json";
@@ -161,7 +161,7 @@ namespace Toolbox
             Apply("控制屏幕常亮", () => { power.Hold(true, actions.KeepDisplay); done.KeepDisplay = actions.KeepDisplay; });
             Apply("控制空闲休眠", () => { power.Hold(false, actions.PreventIdle); done.PreventIdle = actions.PreventIdle; });
             if (power.HasLid) Apply("控制合盖休眠", () => { lid.Set(actions.ArmLid); done.ArmLid = actions.ArmLid; });
-            if (lid.UserChanged) problem = "电源计划里的合盖动作被改成了别的，合盖时会按新的设置来。点“重试”可以重新由工具箱接管。";
+            if (lid.UserChanged) problem = "电源计划里的合盖动作被改成了别的，合盖时会按新的设置来。点“重试”可以重新由 Penknife 接管。";
 
             if (sensors.Closed == true && done.ArmLid)
             {
@@ -254,7 +254,7 @@ namespace Toolbox
         private void Commit()
         {
             Listen();
-            if (!Save()) failure = "设置没能保存，重启工具箱后会丢失。";
+            if (!Save()) failure = "设置没能保存，重启 Penknife 后会丢失。";
             Update(byUser: true);
         }
 

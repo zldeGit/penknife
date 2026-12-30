@@ -17,10 +17,10 @@ brew install xcodegen
 make build     # 编译
 make test      # 运行全部测试
 make check-text  # 编译，并检查界面文字有没有漏写英文
-make install   # 安装到 /Applications，安装前请先退出正在运行的工具箱
+make install   # 安装到 /Applications，安装前请先退出正在运行的 Penknife
 ```
 
-`Toolbox.xcodeproj` 由 `project.yml` 生成，不要直接改它。
+`Penknife.xcodeproj` 由 `project.yml` 生成，不要直接改它。
 
 测试只在进程内模拟，不会发送真实按键，也不会请求 AI。
 
@@ -30,7 +30,7 @@ Windows 版的编译和测试方法见 [windows/README.md](windows/README.md)。
 
 | 位置 | 内容 |
 |---|---|
-| `Toolbox/App` | 外壳：菜单栏图标、主窗口 |
+| `Toolbox/App`（`Toolbox` 是早期的名字） | 外壳：菜单栏图标、主窗口 |
 | `Toolbox/Core` | 公共部分：快捷键、悬浮窗、AI 接口、日志 |
 | `Toolbox/Tools` | 每个工具一个目录 |
 | `PowerAgent` | 防止休眠用的后台小程序 |

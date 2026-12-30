@@ -10,7 +10,7 @@ namespace Toolbox
 {
     /// 读写系统剪贴板。
     ///
-    /// 剪贴板每变一次，系统给的序号加一。工具箱自己造成的变化记下序号，剪贴板历史见到就跳过。
+    /// 剪贴板每变一次，系统给的序号加一。Penknife 自己造成的变化记下序号，剪贴板历史见到就跳过。
     public static class SystemClipboard
     {
         public const uint UnicodeText = 13, Dib = 8, DibV5 = 17, Files = 15;
@@ -42,7 +42,7 @@ namespace Toolbox
 
         private static volatile int quiet;
 
-        /// 工具箱替用户按复制、粘贴的这一小段时间里，剪贴板的变化都不记。
+        /// Penknife 替用户按复制、粘贴的这一小段时间里，剪贴板的变化都不记。
         public static void BeginQuiet() => quiet++;
 
         /// 变化的通知会晚一点才到，所以多等一会儿再恢复记录。
@@ -113,7 +113,7 @@ namespace Toolbox
             return false;
         }
 
-        /// owner 必须是工具箱自己的窗口，否则清空后写不进去。
+        /// owner 必须是 Penknife 自己的窗口，否则清空后写不进去。
         private static bool Write(Action put, bool ignore)
         {
             if (!Open(Shell.Window)) return false;
@@ -127,7 +127,7 @@ namespace Toolbox
             return true;
         }
 
-        /// ignore：不让工具箱的剪贴板历史记它。isTemporary：同时告诉系统和别的剪贴板工具也别记。
+        /// ignore：不让 Penknife 的剪贴板历史记它。isTemporary：同时告诉系统和别的剪贴板工具也别记。
         public static bool SetText(string text, bool ignore = false, bool isTemporary = false) => Write(() =>
         {
             Put(UnicodeText, Encoding.Unicode.GetBytes(text + "\0"));

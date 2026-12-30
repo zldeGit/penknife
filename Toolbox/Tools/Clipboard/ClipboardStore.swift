@@ -15,9 +15,9 @@ final class ClipboardStore {
     private(set) var registration: HotKeyCenter.Registration?
     /// 暂停记录。暂停时不看剪贴板，已有的历史照常能用。
     private(set) var isPaused = false
-    /// 系统是否允许工具箱随时读剪贴板。
+    /// 系统是否允许 Penknife 随时读剪贴板。
     private(set) var readAccess: ReadAccess = .ask
-    /// 用户是否已经给工具箱"辅助功能"授权。替用户按 ⌘V 粘贴要用它。
+    /// 用户是否已经给 Penknife"辅助功能"授权。替用户按 ⌘V 粘贴要用它。
     private(set) var accessibilityGranted = false
 
     /// 系统对"程序自己去读剪贴板"这件事的三种态度。
@@ -119,7 +119,7 @@ final class ClipboardStore {
         guard changeCount != lastChangeCount else { return }
         lastChangeCount = changeCount
 
-        // 工具箱自己临时放的内容、密码管理器声明"别记录"的内容，都跳过。
+        // Penknife 自己临时放的内容、密码管理器声明"别记录"的内容，都跳过。
         guard !PasteboardGuard.shouldSkip(pasteboard) else { return }
         record(from: pasteboard)
     }
@@ -360,7 +360,7 @@ final class ClipboardStore {
 
     /// 把一条记录的内容写进系统剪贴板。图片文件丢了时返回 false。
     ///
-    /// 这次写入是工具箱自己造成的，不能让监视的那一头再把它当成"用户新复制的东西"读一遍：
+    /// 这次写入是 Penknife 自己造成的，不能让监视的那一头再把它当成"用户新复制的东西"读一遍：
     /// 所以写完立刻把"上次看到的变化次数"更新成最新值，并向 PasteboardGuard 登记。
     /// 记录在历史里的位置由调用方自己调整（见 paste 和 addText）。
     @discardableResult

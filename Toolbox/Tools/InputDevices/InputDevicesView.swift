@@ -46,7 +46,7 @@ struct InputDevicesView: View {
                     }
                     .toggleStyle(.switch)
                     if store.clickFeedbackUnavailable {
-                        warning("无法监听鼠标点击，请检查工具箱的辅助功能权限后再试。")
+                        warning("无法监听鼠标点击，请检查 Penknife 的辅助功能权限后再试。")
                     }
                 }
                 scrollSection

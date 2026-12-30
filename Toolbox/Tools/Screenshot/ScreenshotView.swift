@@ -23,7 +23,7 @@ struct ScreenshotView: View {
                                 Label("已授权", systemImage: "checkmark.circle.fill")
                                     .foregroundStyle(.green)
                             } else {
-                                Text("未授权。授权后要退出并重新打开工具箱才生效。")
+                                Text("未授权。授权后要退出并重新打开 Penknife 才生效。")
                                     .font(.callout)
                                     .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.orange)

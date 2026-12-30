@@ -51,7 +51,7 @@ namespace Toolbox
 
         public static string Text(int key, Mods modifiers, bool showsAllKeys)
         {
-            // 0xE7、0xE8 不是真的键：前者用来直接送文字，后者是工具箱自己用的空按键。
+            // 0xE7、0xE8 不是真的键：前者用来直接送文字，后者是 Penknife 自己用的空按键。
             if (key == 0xE7 || key == 0xE8) return null;
             bool combination = (modifiers & (Mods.Ctrl | Mods.Alt | Mods.Win)) != 0;
             return showsAllKeys || combination || IsSpecial(key) ? new KeyCombo(key, modifiers).DisplayString : null;

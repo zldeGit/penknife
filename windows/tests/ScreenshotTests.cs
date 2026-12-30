@@ -19,7 +19,7 @@ namespace Toolbox.Tests
             "Open the settings page and press Ctrl + Shift + S to save.",
             "接口返回 404 错误：user_id 不能为空，请检查参数。",
             "会议时间：2026 年 12 月 29 日 14:30，地点在三楼会议室",
-            "Windows 11 版本的工具箱支持截图、贴图和窗口管理",
+            "Windows 11 版本的 Penknife 支持截图、贴图和窗口管理",
         };
 
         private static Shot Draw(double size, double scale)

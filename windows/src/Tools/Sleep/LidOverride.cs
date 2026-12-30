@@ -33,7 +33,7 @@ namespace Toolbox
 
         /// 改成"不采取任何操作"期间，用户自己又改成了别的。以用户的为准，不再去改。
         public bool UserChanged => userChanged != null;
-        /// 用户点了重试，重新由工具箱接管。
+        /// 用户点了重试，重新由 Penknife 接管。
         public void Retake() => userChanged = null;
 
         /// 可以反复调用，已经是要的状态时什么都不做。失败时抛异常。

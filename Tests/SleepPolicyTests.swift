@@ -54,6 +54,8 @@ struct SleepPolicyTests {
             }
         }
 
+        checkLidSwitch()
+
         // 复用同一计划文件重启，已结束的任务不能误恢复，也不能拦住用户下一次手动启动。
         let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }
@@ -67,5 +69,105 @@ struct SleepPolicyTests {
         plan.startedAt = start + 10
         precondition(actions(closed, at: start + 10, ended: restored.ended) == dark)
         print("SleepPolicyTests passed")
+    }
+
+    /// 模拟一台 Mac：“合盖不睡”只有一个开关，系统和后台程序都在用。
+    /// 系统只在自己的判断有变化时才动它，和 powerd 的做法一样。
+    struct FakeMac {
+        var sensors: SleepSensors
+        /// 系统认不认这块显示器。少数特殊的显示器，系统不把它算作外接显示器。
+        var systemSeesDisplay = true
+        var isOn = false
+        var systemWants = false
+        var lid = LidSwitch()
+        var sleeps = 0
+
+        init(_ sensors: SleepSensors, systemSeesDisplay: Bool = true) {
+            self.sensors = sensors
+            self.systemSeesDisplay = systemSeesDisplay
+            change(sensors)
+        }
+
+        mutating func change(_ new: SleepSensors, wanted: Bool = false) {
+            sensors = new
+            let wants = new.ac == true && new.external == true && systemSeesDisplay
+            if wants != systemWants { systemWants = wants; isOn = wants }
+            run(wanted: wanted)
+        }
+
+        /// 后台程序看一次情况，按规则动开关。开关关着、盖子合着，电脑就睡了。
+        mutating func run(wanted: Bool) {
+            let step = lid.step(wanted: wanted, sensors: sensors)
+            if let on = step.set { isOn = on }
+            lid = step.next
+            if sensors.closed == true && !isOn { sleeps += 1 }
+        }
+    }
+
+    static func checkLidSwitch() {
+        let desk = SleepSensors(ac: true, closed: true, external: true, lit: false)
+        var bag = desk, unplugged = desk, noDisplay = desk, lidOpen = desk
+        bag.ac = false; bag.external = false
+        unplugged.ac = false
+        noDisplay.external = false
+        lidOpen.closed = false
+
+        // 2026-12-30 的真实情况：合着盖子接显示器，后台程序停掉时电脑不能睡。
+        var mac = FakeMac(desk)
+        precondition(mac.isOn, "没装这个软件时，系统自己就让它开着")
+        mac.run(wanted: true)
+        mac.run(wanted: false)
+        precondition(mac.isOn && mac.sleeps == 0 && mac.lid == LidSwitch(handedOver: true))
+        // 之后拔掉显示器或电源，开关要关上，后台程序也没有剩下的事。
+        for next in [bag, unplugged, noDisplay] {
+            var later = mac
+            later.change(next)
+            precondition(!later.isOn && later.lid == LidSwitch())
+        }
+
+        // 开着盖子关掉防休眠，再合上盖子，外接显示器也要照常能用。
+        mac = FakeMac(lidOpen)
+        mac.run(wanted: true)
+        mac.run(wanted: false)
+        mac.change(desk)
+        precondition(mac.isOn && mac.sleeps == 0)
+
+        // 系统不认的显示器：撤掉时不黑屏，拔掉后由后台程序关上，不会合着盖子在包里一直不睡。
+        mac = FakeMac(desk, systemSeesDisplay: false)
+        mac.run(wanted: true)
+        let before = mac.sleeps
+        mac.run(wanted: false)
+        precondition(mac.isOn && mac.sleeps == before)
+        mac.change(bag)
+        precondition(!mac.isOn && mac.lid == LidSwitch())
+
+        // 没接显示器时照旧：撤掉就关上。读不到显示器情况时也关上。
+        for external: Bool? in [false, nil] {
+            mac = FakeMac(SleepSensors(ac: true, closed: false, external: external, lit: true))
+            mac.run(wanted: true)
+            precondition(mac.isOn)
+            mac.run(wanted: false)
+            precondition(!mac.isOn && mac.lid == LidSwitch())
+        }
+
+        // 撤掉以后又打开，回到正常的生效状态。从没打开过时不碰开关。
+        mac = FakeMac(desk)
+        mac.run(wanted: true)
+        mac.run(wanted: false)
+        mac.run(wanted: true)
+        precondition(mac.isOn && mac.lid == LidSwitch(armed: true))
+        precondition(LidSwitch().step(wanted: false, sensors: desk).set == nil)
+        precondition(LidSwitch().step(wanted: false, sensors: bag).set == nil)
+
+        // 状态要能存下来，后台程序重启后接着管；旧版的状态文件也读得出。
+        var report = SleepReport()
+        report.lid = LidSwitch(handedOver: true)
+        precondition(report.released && report.mustKeepRunning)
+        let data = try! JSONEncoder().encode(report)
+        precondition(try! JSONDecoder().decode(SleepReport.self, from: data).lid == LidSwitch(handedOver: true))
+        var old = try! JSONSerialization.jsonObject(with: data) as! [String: Any]
+        old["lidHandedOver"] = nil
+        let oldData = try! JSONSerialization.data(withJSONObject: old)
+        precondition(try! JSONDecoder().decode(SleepReport.self, from: oldData).lid == LidSwitch())
     }
 }

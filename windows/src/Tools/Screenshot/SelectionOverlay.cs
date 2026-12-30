@@ -18,7 +18,7 @@ namespace Toolbox
         public void Begin(List<FrozenScreen> screens, SelectionLayout layout, Action<Shot> completion)
         {
             this.completion = completion;
-            // 工具箱自己的菜单还开着时，鼠标归菜单管，选框会收不到。
+            // Penknife 自己的菜单还开着时，鼠标归菜单管，选框会收不到。
             System.Windows.Input.Mouse.Capture(null);
             IgnoreHeldC();
             // 临时占用 Esc 和 C，键盘焦点留在用户原来的窗口，会因失去焦点而收起的窗口不受影响。

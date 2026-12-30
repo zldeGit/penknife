@@ -107,7 +107,7 @@ namespace Toolbox
             IsShowingKeystrokes = turnOn;
             Listen();
             if (!turnOn) display.Hide();
-            Toast.Show(!turnOn ? "已停止显示按键" : IsShowingKeystrokes ? "开始显示按键" : "没能开始显示按键，请重新打开工具箱再试。");
+            Toast.Show(!turnOn ? "已停止显示按键" : IsShowingKeystrokes ? "开始显示按键" : "没能开始显示按键，请重新打开 Penknife 再试。");
             Changed?.Invoke();
         }
 
@@ -138,10 +138,10 @@ namespace Toolbox
         private UIElement BuildPage() => Ui.Page(Title, "点击反馈、滚轮反向和显示按键。", null,
             Ui.Section("鼠标点击", null,
                 Switch("点击反馈 · 轻轻收紧", "按下时光圈轻轻收紧，按住时保持显示，松开后淡出。", settings.ShowsClickFeedback, (s, on) => s.ShowsClickFeedback = on),
-                clickFailed ? Ui.Status("没能监听鼠标点击，请重新打开工具箱再试。", "Warn") : null),
+                clickFailed ? Ui.Status("没能监听鼠标点击，请重新打开 Penknife 再试。", "Warn") : null),
             Ui.Section("鼠标滚轮", null,
                 Switch("滚轮反向（触摸板不变）", null, settings.ReversesScroll, (s, on) => s.ReversesScroll = on),
-                scrollFailed ? Ui.Status("没能开启滚轮反向，请重新打开工具箱再试。", "Warn") : null,
+                scrollFailed ? Ui.Status("没能开启滚轮反向，请重新打开 Penknife 再试。", "Warn") : null,
                 settings.ReversesScroll ? Switch("横向滚动也反向", null, settings.ReversesHorizontal, (s, on) => s.ReversesHorizontal = on) : null,
                 settings.ReversesScroll ? Switch("远程控制软件发来的滚动也反向（例如 UU 远程）", null, settings.ReversesSoftwareScroll, (s, on) => s.ReversesSoftwareScroll = on) : null),
             Ui.Section("显示按键", null,

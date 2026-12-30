@@ -9,9 +9,9 @@ final class ScreenshotStore {
     /// 触发截图的快捷键；没设时为 nil。
     private(set) var combo: ShortcutBindings?
     private(set) var registration: HotKeyCenter.Registration?
-    /// 用户是否已经给工具箱"屏幕录制"授权。没有它截不到其他应用的窗口。
+    /// 用户是否已经给 Penknife"屏幕录制"授权。没有它截不到其他应用的窗口。
     private(set) var screenRecordingGranted = false
-    /// 用户是否已经给工具箱"辅助功能"授权。有它才能自动框选窗口里面的区域，没有时只能框到整个窗口。
+    /// 用户是否已经给 Penknife"辅助功能"授权。有它才能自动框选窗口里面的区域，没有时只能框到整个窗口。
     private(set) var elementDetectionAvailable = false
 
     /// 保存截图的文件夹："图片"文件夹下的"截图"，英文界面下是 Screenshots。
@@ -109,7 +109,7 @@ final class ScreenshotStore {
             // 没授权时系统只会截到桌面背景，看不到任何应用的窗口，所以这里直接拦下并说明原因。
             CGRequestScreenCaptureAccess()
             Toast.show(
-                "截图需要“屏幕录制”授权。\n请在 系统设置 › 隐私与安全性 › 屏幕录制 里打开工具箱，然后退出并重新打开工具箱。",
+                "截图需要“屏幕录制”授权。\n请在 系统设置 › 隐私与安全性 › 屏幕录制 里打开 Penknife，然后退出并重新打开 Penknife。",
                 seconds: 6
             )
             return

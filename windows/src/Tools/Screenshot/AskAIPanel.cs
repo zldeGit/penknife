@@ -72,7 +72,7 @@ namespace Toolbox
             var close = Ui.Button("取消", cancel, tip: "Esc");
             close.HorizontalAlignment = HorizontalAlignment.Right;
             var root = Ui.Column(12, top,
-                configured ? null : Ui.Status("还没有配置 AI 接口，请先到工具箱的“AI 助手”页填写。", "Warn"),
+                configured ? null : Ui.Status("还没有配置 AI 接口，请先到 Penknife 的“AI 助手”页填写。", "Warn"),
                 chips.Children.Count > 0 ? chips : null, ask, close);
             root.Margin = new Thickness(14);
             root.Width = 360;

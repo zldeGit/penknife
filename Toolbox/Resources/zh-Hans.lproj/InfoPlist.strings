@@ -1,2 +1,2 @@
 /* 声明本应用是简体中文界面。有了这个声明，系统返回的其他应用名称（例如"计算器"）才会是中文。 */
-"CFBundleDisplayName" = "工具箱";
+"CFBundleDisplayName" = "Penknife";

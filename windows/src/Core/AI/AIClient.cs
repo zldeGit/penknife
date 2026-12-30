@@ -36,7 +36,7 @@ namespace Toolbox
         public readonly int Status;
         public readonly string Body;
         public AIException(string message, int status = 0, string body = "") : base(message) { Status = status; Body = body; }
-        public const string NotConfigured = "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。";
+        public const string NotConfigured = "还没有配置 AI 接口。请打开 Penknife 的“AI 助手”页，填写接口地址、模型和密钥。";
     }
 
     /// 按 OpenAI 的"聊天补全"接口格式调用 AI：向 `接口地址/chat/completions` 发一个请求，等它一次性返回完整回答。

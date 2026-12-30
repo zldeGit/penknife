@@ -9,7 +9,7 @@ final class AppLauncherStore {
     /// 本机已安装的全部应用（自动扫描得到）加上系统功能，按名称排序。设过快捷键的带着它的快捷键。
     private(set) var entries: [AppEntry] = []
     private(set) var registrations: [String: HotKeyCenter.Registration] = [:]
-    /// 用户是否已经给工具箱授予辅助功能权限。只有系统功能用得到。
+    /// 用户是否已经给 Penknife 授予辅助功能权限。只有系统功能用得到。
     private(set) var accessibilityGranted = false
     /// 系统里"显示聚焦搜索"现在设的快捷键；用户把它关掉了则为 nil。
     private(set) var spotlightShortcut: KeyCombo?
@@ -125,9 +125,9 @@ final class AppLauncherStore {
         let steps = spotlightIsOpen
             ? [spotlightShortcut]
             : [spotlightShortcut, Self.clipboardKeyInSpotlight]
-        // 要替用户按的键如果正好是工具箱自己登记的快捷键，会被工具箱自己截走，甚至转圈触发。
+        // 要替用户按的键如果正好是 Penknife 自己登记的快捷键，会被 Penknife 自己截走，甚至转圈触发。
         guard !entries.contains(where: { entry in steps.contains { entry.combo?.values.contains($0) == true } }) else {
-            Log.info("没法打开粘贴板历史：要按的键和工具箱里某一项的快捷键相同")
+            Log.info("没法打开粘贴板历史：要按的键和 Penknife 里某一项的快捷键相同")
             return
         }
         Task {

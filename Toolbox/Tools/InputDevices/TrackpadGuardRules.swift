@@ -125,7 +125,7 @@ struct TrackpadGuardRules: Sendable {
         }
     }
 
-    /// 返回值也用于阻止工具箱自己的三指轻点快捷键，含最后一帧。
+    /// 返回值也用于阻止 Penknife 自己的三指轻点快捷键，含最后一帧。
     @discardableResult
     mutating func frame(deviceID: UInt64, contacts: [Contact], now: Double,
                         sinceKey: @autoclosure () -> Double = .infinity) -> Bool {

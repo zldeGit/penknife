@@ -146,7 +146,7 @@ struct WelcomeView: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
-                Text("欢迎使用工具箱").font(.title2.weight(.semibold))
+                Text("欢迎使用 Penknife").font(.title2.weight(.semibold))
                 Text("它待在菜单栏里，按快捷键时才出现。").font(.callout).foregroundStyle(.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -165,7 +165,7 @@ struct WelcomeView: View {
                         KeySender.openAccessibilitySettings()
                     }
                     permission(
-                        "屏幕录制", "截图要用，允许后需要重新打开工具箱",
+                        "屏幕录制", "截图要用，允许后需要重新打开 Penknife",
                         systemImage: "rectangle.dashed.badge.record", allowed: screenRecording
                     ) {
                         CGRequestScreenCaptureAccess()

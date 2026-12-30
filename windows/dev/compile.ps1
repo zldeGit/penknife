@@ -1,5 +1,5 @@
 ﻿# 编译。只用系统自带的 .NET Framework 4.8.1 和 Visual Studio 生成工具（或 .NET SDK）里的编译器，不下载任何东西。
-#   compile.ps1                          编译正式程序 build\Toolbox.exe
+#   compile.ps1                          编译正式程序 build\Penknife.exe
 #   compile.ps1 -Tests                   编译测试程序 build\tests.exe（全部工具）
 #   compile.ps1 -Tests -Tools Clipboard  只带上指定的工具
 #   compile.ps1 -Tests -Quiet            测试程序不带命令行窗口，放到用户桌面上跑时用
@@ -39,7 +39,7 @@ $refs += 'Foundation', 'Media', 'Globalization', 'Graphics', 'Storage' | ForEach
 $files = @(Get-ChildItem "$root\src\Core" -Recurse -Filter *.cs)
 if ($Tools) { $Tools = $Tools -split ','; foreach ($t in $Tools) { $files += Get-ChildItem "$root\src\Tools\$t" -Recurse -Filter *.cs } }
 else { $files += Get-ChildItem "$root\src\Tools", "$root\src\App" -Recurse -Filter *.cs }
-$name = 'Toolbox.exe'; $target = 'winexe'
+$name = 'Penknife.exe'; $target = 'winexe'
 if ($Tests) {
     $name = 'tests.exe'; $target = if ($Quiet) { 'winexe' } else { 'exe' }
     # 测试文件按工具命名（ClipboardTests.cs 等）；只编一部分工具时，只带上对应的测试。
@@ -49,8 +49,8 @@ if ($Tests) {
 $options = @('/nologo', '/nostdlib+', "/target:$target", '/platform:x64', '/optimize+', '/unsafe+', '/debug:embedded', '/deterministic+', '/utf8output', '/codepage:65001',
     '/langversion:latest', '/nullable:disable', '/nowarn:1701,1702', "/win32manifest:$root\res\app.manifest", "/resource:$root\res\Theme.xaml,Theme.xaml", "/link:$interop", "/out:$out\$name",
     # 出错记录里会带源文件的位置，换成相对的，免得把这台电脑的用户名带进程序里。
-    "/pathmap:$root=Toolbox")
-if (Test-Path "$root\res\Toolbox.ico") { $options += "/win32icon:$root\res\Toolbox.ico", "/resource:$root\res\Toolbox.ico,Toolbox.ico" }
+    "/pathmap:$root=Penknife")
+if (Test-Path "$root\res\Penknife.ico") { $options += "/win32icon:$root\res\Penknife.ico", "/resource:$root\res\Penknife.ico,Penknife.ico" }
 $rsp = Join-Path $out "$name.rsp"
 @($options + $refs | ForEach-Object { if ($_ -match '^(/(?:r|resource|link|out|win32manifest|win32icon|pathmap):)(.*)$') { $v = $Matches[2] -split ',', 2; $Matches[1] + '"' + $v[0] + '"' + $(if ($v[1]) { ',' + $v[1] }) } else { $_ } }) + @($files | ForEach-Object { '"' + $_.FullName + '"' }) | Set-Content $rsp -Encoding UTF8
 

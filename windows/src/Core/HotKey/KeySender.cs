@@ -7,7 +7,7 @@ namespace Toolbox
     /// 替用户按键。
     public static class KeySender
     {
-        /// 工具箱自己发出的按键带这个标记，自己的键盘监听见到就跳过。
+        /// Penknife 自己发出的按键带这个标记，自己的键盘监听见到就跳过。
         public static readonly UIntPtr Tag = new UIntPtr(0x54424F58);
 
         /// 一个没有任何软件使用的键。按一下它不会有任何效果，只用来告诉系统"刚才有按键"。
@@ -119,7 +119,7 @@ namespace Toolbox
             !Native.SetWindowPos(h, IntPtr.Zero, 0, 0, 0, 0, Native.SWP_NOMOVE | Native.SWP_NOSIZE | Native.SWP_NOZORDER | Native.SWP_NOACTIVATE | Native.SWP_ASYNCWINDOWPOS)
             && System.Runtime.InteropServices.Marshal.GetLastWin32Error() == 5;
 
-        /// 工具箱的小窗口用完后，把前台还给用户原来的窗口。用户已经自己切走了就不动。
+        /// Penknife 的小窗口用完后，把前台还给用户原来的窗口。用户已经自己切走了就不动。
         /// 要在关掉小窗口之前调用：先关的话，系统会自己挑一个窗口顶上，不一定是原来那个。
         public static void Return(IntPtr previous)
         {
