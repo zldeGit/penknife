@@ -39,10 +39,16 @@ final class ScreenshotStore {
     @ObservationIgnored private let actionPanel = CaptureActionPanel()
     @ObservationIgnored private let pinnedImages = PinnedImages()
     @ObservationIgnored private let askAIPanel = AskAIPanel()
+    /// 把图贴进 AI 软件的输入框。
+    @ObservationIgnored let chat = ChatSender()
+    /// 已经选了发到 AI 对话，正在等回车键松开。
+    @ObservationIgnored private var isWaitingToSend = false
     @ObservationIgnored private let settingsURL: URL
 
     private struct Settings: Codable {
         var combo: ShortcutBindings?
+        /// 不往哪些 AI 软件里发图。以前的设置文件里没有这一项。
+        var chatAppsOff: [String]?
     }
 
     init() {
@@ -53,6 +59,7 @@ final class ScreenshotStore {
         if let data = try? Data(contentsOf: settingsURL),
            let settings = try? JSONDecoder().decode(Settings.self, from: data) {
             combo = settings.combo
+            chat.turnedOff = Set(settings.chatAppsOff ?? [])
         }
         refreshPermission()
         register()
@@ -72,6 +79,12 @@ final class ScreenshotStore {
         }
     }
 
+    /// 设置页里打开或关掉某个 AI 软件。
+    func setChatApp(_ id: String, isOn: Bool) {
+        if isOn { chat.turnedOff.remove(id) } else { chat.turnedOff.insert(id) }
+        saveSettings()
+    }
+
     private func saveSettings() {
         do {
             try FileManager.default.createDirectory(
@@ -79,7 +92,8 @@ final class ScreenshotStore {
             )
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            try encoder.encode(Settings(combo: combo)).write(to: settingsURL, options: .atomic)
+            let settings = Settings(combo: combo, chatAppsOff: chat.turnedOff.sorted())
+            try encoder.encode(settings).write(to: settingsURL, options: .atomic)
         } catch {
             Log.info("保存截图设置失败：\(error.localizedDescription)")
         }
@@ -155,7 +169,7 @@ final class ScreenshotStore {
             let image: Screenshot
             switch action {
             case .pin, .cancel: image = screenshot
-            case .copy, .save, .extractText, .askAI:
+            case .copy, .save, .extractText, .askAI, .sendToChat:
                 image = self.pinnedImages.rendered(for: preview) ?? screenshot
             }
             self.actionPanel.dismiss()
@@ -180,6 +194,10 @@ final class ScreenshotStore {
             case .askAI:
                 // 图留在屏幕上，方便对照着看 AI 的回答。
                 self.askAI(about: image, near: preview.frame)
+            case .sendToChat(let target):
+                preview.close()
+                self.putOnPasteboard(image)
+                self.chat.paste(into: target)
             case .cancel:
                 preview.close()
             }
@@ -188,7 +206,27 @@ final class ScreenshotStore {
             self?.pinnedImages.undoAnnotation(for: preview)
         }
 
-        actionPanel.show(beside: preview, state: state, onAction: choose, onUndo: undo)
+        let targets = chat.targets()
+        let send: (ChatSender.Target?) -> Void = { [weak self] target in
+            guard let self, !self.isWaitingToSend else { return }
+            guard let target else {
+                Toast.show("没有找到开着的 AI 软件。请先打开 Claude、Codex、Orca 或终端。", seconds: 3)
+                return
+            }
+            self.isWaitingToSend = true
+            Task {
+                // 按住回车不放，系统会连着发回车。没松开就切过去，会把用户对话里写了一半的话发出去。
+                let released = await KeySender.waitForRelease(of: [kVK_Return, kVK_ANSI_KeypadEnter])
+                self.isWaitingToSend = false
+                // 等的时候用户可能已经放弃了这张图。
+                guard released, self.pendingPreview === preview else { return }
+                choose(.sendToChat(target))
+            }
+        }
+
+        actionPanel.show(
+            beside: preview, state: state, targets: targets, onAction: choose, onSend: send, onUndo: undo
+        )
 
         // 用户点过图片（拖动它、在上面画标注）之后，接收按键的变成了图片窗口而不是按钮条。
         // 这里让图片窗口也认按钮条上的那些键，这样之后按键照样管用。
@@ -199,6 +237,7 @@ final class ScreenshotStore {
             case kVK_ANSI_S: choose(.save)
             case kVK_ANSI_O: choose(.extractText)
             case kVK_ANSI_Q: choose(.askAI)
+            case kVK_Return, kVK_ANSI_KeypadEnter: send(targets.first)
             case kVK_ANSI_A: state.tool = state.tool == .arrow ? nil : .arrow
             case kVK_ANSI_R: state.tool = state.tool == .rectangle ? nil : .rectangle
             case kVK_ANSI_M: state.tool = state.tool == .mosaic ? nil : .mosaic
@@ -269,6 +308,11 @@ final class ScreenshotStore {
     }
 
     private func copy(_ screenshot: Screenshot) {
+        putOnPasteboard(screenshot)
+        Toast.show("已复制到剪贴板")
+    }
+
+    private func putOnPasteboard(_ screenshot: Screenshot) {
         let item = NSPasteboardItem()
         // 只放 PNG。以前还附带一份 TIFF 格式照顾老软件，但它不压缩，
         // 一张大图要占二十多兆剪贴板内存，是 PNG 的十倍左右，所以去掉了。
@@ -276,7 +320,6 @@ final class ScreenshotStore {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.writeObjects([item])
-        Toast.show("已复制到剪贴板")
     }
 
     private func save(_ screenshot: Screenshot) {

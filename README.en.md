@@ -16,6 +16,8 @@ A lightweight macOS menu bar toolkit that appears only when you press a hotkey. 
 
 Press the hotkey and the screen freezes, so open menus and tooltips can be captured too. The image stays where it was, with a row of buttons next to it: arrows, boxes, pixelate, extract text, or pin it on top of other windows for reference. Copy, the most used one, is closest to your pointer, and every button has a single-key shortcut.
 
+Press Return to paste the image straight into the AI app you used last (Claude, ChatGPT, Codex, Orca, or Claude Code and Codex in a terminal), then keep typing. It’s never sent automatically.
+
 ### Copy something, then convert it right there
 
 <img src="docs/images/clipboard.en.png" width="560" alt="Clipboard history with convert buttons next to a timestamp and JSON">
@@ -34,7 +36,7 @@ The images use demo data.
 
 | | Tool | What it does |
 |---|---|---|
-| <img src="docs/images/tool-screenshot.png" width="32" alt=""> | **Screenshot** | Freezes the screen when you press the hotkey and detects windows and areas inside them. Draw arrows and boxes, pixelate, pick colors, extract text, pin images to the screen, or ask AI about them |
+| <img src="docs/images/tool-screenshot.png" width="32" alt=""> | **Screenshot** | Freezes the screen when you press the hotkey and detects windows and areas inside them. Draw arrows and boxes, pixelate, pick colors, extract text, pin images to the screen, press Return to paste them into an AI app, or ask your own AI service about them |
 | <img src="docs/images/tool-clipboard.png" width="32" alt=""> | **Clipboard History** | Remembers text and images you copy, with search, pinning and ⌘1–⌘9 to paste directly. Offers one-click conversion for timestamps, JSON, Base64, URL-encoded text and JWTs |
 | <img src="docs/images/tool-windows.png" width="32" alt=""> | **Window Management** | Halves, maximize, center, shrink and center, move to the next display |
 | <img src="docs/images/tool-apps.png" width="32" alt=""> | **App Hotkeys** | One hotkey per app: launch it, bring it to the front, or hide it if it’s already in front |
@@ -85,7 +87,7 @@ Each one is needed only for the features listed:
 | Permission | Used for |
 |---|---|
 | Screen Recording | Screenshots |
-| Accessibility | Moving windows, reading selected text, automatic pasting, detecting areas inside windows, reversed scrolling, click feedback, keystroke display, palm guard, telling left and right modifier keys apart |
+| Accessibility | Moving windows, reading selected text, automatic pasting (including screenshots into AI apps), detecting areas inside windows, reversed scrolling, click feedback, keystroke display, palm guard, telling left and right modifier keys apart |
 | Reading the clipboard | Clipboard history |
 | Running in the background | Sleep prevention |
 

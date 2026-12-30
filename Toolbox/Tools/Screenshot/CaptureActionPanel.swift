@@ -10,11 +10,13 @@ enum CaptureAction {
     case extractText
     /// 把图发给 AI。
     case askAI
+    /// 切到 AI 软件，把图贴进它的输入框。
+    case sendToChat(ChatSender.Target)
     case cancel
 }
 
 /// 截完图后贴在选区旁边的一条按钮。从右往左按常用程度排：
-/// 复制、贴图、保存；提取文字、问 AI；画箭头、画方框、打码、颜色、粗细、撤销；取消。
+/// 复制、发到 AI 对话、贴图、保存；提取文字、问 AI；画箭头、画方框、打码、颜色、粗细、撤销；取消。
 @MainActor
 final class CaptureActionPanel {
     private var panel: FloatingPanel?
@@ -22,11 +24,15 @@ final class CaptureActionPanel {
     /// - Parameters:
     ///   - preview: 原地显示着刚截下来那张图的窗口。按钮条贴着它放，并且跟着它一起移动。
     ///   - state: 这张图的标注状态，用来高亮正在用的标注工具。
+    ///   - targets: 能把图发到哪些 AI 软件，第一个是最近用过的。
+    ///   - onSend: 用户选了发到哪个软件；一个能发的都没有时是 nil。按钮条此时还开着，由调用方关掉。
     ///   - onUndo: 撤销上一处标注。
     func show(
         beside preview: NSWindow,
         state: AnnotationState,
+        targets: [ChatSender.Target],
         onAction: @escaping (CaptureAction) -> Void,
+        onSend: @escaping (ChatSender.Target?) -> Void,
         onUndo: @escaping () -> Void
     ) {
         dismiss()
@@ -34,10 +40,12 @@ final class CaptureActionPanel {
 
         let view = NSHostingView(rootView: CaptureActionView(
             state: state,
+            targets: targets,
             onAction: { [weak self] action in
                 self?.dismiss()
                 onAction(action)
             },
+            onSend: onSend,
             onUndo: onUndo
         ))
         let size = view.fittingSize
@@ -77,7 +85,9 @@ final class CaptureActionPanel {
 
 private struct CaptureActionView: View {
     let state: AnnotationState
+    let targets: [ChatSender.Target]
     let onAction: (CaptureAction) -> Void
+    let onSend: (ChatSender.Target?) -> Void
     let onUndo: () -> Void
 
     private var styles: AnnotationStyleStore { AnnotationStyleStore.shared }
@@ -112,12 +122,38 @@ private struct CaptureActionView: View {
 
             button("保存", "square.and.arrow.down", key: "s", help: "保存到 \(ScreenshotStore.saveLocation)（S）") { onAction(.save) }
             button("贴图", "pin", key: "t", help: "留在屏幕上（T）") { onAction(.pin) }
+            sendButtons
             button("复制", "doc.on.doc", key: "c", help: "复制到剪贴板（C）") { onAction(.copy) }
         }
         .controlSize(.small)
         .padding(8)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
         .fixedSize()
+    }
+
+    /// 发到 AI 对话。按钮上写着会发给谁，发之前就能看到；不对的话从旁边的小箭头里换一个。
+    @ViewBuilder private var sendButtons: some View {
+        if let target = targets.first {
+            button("发到 \(target.name)", "paperplane", key: .return, help: "贴进 \(target.name) 的输入框，不会自动发送（回车）") {
+                onSend(target)
+            }
+        } else {
+            button("发到 AI 对话", "paperplane", key: .return, help: "要先打开 Claude、Codex、Orca 或终端（回车）") {
+                onSend(nil)
+            }
+        }
+        if targets.count > 1 {
+            Menu {
+                ForEach(targets.dropFirst()) { target in
+                    Button(target.name) { onSend(target) }
+                }
+            } label: {
+                Image(systemName: "chevron.down")
+            }
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help("发到别的软件")
+        }
     }
 
     private func button(

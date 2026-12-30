@@ -37,6 +37,16 @@ enum KeySender {
         post(combo)
     }
 
+    /// 等这几个键都松开，最多等 2 秒。返回 false 表示一直没松开。
+    static func waitForRelease(of keyCodes: [Int]) async -> Bool {
+        for _ in 0..<100 {
+            let isDown = keyCodes.contains { CGEventSource.keyState(.hidSystemState, key: CGKeyCode($0)) }
+            if !isDown { return true }
+            try? await Task.sleep(for: .milliseconds(20))
+        }
+        return false
+    }
+
     private static var physicalModifiersDown: Bool {
         let flags = CGEventSource.flagsState(.hidSystemState)
         return !flags.intersection([.maskCommand, .maskAlternate, .maskControl, .maskShift]).isEmpty

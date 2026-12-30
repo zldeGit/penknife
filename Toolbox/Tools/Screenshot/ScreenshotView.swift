@@ -57,6 +57,22 @@ struct ScreenshotView: View {
                     }
                 }
 
+                Section("发到 AI 对话") {
+                    Text("截图后按回车，会切到你最近用过的 AI 软件，把图贴进输入框，不会自动发送。终端里要正开着 Claude Code 或 Codex。")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if store.chat.installed.isEmpty {
+                        Text("没有找到能用的软件。支持 Claude、ChatGPT、Codex、Orca 和常见的终端。")
+                    }
+                    ForEach(store.chat.installed) { app in
+                        Toggle(app.name, isOn: Binding(
+                            get: { !store.chat.turnedOff.contains(app.id) },
+                            set: { store.setChatApp(app.id, isOn: $0) }
+                        ))
+                    }
+                }
+
                 Section("怎么用") {
                     tip("1", "按下快捷键，画面就会定格。移动鼠标时，悬浮提示和菜单也会留在图里。点一下选中蓝框内的区域，滚动滚轮可扩大或缩小范围，也可以直接拖动框选。按 Esc 或点右键取消。")
                     tip("2", "松开鼠标后，截下的图留在原位不动，旁边出现一条按钮：复制、贴图、保存、取消。也可以直接按 C、T、S、Esc。")
@@ -71,7 +87,10 @@ struct ScreenshotView: View {
             }
             .formStyle(.grouped)
         }
-        .onAppear { store.refreshPermission() }
+        .onAppear {
+            store.refreshPermission()
+            store.chat.refreshInstalled()
+        }
         // 用户去系统设置里授权后切回来，这里重新读一次状态。
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             store.refreshPermission()

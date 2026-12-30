@@ -1020,6 +1020,39 @@
         }
       }
     },
+    "发到 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to %@"
+          }
+        }
+      }
+    },
+    "发到 AI 对话" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to an AI Chat"
+          }
+        }
+      }
+    },
+    "发到别的软件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to another app"
+          }
+        }
+      }
+    },
     "发送" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1225,6 +1258,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The answer was cut off: %@"
+          }
+        }
+      }
+    },
+    "图已经复制好，按 %@ 贴进 %@。\n打开“辅助功能”授权后可以自动贴。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The image is copied. Press %1$@ to paste it into %2$@.\nTurn on Accessibility access to paste automatically."
           }
         }
       }
@@ -1878,6 +1922,17 @@
         }
       }
     },
+    "已贴到 %@。没看到图的话，点一下输入框再按 %@。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pasted into %1$@. If you don’t see the image, click the message box and press %2$@."
+          }
+        }
+      }
+    },
     "已转换，结果已放进剪贴板" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2193,6 +2248,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Screenshot %@"
+          }
+        }
+      }
+    },
+    "截图后按回车，会切到你最近用过的 AI 软件，把图贴进输入框，不会自动发送。终端里要正开着 Claude Code 或 Codex。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press Return after taking a screenshot to switch to the AI app you used last and paste the image into its message box. It’s never sent automatically. In a terminal, Claude Code or Codex must be running."
           }
         }
       }
@@ -3671,6 +3737,28 @@
         }
       }
     },
+    "没有找到开着的 AI 软件。请先打开 Claude、Codex、Orca 或终端。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No AI app is open. Open Claude, Codex, Orca or a terminal first."
+          }
+        }
+      }
+    },
+    "没有找到能用的软件。支持 Claude、ChatGPT、Codex、Orca 和常见的终端。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No supported apps found. Claude, ChatGPT, Codex, Orca and common terminals are supported."
+          }
+        }
+      }
+    },
     "没有选中文字" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3689,6 +3777,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t change Open at login: %@"
+          }
+        }
+      }
+    },
+    "没能切到 %@。图已经复制好，可以自己切过去粘贴。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t switch to %@. The image is copied, so you can switch and paste it yourself."
           }
         }
       }
@@ -4551,6 +4650,17 @@
         }
       }
     },
+    "要先打开 Claude、Codex、Orca 或终端（回车）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Claude, Codex, Orca or a terminal first (Return)"
+          }
+        }
+      }
+    },
     "要求" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4822,6 +4932,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pin"
+          }
+        }
+      }
+    },
+    "贴进 %@ 的输入框，不会自动发送（回车）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste into the message box in %@ without sending it (Return)"
           }
         }
       }
