@@ -35,8 +35,8 @@ targets:
         # 早期叫“工具箱”（Toolbox）。编号和数据文件夹名沿用不改，改了会丢授权、密钥和设置。
         PRODUCT_BUNDLE_IDENTIFIER: com.local.toolbox
         PRODUCT_NAME: Penknife
-        MARKETING_VERSION: "0.2.0"
-        CURRENT_PROJECT_VERSION: "2"
+        MARKETING_VERSION: "0.2.1"
+        CURRENT_PROJECT_VERSION: "3"
         SWIFT_VERSION: "6.0"
         # 编译时列出代码里所有要翻译的文字，make check-text 靠它查漏。
         SWIFT_EMIT_LOC_STRINGS: YES

@@ -344,9 +344,7 @@ final class ClipboardStore {
         Task {
             // 等列表关掉、原来的应用重新接收按键，再替用户按 ⌘V。
             try? await Task.sleep(for: .milliseconds(120))
-            await KeySender.press(
-                [KeyCombo(keyCode: UInt32(kVK_ANSI_V), modifiers: UInt32(cmdKey))], gap: .zero
-            )
+            await KeySender.press(KeyCombo(keyCode: UInt32(kVK_ANSI_V), modifiers: UInt32(cmdKey)))
         }
     }
 

@@ -1,50 +1,17 @@
 import AppKit
 
-/// 不是应用形式的系统功能。它们没有可以直接打开的入口，只能由 Penknife 替你按键来呼出。
-/// 以后要加别的系统功能：在这里加一项，再在 AppLauncherStore 里写它要按哪些键。
-enum SystemFunction: String, Codable, CaseIterable, Sendable {
-    /// 系统搜索框"聚焦"里的剪贴板历史。
-    case clipboardHistory
-
-    var name: String {
-        switch self {
-        // Penknife 现在有自己的"剪贴板历史"工具，这里的名字写明是系统那一份，免得混淆。
-        case .clipboardHistory: String(localized: "系统的粘贴板历史（聚焦）")
-        }
-    }
-
-    var symbolName: String {
-        switch self {
-        case .clipboardHistory: "list.clipboard"
-        }
-    }
-}
-
-/// 列表里的一项（一个应用，或一个系统功能），以及给它设的快捷键（没设时为 nil）。
+/// 列表里的一个应用，以及给它设的快捷键（没设时为 nil）。
 struct AppEntry: Codable, Identifiable, Hashable, Sendable {
     /// 显示用的名称。
     var name: String
     /// 应用的唯一标识（例如 com.apple.calculator）。
     var bundleIdentifier: String?
-    /// 应用所在的路径。系统功能没有路径，为空。
+    /// 应用所在的路径。
     var path: String
     var combo: ShortcutBindings?
-    /// 不为 nil 时，这一项是系统功能而不是应用。
-    var systemFunction: SystemFunction?
 
-    /// 用来区分各项：系统功能用它的名字，应用优先用唯一标识，没有标识的用路径。
-    var id: String {
-        if let systemFunction {
-            return "system-function." + systemFunction.rawValue
-        }
-        return bundleIdentifier ?? path
-    }
-
-    init(systemFunction: SystemFunction) {
-        self.name = systemFunction.name
-        self.path = ""
-        self.systemFunction = systemFunction
-    }
+    /// 用来区分各个应用：优先用唯一标识，没有标识的用路径。
+    var id: String { bundleIdentifier ?? path }
 
     init(appURL: URL) {
         var name = FileManager.default.displayName(atPath: appURL.path)
@@ -80,7 +47,7 @@ extension [AppEntry] {
         for entry in self {
             // 文件名要去掉 .app 后缀再比：每个应用的文件名都以 .app 结尾，不去掉的话搜"App"会搜出全部应用。
             let fileName = URL(fileURLWithPath: entry.path).deletingPathExtension().lastPathComponent
-            let names = entry.path.isEmpty ? [entry.name] : [entry.name, fileName]
+            let names = [entry.name, fileName]
             if names.contains(where: { $0.localizedCaseInsensitiveCompare(keyword) == .orderedSame }) {
                 exact.append(entry)
             } else if names.contains(where: { $0.lowercased().hasPrefix(keyword.lowercased()) }) {

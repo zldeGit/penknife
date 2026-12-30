@@ -18,14 +18,7 @@ struct AppLauncherView: View {
             }
         }
         // 每次打开这一页都重新扫描，新装的应用会自动出现。
-        .onAppear {
-            store.refreshInstalledApps()
-            store.refreshSystemStatus()
-        }
-        // 用户去系统设置里授权或改快捷键后切回来，这里重新读一次状态。
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
-            store.refreshSystemStatus()
-        }
+        .onAppear { store.refreshInstalledApps() }
     }
 
     private var header: some View {
@@ -51,14 +44,9 @@ struct AppLauncherView: View {
                     ForEach(assigned) { row(for: $0) }
                 }
             }
-            if !unassignedSystemFunctions.isEmpty {
-                Section("系统功能") {
-                    ForEach(unassignedSystemFunctions) { row(for: $0) }
-                }
-            }
-            if !unassignedApps.isEmpty {
+            if !unassigned.isEmpty {
                 Section("应用") {
-                    ForEach(unassignedApps) { row(for: $0) }
+                    ForEach(unassigned) { row(for: $0) }
                 }
             }
         }
@@ -69,7 +57,6 @@ struct AppLauncherView: View {
         AppEntryRow(
             entry: entry,
             registration: store.registrations[entry.id],
-            systemHint: systemHint(for: entry),
             onChange: { store.setCombo($0, for: entry.id) }
         )
     }
@@ -79,78 +66,18 @@ struct AppLauncherView: View {
     }
 
     private var assigned: [AppEntry] { filtered.filter { $0.combo != nil } }
-    private var unassignedSystemFunctions: [AppEntry] {
-        filtered.filter { $0.combo == nil && $0.systemFunction != nil }
-    }
-    private var unassignedApps: [AppEntry] {
-        filtered.filter { $0.combo == nil && $0.systemFunction == nil }
-    }
-
-    /// 系统功能那一行名称下面的说明：缺什么条件就提示什么，都齐了就说明它会怎么做。
-    private func systemHint(for entry: AppEntry) -> SystemHint? {
-        guard entry.systemFunction == .clipboardHistory else { return nil }
-        guard let spotlight = store.spotlightShortcut else {
-            return SystemHint(
-                text: "粘贴板历史在系统搜索框“聚焦”里。需要先在“键盘 › 键盘快捷键 › 聚焦”里打开“显示聚焦搜索”。",
-                isWarning: true,
-                buttonTitle: "打开键盘设置",
-                action: KeySender.openKeyboardSettings
-            )
-        }
-        guard store.accessibilityGranted else {
-            return SystemHint(
-                text: "Penknife 要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给 Penknife 授权。",
-                isWarning: true,
-                buttonTitle: "去授权",
-                action: {
-                    KeySender.promptForTrust()
-                    KeySender.openAccessibilitySettings()
-                }
-            )
-        }
-        let second = AppLauncherStore.clipboardKeyInSpotlight.displayString
-        return SystemHint(
-            text: "按下后，Penknife 替你按 \(spotlight.displayString) 打开聚焦，再按 \(second) 切到剪贴板历史；再按一次收起。",
-            isWarning: false,
-            buttonTitle: nil,
-            action: {}
-        )
-    }
-}
-
-/// 系统功能那一行的说明文字，以及缺条件时带的一个按钮。
-struct SystemHint {
-    let text: LocalizedStringKey
-    let isWarning: Bool
-    let buttonTitle: LocalizedStringKey?
-    let action: @MainActor () -> Void
+    private var unassigned: [AppEntry] { filtered.filter { $0.combo == nil } }
 }
 
 private struct AppEntryRow: View {
     let entry: AppEntry
     let registration: HotKeyCenter.Registration?
-    let systemHint: SystemHint?
     let onChange: (ShortcutBindings?) -> Void
 
     var body: some View {
         HStack(spacing: 12) {
-            icon.frame(width: 28, height: 28)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.name)
-                if let systemHint {
-                    HStack(spacing: 6) {
-                        Text(systemHint.text)
-                            .font(.callout)
-                            .foregroundStyle(systemHint.isWarning ? .orange : .secondary)
-                        if let buttonTitle = systemHint.buttonTitle {
-                            Button(buttonTitle, action: systemHint.action)
-                                .controlSize(.small)
-                        }
-                    }
-                }
-            }
-
+            Image(nsImage: NSWorkspace.shared.icon(forFile: entry.path)).resizable().frame(width: 28, height: 28)
+            Text(entry.name)
             Spacer()
 
             ShortcutRecorderButton(
@@ -159,15 +86,5 @@ private struct AppEntryRow: View {
             )
         }
         .padding(.vertical, 2)
-    }
-
-    @ViewBuilder private var icon: some View {
-        if let systemFunction = entry.systemFunction {
-            Image(systemName: systemFunction.symbolName)
-                .font(.title2)
-                .foregroundStyle(.secondary)
-        } else {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: entry.path)).resizable()
-        }
     }
 }

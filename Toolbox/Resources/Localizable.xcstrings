@@ -277,17 +277,6 @@
         }
       }
     },
-    "Penknife 要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给 Penknife 授权。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Penknife opens this by pressing keys for you, so it needs to be allowed in Privacy & Security › Accessibility."
-          }
-        }
-      }
-    },
     "Scroll Reverser 还开着，两边同时反向会抵消，请先退出它。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2329,17 +2318,6 @@
         }
       }
     },
-    "打开键盘设置" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Keyboard Settings"
-          }
-        }
-      }
-    },
     "打开隐私与安全性设置" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2479,17 +2457,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The touch was recognized after the press. The rest of the action was blocked."
-          }
-        }
-      }
-    },
-    "按下后，Penknife 替你按 %@ 打开聚焦，再按 %@ 切到剪贴板历史；再按一次收起。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Penknife presses %1$@ to open Spotlight, then %2$@ to switch to clipboard history. Press again to close it."
           }
         }
       }
@@ -4353,28 +4320,6 @@
         }
       }
     },
-    "粘贴板历史在系统搜索框“聚焦”里。需要先在“键盘 › 键盘快捷键 › 聚焦”里打开“显示聚焦搜索”。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clipboard history lives in Spotlight. First turn on “Show Spotlight search” in Keyboard › Keyboard Shortcuts › Spotlight."
-          }
-        }
-      }
-    },
-    "系统功能" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System Features"
-          }
-        }
-      }
-    },
     "系统未接受 %@ 请求（%d）" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4393,17 +4338,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "macOS is set to always deny. Penknife can’t read what you copy, so nothing is recorded."
-          }
-        }
-      }
-    },
-    "系统的粘贴板历史（聚焦）" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "System clipboard history (Spotlight)"
           }
         }
       }

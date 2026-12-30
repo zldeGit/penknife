@@ -41,7 +41,7 @@ enum SelectedText {
         pasteboard.setData(Data(), forType: PasteboardGuard.transientType)
         PasteboardGuard.ignore(changeCount: pasteboard.changeCount)
 
-        await KeySender.press([combo(kVK_ANSI_V)], gap: .zero)
+        await KeySender.press(combo(kVK_ANSI_V))
         // 等对方应用把内容贴完，再恢复剪贴板。
         try? await Task.sleep(for: .milliseconds(350))
         restore(saved, to: pasteboard)
@@ -100,7 +100,7 @@ enum SelectedText {
         let saved = snapshot(pasteboard)
         let before = pasteboard.changeCount
 
-        await KeySender.press([combo(kVK_ANSI_C)], gap: .zero)
+        await KeySender.press(combo(kVK_ANSI_C))
 
         // 等对方应用把内容放进剪贴板，最多等 0.4 秒。
         var copied: String?
