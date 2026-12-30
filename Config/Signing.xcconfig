@@ -1,0 +1,11 @@
+// 签名设置。默认用临时签名，不需要苹果开发者账号，拿到代码就能编译。
+//
+// 临时签名的缺点：每次改完代码重新编译，系统都会把它当成一个新应用，
+// 辅助功能、屏幕录制这些授权要重新给一遍。
+// 有苹果开发证书的话（免费的 Apple 账号在 Xcode 里就能领），把 Signing.local.xcconfig.example
+// 复制成 Signing.local.xcconfig，填上自己的团队编号。那个文件不会提交到仓库里。
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Signing.local.xcconfig"

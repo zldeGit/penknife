@@ -1,0 +1,10 @@
+# 编译产物
+build/
+# 由 xcodegen 根据 project.yml 生成，不入库
+*.xcodeproj
+.DS_Store
+xcuserdata/
+# 每个人自己的签名设置
+Config/Signing.local.xcconfig
+# 本地的开发笔记
+reports/

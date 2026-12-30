@@ -1,0 +1,30 @@
+name: 问题反馈
+description: 功能不正常、崩溃或和说明不一致
+labels: [bug]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options: [macOS, Windows]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 系统版本和机型
+      placeholder: 例如 macOS 26.6，MacBook Pro M4，外接妙控板
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现
+      description: 一步一步写，最后写你期望的结果和实际的结果
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或日志
+      description: 贴之前请先去掉个人信息、密钥和剪贴板内容

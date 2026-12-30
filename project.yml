@@ -1,0 +1,59 @@
+# 工程定义。改完这个文件后运行 `make gen` 重新生成 Toolbox.xcodeproj。
+name: Toolbox
+options:
+  bundleIdPrefix: com.local
+  deploymentTarget:
+    # 截图用的系统截屏接口从 macOS 26 开始才有。
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+# 签名设置单独放在这个文件里，说明也写在里面。
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+targets:
+  Toolbox:
+    type: application
+    platform: macOS
+    sources:
+      - Toolbox
+      - path: PowerAgent/com.local.toolbox.sleep.plist
+        buildPhase:
+          copyFiles:
+            destination: wrapper
+            subpath: Contents/Library/LaunchAgents
+    dependencies:
+      - target: ToolboxSleep
+        link: false
+        embed: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.toolbox
+        PRODUCT_NAME: Toolbox
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        # 不进沙盒（沙盒里的应用不能随意打开别的应用）。
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        # Info.plist 由编译时自动生成，不单独维护文件。
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: 工具箱
+        # 只在菜单栏显示图标，不占程序坞位置。
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+  ToolboxSleep:
+    type: tool
+    platform: macOS
+    sources:
+      - path: PowerAgent
+        excludes: ["*.plist"]
+      - Toolbox/Tools/Sleep/SleepPolicy.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.toolbox.sleep
+        SWIFT_VERSION: "6.0"
+        SKIP_INSTALL: YES

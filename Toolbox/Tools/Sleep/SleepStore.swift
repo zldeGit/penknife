@@ -1,0 +1,194 @@
+import AppKit
+import Observation
+import ServiceManagement
+
+/// 工具箱写入计划。实际电源状态和执行结果由包内的用户登录项回报。
+@Observable @MainActor
+final class SleepStore {
+    private(set) var plan = SleepPlan()
+    private(set) var report = SleepReport()
+    private(set) var combo: ShortcutBindings?
+    private(set) var registration: HotKeyCenter.Registration?
+    private(set) var needsApproval = false
+    private(set) var running = false
+    private(set) var failure: String?
+    @ObservationIgnored private let service = SMAppService.agent(plistName: SleepFiles.label + ".plist")
+    @ObservationIgnored private let shortcutKey = "sleep.shortcut"
+    @ObservationIgnored private var observer: NSObjectProtocol?
+    @ObservationIgnored private var check: Task<Void, Never>?
+    @ObservationIgnored private var cleanup: Task<Void, Never>?
+
+    init() {
+        if FileManager.default.fileExists(atPath: SleepFiles.plan.path) {
+            do { plan = try SleepFiles.read(SleepPlan.self, at: SleepFiles.plan) }
+            catch { failure = "设置读取失败。重新选择规则后可以保存。" }
+        }
+        if let data = UserDefaults.standard.data(forKey: shortcutKey) {
+            combo = try? JSONDecoder().decode(ShortcutBindings.self, from: data)
+        }
+        registerShortcut()
+        observer = DistributedNotificationCenter.default().addObserver(
+            forName: SleepFiles.statusChanged, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.refresh() }
+        }
+        refresh()
+        if enabled && !needsApproval { synchronize() }
+    }
+
+    var enabled: Bool { plan.isEnabled(at: Date(), ended: report.ended) }
+
+    var status: String {
+        if failure != nil { return "设置需要检查" }
+        guard enabled else {
+            if !report.released { return "正在恢复系统设置…" }
+            return plan.startedAt == nil ? "跟随系统设置" : "本次已结束"
+        }
+        if needsApproval { return "等待后台运行授权" }
+        guard running, report.appliedPlan == plan else { return "正在应用设置…" }
+        if report.problem != nil { return "控制未生效" }
+        if report.sensors.ac == false { return "使用电池 · 等待接电" }
+        if report.sensors.ac == nil { return "电源状态未知" }
+        if report.idleHeld { return report.displayHeld ? "已接电 · 屏幕常亮" : "已接电 · 保持唤醒" }
+        return report.armed ? "已接电 · 等待合盖" : "已接电 · 等待开盖"
+    }
+
+    var warning: String? {
+        if let failure { return failure }
+        if !enabled { return report.released ? nil : report.problem }
+        if needsApproval { return "请在“登录项与扩展”里允许工具箱在后台运行。" }
+        return report.appliedPlan == plan ? report.problem : nil
+    }
+
+    func refresh() {
+        if let current = try? SleepFiles.read(SleepReport.self, at: SleepFiles.report) {
+            report = current
+        }
+        needsApproval = service.status == .requiresApproval
+        running = service.status == .enabled && report.pid > 0 && kill(report.pid, 0) == 0
+        if running && report.appliedPlan == plan && failure == Self.timeout { failure = nil }
+        if report.released && failure == "尚未确认恢复睡眠，请重试。" { failure = nil }
+        if !enabled, service.status == .enabled, report.released, cleanup == nil {
+            // 临时任务合盖拔电后，留出 2 秒让后台完成睡眠复核。
+            cleanup = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(2.5))
+                guard let self, !Task.isCancelled else { return }
+                self.cleanup = nil
+                guard !self.enabled && self.report.released && self.service.status == .enabled else { return }
+                self.unregister()
+            }
+        }
+    }
+
+    func change(_ edit: (inout SleepPlan) -> Void) {
+        let wasOn = enabled
+        var next = plan
+        edit(&next)
+        if !wasOn { next.startedAt = nil }
+        else if next.duration != plan.duration { next.startedAt = Date() }
+        save(next)
+    }
+
+    func setEnabled(_ on: Bool, duration: SleepPlan.Duration? = nil) {
+        var next = plan
+        if let duration { next.duration = duration }
+        next.startedAt = on ? Date() : nil
+        save(next)
+    }
+
+    private func save(_ next: SleepPlan) {
+        do {
+            try SleepFiles.save(next, to: SleepFiles.plan)
+            plan = next
+            failure = nil
+            synchronize()
+        } catch {
+            failure = "保存失败。" + error.localizedDescription
+        }
+    }
+
+    func retry() { save(plan) }
+
+    func showLoginItems() { SMAppService.openSystemSettingsLoginItems() }
+
+    private static let timeout = "后台工具没有回报新状态，请检查登录项后重试。"
+
+    private func unregister() {
+        do {
+            try service.unregister()
+            running = false
+        } catch {
+            failure = "关闭失败。" + error.localizedDescription
+        }
+    }
+
+    private func synchronize() {
+        check?.cancel()
+        cleanup?.cancel()
+        cleanup = nil
+        let center = DistributedNotificationCenter.default()
+        do {
+            if enabled {
+                // 首次启动时，后台项目数据库里还没有这一条记录。
+                let status = service.status
+                if status == .notRegistered || status == .notFound {
+                    try service.register()
+                }
+                refresh()
+                guard !needsApproval else { return }
+                center.postNotificationName(SleepFiles.settingsChanged, object: nil, userInfo: nil,
+                                            deliverImmediately: true)
+                check = Task { [weak self] in
+                    try? await Task.sleep(for: .seconds(3))
+                    guard !Task.isCancelled, let self else { return }
+                    self.refresh()
+                    if self.enabled && !self.needsApproval &&
+                        (!self.running || self.report.appliedPlan != self.plan) {
+                        self.failure = Self.timeout
+                    }
+                }
+            } else if service.status == .enabled || service.status == .requiresApproval {
+                center.postNotificationName(SleepFiles.settingsChanged, object: nil, userInfo: nil,
+                                            deliverImmediately: true)
+                if service.status == .requiresApproval || (report.released && !running) {
+                    unregister()
+                } else {
+                    // 等待后台确认已清除合盖标志，避免在它执行恢复前终止进程。
+                    check = Task { [weak self] in
+                        try? await Task.sleep(for: .seconds(3))
+                        guard !Task.isCancelled, let self, !self.enabled else { return }
+                        self.refresh()
+                        if !self.report.released {
+                            self.failure = "尚未确认恢复睡眠，请重试。"
+                        }
+                    }
+                }
+            }
+        } catch {
+            refresh()
+            Log.info("防休眠登录项注册状态 \(service.status.rawValue)，\(error)")
+            if !needsApproval {
+                failure = (enabled ? "启用失败。" : "关闭失败。") + error.localizedDescription
+            }
+        }
+    }
+
+    func setShortcut(_ value: ShortcutBindings?) {
+        combo = value
+        if let value, let data = try? JSONEncoder().encode(value) {
+            UserDefaults.standard.set(data, forKey: shortcutKey)
+        } else {
+            UserDefaults.standard.removeObject(forKey: shortcutKey)
+        }
+        registerShortcut()
+    }
+
+    private func registerShortcut() {
+        registration = HotKeyCenter.shared.update(registration, to: combo) { [weak self] in
+            guard let self else { return }
+            self.refresh()
+            self.setEnabled(!self.enabled)
+            Toast.show(self.warning ?? (self.enabled ? "已开启接电防休眠 · " + self.plan.scope.title : "已关闭接电防休眠"))
+        }
+    }
+}
