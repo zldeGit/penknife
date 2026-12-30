@@ -19,6 +19,7 @@ struct WindowManagerView: View {
                             } else {
                                 Text("未授权。没有它挪不了别的应用的窗口。")
                                     .font(.callout)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.orange)
                                 Button("去授权", action: store.requestPermission)
                             }
@@ -87,9 +88,9 @@ struct WindowManagerView: View {
         .padding(.vertical, 2)
     }
 
-    private func tip(_ text: String) -> some View {
+    private func tip(_ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("·").foregroundStyle(.secondary)
+            Text(verbatim: "·").foregroundStyle(.secondary)
             Text(text)
         }
     }

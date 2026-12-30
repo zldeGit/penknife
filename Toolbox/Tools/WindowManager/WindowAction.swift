@@ -20,28 +20,28 @@ enum WindowAction: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .leftHalf: "左半屏"
-        case .rightHalf: "右半屏"
-        case .topHalf: "上半屏"
-        case .bottomHalf: "下半屏"
-        case .maximize: "最大化"
-        case .compactCenter: "缩小居中"
-        case .center: "居中"
-        case .nextDisplay: "移到下一块显示器"
+        case .leftHalf: String(localized: "左半屏")
+        case .rightHalf: String(localized: "右半屏")
+        case .topHalf: String(localized: "上半屏")
+        case .bottomHalf: String(localized: "下半屏")
+        case .maximize: String(localized: "最大化")
+        case .compactCenter: String(localized: "缩小居中")
+        case .center: String(localized: "居中")
+        case .nextDisplay: String(localized: "移到下一块显示器")
         }
     }
 
     /// 设置页里名称下面的一句说明。
     var detail: String {
         switch self {
-        case .leftHalf: "窗口占满屏幕左边一半"
-        case .rightHalf: "窗口占满屏幕右边一半"
-        case .topHalf: "窗口占满屏幕上边一半"
-        case .bottomHalf: "窗口占满屏幕下边一半"
-        case .maximize: "窗口铺满屏幕的可用区域，菜单栏和程序坞仍然看得见（不是系统的全屏）"
-        case .compactCenter: "窗口缩成屏幕的六成宽、七成高，放在正中间。和“最大化”相反，用来把铺满的窗口收回来"
-        case .center: "窗口挪到屏幕正中间，大小不变"
-        case .nextDisplay: "窗口挪到另一块显示器上，位置和大小按比例保持"
+        case .leftHalf: String(localized: "窗口占满屏幕左边一半")
+        case .rightHalf: String(localized: "窗口占满屏幕右边一半")
+        case .topHalf: String(localized: "窗口占满屏幕上边一半")
+        case .bottomHalf: String(localized: "窗口占满屏幕下边一半")
+        case .maximize: String(localized: "窗口铺满屏幕的可用区域，菜单栏和程序坞仍然看得见（不是系统的全屏）")
+        case .compactCenter: String(localized: "窗口缩成屏幕的六成宽、七成高，放在正中间。和“最大化”相反，用来把铺满的窗口收回来")
+        case .center: String(localized: "窗口挪到屏幕正中间，大小不变")
+        case .nextDisplay: String(localized: "窗口挪到另一块显示器上，位置和大小按比例保持")
         }
     }
 

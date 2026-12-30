@@ -19,33 +19,33 @@ enum DevTools {
 
         // 下面几种是"整段文字就是这个东西"，认出一种就不再往下猜。
         if let result = decodeJWT(text) {
-            return [DevConversion(title: "解析 JWT", result: result)]
+            return [DevConversion(title: String(localized: "解析 JWT"), result: result)]
         }
         if let result = timestampToDate(text) {
-            return [DevConversion(title: "转成时间", result: result)]
+            return [DevConversion(title: String(localized: "转成时间"), result: result)]
         }
         if isJSON(text) {
             // 挤在一行的给"格式化"，已经分行的给"压成一行"。
             let reformatted = text.contains("\n")
-                ? DevConversion(title: "压成一行", result: reformatJSON(text, pretty: false))
-                : DevConversion(title: "格式化 JSON", result: reformatJSON(text, pretty: true))
+                ? DevConversion(title: String(localized: "压成一行"), result: reformatJSON(text, pretty: false))
+                : DevConversion(title: String(localized: "格式化 JSON"), result: reformatJSON(text, pretty: true))
             // 接口返回的 JSON 里，中文常常是 \u4e2d 这种写法。有的话再多给一个"还原"按钮，还原后的内容排好版方便看。
             if let readable = decodeUnicodeEscapes(reformatJSON(text, pretty: true)) {
-                return [reformatted, DevConversion(title: "还原 \\u 转义", result: readable)]
+                return [reformatted, DevConversion(title: String(localized: "还原 \\u 转义"), result: readable)]
             }
             return [reformatted]
         }
         if let result = decodeBase64(text) {
-            return [DevConversion(title: "Base64 解码", result: result)]
+            return [DevConversion(title: String(localized: "Base64 解码"), result: result)]
         }
 
         // 这两种是"文字里夹着编码"，可以同时出现。
         var list: [DevConversion] = []
         if let result = decodeURL(text) {
-            list.append(DevConversion(title: "网址解码", result: result))
+            list.append(DevConversion(title: String(localized: "网址解码"), result: result))
         }
         if let result = decodeUnicodeEscapes(text) {
-            list.append(DevConversion(title: "还原 \\u 转义", result: result))
+            list.append(DevConversion(title: String(localized: "还原 \\u 转义"), result: result))
         }
         return list
     }
@@ -250,15 +250,15 @@ enum DevTools {
               isJSON(payload)
         else { return nil }
 
-        var result = "头部：\n" + reformatJSON(header, pretty: true)
-            + "\n\n内容：\n" + reformatJSON(payload, pretty: true)
+        var result = String(localized: "头部：") + "\n" + reformatJSON(header, pretty: true)
+            + "\n\n" + String(localized: "内容：") + "\n" + reformatJSON(payload, pretty: true)
 
         // 内容里的签发时间、过期时间是时间戳，顺手换成能读的时间。
         if let object = try? JSONSerialization.jsonObject(with: payloadData) as? [String: Any] {
-            let labels = [("iat", "签发时间"), ("nbf", "生效时间"), ("exp", "过期时间")]
+            let labels = [("iat", String(localized: "签发时间")), ("nbf", String(localized: "生效时间")), ("exp", String(localized: "过期时间"))]
             let lines = labels.compactMap { key, label -> String? in
                 guard let seconds = (object[key] as? NSNumber)?.doubleValue else { return nil }
-                return "\(label)：\(format(Date(timeIntervalSince1970: seconds)))"
+                return String(localized: "\(label)：\(format(Date(timeIntervalSince1970: seconds)))")
             }
             if !lines.isEmpty {
                 result += "\n\n" + lines.joined(separator: "\n")

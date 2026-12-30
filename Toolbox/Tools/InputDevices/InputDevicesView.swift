@@ -119,7 +119,7 @@ struct InputDevicesView: View {
         }
     }
 
-    private func warning(_ text: String) -> some View {
+    private func warning(_ text: LocalizedStringKey) -> some View {
         Label(text, systemImage: "exclamationmark.triangle.fill")
             .font(.callout)
             .foregroundStyle(.orange)
@@ -132,7 +132,7 @@ struct InputDevicesView: View {
     private func keyboardName(_ keyboard: KeyboardDevice) -> String {
         let sameName = store.keyboards.filter { $0.name == keyboard.name }
         guard sameName.count > 1, let index = sameName.firstIndex(of: keyboard) else { return keyboard.name }
-        return "\(keyboard.name)（\(index + 1)）"
+        return String(localized: "\(keyboard.name)（\(index + 1)）")
     }
 
     private func keyboardBinding(_ keyboard: KeyboardDevice) -> Binding<Bool> {

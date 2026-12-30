@@ -33,6 +33,7 @@ struct ClipboardView: View {
                             } else {
                                 Text("未授权。选中条目后只会放进剪贴板，要自己按 ⌘V。")
                                     .font(.callout)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.orange)
                                 Button("去授权") {
                                     KeySender.promptForTrust()
@@ -58,8 +59,8 @@ struct ClipboardView: View {
 
                 Section("怎么用") {
                     tip("1", "照常复制。工具箱会把复制过的文字和图片记下来，重启后还在。")
-                    tip("2", "按呼出快捷键打开列表。打字可以搜索，↑↓ 选择，回车粘贴到你正在用的应用里。")
-                    tip("3", "常用的内容可以置顶：置顶的排在最前面，清理旧记录时不会被删。")
+                    tip("2", "按呼出快捷键打开列表，默认选中最近的那条。打字可以搜索，↑↓ 选择，回车粘贴到你正在用的应用里。前九条可以按 ⌘1 到 ⌘9 直接粘贴。")
+                    tip("3", "常用的内容可以按 ⌘P 置顶：置顶的排在最前面，清理旧记录时不会被删。不要的按 ⌘D 删除。")
                     tip("4", "复制了时间戳、挤在一行的 JSON、Base64、网址编码、JWT 这类内容时，那一条旁边会多出转换按钮，点一下得到转换结果。")
                     tip("5", "右键一条文字，可以让 AI 翻译、总结它。")
                     tip("6", "不记录的内容：在访达里复制的文件；密码管理器声明不要记录的内容；超过 20 万字的文字。")
@@ -125,7 +126,7 @@ struct ClipboardView: View {
     private var textCount: Int { store.items.filter { $0.kind == .text }.count }
     private var imageCount: Int { store.items.filter { $0.kind == .image }.count }
 
-    private func tip(_ number: String, _ text: String) -> some View {
+    private func tip(_ number: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(number).foregroundStyle(.secondary).monospacedDigit()
             Text(text)

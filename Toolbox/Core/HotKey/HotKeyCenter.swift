@@ -22,6 +22,8 @@ final class HotKeyCenter {
 
     @ObservationIgnored private var actions: [UInt32: @MainActor () -> Void] = [:]
     @ObservationIgnored private var combos: [UInt32: KeyCombo] = [:]
+    /// 每项登记属于哪个功能，发生冲突时显示给用户。用的时候才取，AI 指令改名后显示的也是新名字。
+    @ObservationIgnored private var owners: [UInt32: @MainActor () -> String] = [:]
     @ObservationIgnored private var refs: [UInt32: EventHotKeyRef] = [:]
     @ObservationIgnored private var isSuspended = false
     @ObservationIgnored private var nextID: UInt32 = 1
@@ -37,8 +39,15 @@ final class HotKeyCenter {
         }
     }
 
-    func conflict(for combo: KeyCombo, excluding original: KeyCombo?) -> KeyCombo? {
-        combos.values.first { $0 != original && $0.overlaps(combo) }
+    /// 已经占用的组合键，以及占用它的功能。框选期间临时登记的按键没有名字。
+    struct Conflict {
+        let combo: KeyCombo
+        let owner: String?
+    }
+
+    func conflict(for combo: KeyCombo, excluding original: KeyCombo?) -> Conflict? {
+        combos.first { $0.value != original && $0.value.overlaps(combo) }
+            .map { Conflict(combo: $0.value, owner: owners[$0.key]?()) }
     }
 
     func isRegistered(_ combo: KeyCombo) -> Bool {
@@ -51,6 +60,12 @@ final class HotKeyCenter {
         if combo.hasSideRestrictions { return ensureSideTap() }
         // 从限定切回不限时，另一应用可能已占用整个组合。在覆盖旧设置前先试登记。
         guard original?.hasSideRestrictions == true else { return true }
+        return isAvailable(combo)
+    }
+
+    /// 向系统试登记一次再马上撤掉，看这组按键有没有被别处占用。手势和限定左右的不向系统登记，不用试。
+    func isAvailable(_ combo: KeyCombo) -> Bool {
+        guard !combo.isGesture, !combo.hasSideRestrictions else { return true }
         var probe: EventHotKeyRef?
         let status = RegisterEventHotKey(
             combo.keyCode, combo.modifiers, EventHotKeyID(signature: Self.signature, id: 0),
@@ -84,8 +99,10 @@ final class HotKeyCenter {
     }
 
     /// 只释放被删掉的绑定。追加键盘快捷键时，已有的三指轻点不会被注销、重新挂载。
+    /// owner 是这个功能的名字，例如“截图”，别处录到相同按键时用来提示。
     func update(
         _ previous: Registration?, to bindings: ShortcutBindings?,
+        owner: @escaping @MainActor () -> String,
         action: @escaping @MainActor () -> Void
     ) -> Registration? {
         defer { updateSideMonitoring() }
@@ -95,6 +112,7 @@ final class HotKeyCenter {
                 if bindings?.values.contains(combo) == true {
                     registration.ids[combo] = id
                     actions[id] = action
+                    owners[id] = owner
                 } else {
                     unregister(id)
                 }
@@ -104,6 +122,7 @@ final class HotKeyCenter {
         for combo in bindings.values where registration.ids[combo] == nil {
             if combo.isValid, let id = register(combo, action: action) {
                 registration.ids[combo] = id
+                owners[id] = owner
             } else {
                 registration.failed.insert(combo)
             }
@@ -206,6 +225,7 @@ final class HotKeyCenter {
             UnregisterEventHotKey(ref)
         }
         actions.removeValue(forKey: id)
+        owners.removeValue(forKey: id)
         if combos.removeValue(forKey: id)?.isGesture == true { updateGestureMonitoring() }
     }
 

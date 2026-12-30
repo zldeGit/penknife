@@ -14,9 +14,9 @@ struct SleepPlan: Codable, Equatable, Sendable {
 
         var title: String {
             switch self {
-            case .closed: "仅合盖"
-            case .both: "开盖和合盖"
-            case .open: "仅开盖"
+            case .closed: String(localized: "仅合盖")
+            case .both: String(localized: "开盖和合盖")
+            case .open: String(localized: "仅开盖")
             }
         }
     }
@@ -26,10 +26,10 @@ struct SleepPlan: Codable, Equatable, Sendable {
 
         var title: String {
             switch self {
-            case .always: "每次接电"
-            case .connection: "直到拔电"
-            case .halfHour: "30 分钟"
-            default: "\(rawValue / 60) 小时"
+            case .always: String(localized: "每次接电")
+            case .connection: String(localized: "直到拔电")
+            case .halfHour: String(localized: "30 分钟")
+            default: String(localized: "\(rawValue / 60) 小时")
             }
         }
     }

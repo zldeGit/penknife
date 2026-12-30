@@ -143,13 +143,13 @@ struct TextAIView: View {
         let saved = store.saveAPIKey(keyInput)
         // 不管成没成功都清空输入框，密钥不在界面上多留。
         keyInput = ""
-        keyMessage = saved ? nil : "没有存进钥匙串，请再试一次。"
+        keyMessage = saved ? nil : String(localized: "没有存进钥匙串，请再试一次。")
     }
 
     private func clearKey() {
         store.clearAPIKey()
         keyInput = ""
-        keyMessage = "已从钥匙串里清除。"
+        keyMessage = String(localized: "已从钥匙串里清除。")
     }
 
     // MARK: - 指令清单
@@ -164,6 +164,7 @@ struct TextAIView: View {
                     } else {
                         Text("未授权。取选中的文字、替换原文都需要它。")
                             .font(.callout)
+                            .fixedSize(horizontal: false, vertical: true)
                             .foregroundStyle(.orange)
                         Button("去授权", action: store.requestPermission)
                     }
@@ -200,12 +201,12 @@ struct TextAIView: View {
     private var usageSection: some View {
         Section("怎么用") {
             tip("1", "在任何软件里选中一段文字，按某条指令的快捷键。")
-            tip("2", "回答出现在文字旁边的小窗口里。可以复制，也可以点“替换原文”把选中的文字换成回答。小窗口按 Esc 或点右上角关闭。")
+            tip("2", "回答出现在文字旁边的小窗口里。可以复制，也可以点“替换原文”或按 ⌘回车，把选中的文字换成回答。小窗口按 Esc 或点右上角关闭。")
             tip("3", "这些指令在截图的“问 AI”和剪贴板历史里也能用，不用另外设置。")
         }
     }
 
-    private func tip(_ number: String, _ text: String) -> some View {
+    private func tip(_ number: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(number).foregroundStyle(.secondary).monospacedDigit()
             Text(text)

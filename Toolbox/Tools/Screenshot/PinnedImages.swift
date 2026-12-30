@@ -256,17 +256,17 @@ private final class PinnedImageView: NSView {
 
     override func rightMouseDown(with event: NSEvent) {
         let menu = NSMenu()
-        add("复制", #selector(copyImage), to: menu)
-        add("保存到文件", #selector(saveImage), to: menu)
+        add(String(localized: "复制"), #selector(copyImage), to: menu)
+        add(String(localized: "保存到文件"), #selector(saveImage), to: menu)
         menu.addItem(.separator())
-        add("画箭头", #selector(useArrow), to: menu).state = state.tool == .arrow ? .on : .off
-        add("画方框", #selector(useRectangle), to: menu).state = state.tool == .rectangle ? .on : .off
-        add("打码", #selector(useMosaic), to: menu).state = state.tool == .mosaic ? .on : .off
+        add(String(localized: "画箭头"), #selector(useArrow), to: menu).state = state.tool == .arrow ? .on : .off
+        add(String(localized: "画方框"), #selector(useRectangle), to: menu).state = state.tool == .rectangle ? .on : .off
+        add(String(localized: "打码"), #selector(useMosaic), to: menu).state = state.tool == .mosaic ? .on : .off
         if state.tool != nil {
-            add("结束标注", #selector(stopAnnotating), to: menu)
+            add(String(localized: "结束标注"), #selector(stopAnnotating), to: menu)
         }
         if !annotations.isEmpty {
-            add("撤销上一处标注", #selector(undoLast), to: menu)
+            add(String(localized: "撤销上一处标注"), #selector(undoLast), to: menu)
         }
         // 箭头和方框的颜色、粗细。选了之后会记住。
         let styles = AnnotationStyleStore.shared
@@ -276,23 +276,23 @@ private final class PinnedImageView: NSView {
             item.tag = index
             item.state = index == styles.colorIndex ? .on : .off
         }
-        menu.addItem(withTitle: "标注颜色", action: nil, keyEquivalent: "").submenu = colorMenu
+        menu.addItem(withTitle: String(localized: "标注颜色"), action: nil, keyEquivalent: "").submenu = colorMenu
         let widthMenu = NSMenu()
         for (index, width) in AnnotationStyleStore.widths.enumerated() {
             let item = add(width.name, #selector(pickWidth(_:)), to: widthMenu)
             item.tag = index
             item.state = index == styles.widthIndex ? .on : .off
         }
-        menu.addItem(withTitle: "标注粗细", action: nil, keyEquivalent: "").submenu = widthMenu
+        menu.addItem(withTitle: String(localized: "标注粗细"), action: nil, keyEquivalent: "").submenu = widthMenu
         menu.addItem(.separator())
         for percent in [100, 75, 50, 25] {
-            let item = add("透明度 \(percent)%", #selector(setOpacity(_:)), to: menu)
+            let item = add(String(localized: "透明度 \(percent)%"), #selector(setOpacity(_:)), to: menu)
             item.tag = percent
         }
-        add("恢复原始大小", #selector(resetSize), to: menu)
+        add(String(localized: "恢复原始大小"), #selector(resetSize), to: menu)
         menu.addItem(.separator())
-        add("关闭", #selector(closeThis), to: menu)
-        add("关闭全部贴图", #selector(closeAll), to: menu)
+        add(String(localized: "关闭"), #selector(closeThis), to: menu)
+        add(String(localized: "关闭全部贴图"), #selector(closeAll), to: menu)
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
 

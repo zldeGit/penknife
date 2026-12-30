@@ -99,17 +99,17 @@ final class AnnotationStyleStore {
     }
 
     static let palette: [PaletteColor] = [
-        PaletteColor(name: "红", red: 1.00, green: 0.23, blue: 0.19),
-        PaletteColor(name: "橙", red: 1.00, green: 0.58, blue: 0.00),
-        PaletteColor(name: "黄", red: 1.00, green: 0.80, blue: 0.00),
-        PaletteColor(name: "绿", red: 0.20, green: 0.78, blue: 0.35),
-        PaletteColor(name: "蓝", red: 0.00, green: 0.48, blue: 1.00),
-        PaletteColor(name: "紫", red: 0.69, green: 0.32, blue: 0.87),
-        PaletteColor(name: "黑", red: 0.00, green: 0.00, blue: 0.00),
-        PaletteColor(name: "白", red: 1.00, green: 1.00, blue: 1.00),
+        PaletteColor(name: String(localized: "红"), red: 1.00, green: 0.23, blue: 0.19),
+        PaletteColor(name: String(localized: "橙"), red: 1.00, green: 0.58, blue: 0.00),
+        PaletteColor(name: String(localized: "黄"), red: 1.00, green: 0.80, blue: 0.00),
+        PaletteColor(name: String(localized: "绿"), red: 0.20, green: 0.78, blue: 0.35),
+        PaletteColor(name: String(localized: "蓝"), red: 0.00, green: 0.48, blue: 1.00),
+        PaletteColor(name: String(localized: "紫"), red: 0.69, green: 0.32, blue: 0.87),
+        PaletteColor(name: String(localized: "黑"), red: 0.00, green: 0.00, blue: 0.00),
+        PaletteColor(name: String(localized: "白"), red: 1.00, green: 1.00, blue: 1.00),
     ]
 
-    static let widths: [(name: String, value: CGFloat)] = [("细", 2), ("中", 4), ("粗", 7)]
+    static let widths: [(name: String, value: CGFloat)] = [(String(localized: "细"), 2), (String(localized: "中"), 4), (String(localized: "粗"), 7)]
 
     private(set) var colorIndex: Int
     private(set) var widthIndex: Int

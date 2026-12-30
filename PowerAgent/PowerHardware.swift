@@ -32,20 +32,20 @@ final class PowerHardware {
     }
 
     func observe(_ changed: @escaping @MainActor () -> Void) throws {
-        guard Self.observer == nil else { throw Failure("已在监听电源变化") }
+        guard Self.observer == nil else { throw Failure(agentText("已在监听电源变化")) }
         Self.observer = self
         self.changed = changed
         do {
             guard let source = IOPSNotificationCreateRunLoopSource({ _ in PowerHardware.notify() }, nil)?
-                .takeRetainedValue() else { throw Failure("无法监听电源切换") }
+                .takeRetainedValue() else { throw Failure(agentText("无法监听电源切换")) }
             powerSource = source
             CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
 
             let domain = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
-            guard domain != 0 else { throw Failure("找不到系统电源服务") }
+            guard domain != 0 else { throw Failure(agentText("找不到系统电源服务")) }
             defer { IOObjectRelease(domain) }
             guard let port = IONotificationPortCreate(kIOMainPortDefault) else {
-                throw Failure("无法建立合盖监听")
+                throw Failure(agentText("无法建立合盖监听"))
             }
             notificationPort = port
             IONotificationPortSetDispatchQueue(port, .main)
@@ -53,10 +53,10 @@ final class PowerHardware {
                 // IOPM.h 的 kIOPMMessageClamshellStateChange 宏不能直接导入 Swift。
                 if message == 0xe0034100 { PowerHardware.notify() }
             }, nil, &lidNotification)
-            try Self.check(status, "无法监听合盖状态")
+            try Self.check(status, agentText("无法监听合盖状态"))
 
             guard CGDisplayRegisterReconfigurationCallback(Self.displayChanged, nil) == .success else {
-                throw Failure("无法监听显示器变化")
+                throw Failure(agentText("无法监听显示器变化"))
             }
             observingDisplays = true
             let center = NSWorkspace.shared.notificationCenter
@@ -127,11 +127,11 @@ final class PowerHardware {
     /// 这个状态和 powerd 共用，热插拔后需要重新写；关闭连接本身不会撤销。
     func setLidOverride(_ enabled: Bool) throws {
         let port = IOPMFindPowerManagement(kIOMainPortDefault)
-        guard port != 0 else { throw Failure("无法连接系统电源服务") }
+        guard port != 0 else { throw Failure(agentText("无法连接系统电源服务")) }
         defer { IOServiceClose(port) }
         var value: UInt64 = enabled ? 1 : 0
         let result = IOConnectCallScalarMethod(port, UInt32(kPMSetClamshellSleepState), &value, 1, nil, nil)
-        try Self.check(result, enabled ? "无法启用合盖唤醒" : "无法恢复合盖睡眠")
+        try Self.check(result, enabled ? agentText("无法启用合盖唤醒") : agentText("无法恢复合盖睡眠"))
     }
 
     func setIdleHold(_ enabled: Bool) throws {
@@ -146,18 +146,18 @@ final class PowerHardware {
         if enabled, id == nil {
             var newID: IOPMAssertionID = 0
             let status = IOPMAssertionCreateWithName(type as CFString, IOPMAssertionLevel(kIOPMAssertionLevelOn),
-                                                     "Toolbox 保持唤醒" as CFString, &newID)
-            try check(status, "无法保持唤醒")
+                                                     agentText("Toolbox 保持唤醒") as CFString, &newID)
+            try check(status, agentText("无法保持唤醒"))
             id = newID
         } else if !enabled, let oldID = id {
             let status = IOPMAssertionRelease(oldID)
-            if status != kIOReturnNotFound { try check(status, "无法解除保持唤醒") }
+            if status != kIOReturnNotFound { try check(status, agentText("无法解除保持唤醒")) }
             id = nil
         }
     }
 
     private static func check(_ status: IOReturn, _ message: String) throws {
-        if status != kIOReturnSuccess { throw Failure(String(format: "%@（0x%08x）", message, status)) }
+        if status != kIOReturnSuccess { throw Failure(agentText("\(message)（\(String(format: "0x%08x", status))）")) }
     }
 
     func sleepDisplay() throws { try request("displaysleepnow") }
@@ -170,7 +170,7 @@ final class PowerHardware {
         try process.run()
         process.waitUntilExit()
         guard process.terminationStatus == 0 else {
-            throw Failure("系统未接受 \(command) 请求（\(process.terminationStatus)）")
+            throw Failure(agentText("系统未接受 \(command) 请求（\(process.terminationStatus)）"))
         }
     }
 }

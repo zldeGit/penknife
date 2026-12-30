@@ -1,0 +1,5315 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    " 毫秒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : " ms"
+          }
+        }
+      }
+    },
+    "%@  按 C 复制" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@  Press C to copy"
+          }
+        }
+      }
+    },
+    "%@ · %@ 结束" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · ends %2$@"
+          }
+        }
+      }
+    },
+    "%@ 已用于“%@”。可%@。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is already used by “%2$@”. You can %3$@."
+          }
+        }
+      }
+    },
+    "%@ 已用于“%@”。请先改掉那边的，或换一组按键。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is already used by “%2$@”. Change it there first, or choose other keys."
+          }
+        }
+      }
+    },
+    "%@%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%@三指轻点" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Three-Finger Tap"
+          }
+        }
+      }
+    },
+    "%@失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ failed. %2$@"
+          }
+        }
+      }
+    },
+    "%@（%@）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@（%lld）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "%@（自动选 PNG 或 JPEG，哪个小用哪个）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (smaller of PNG or JPEG)"
+          }
+        }
+      }
+    },
+    "%@：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%lld × %lld 像素。发送前会缩到长边不超过 1600 像素。图上的标注会一起发出去。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld × %2$lld pixels. It is scaled down so the longer side is at most 1600 pixels. Annotations are included."
+          }
+        }
+      }
+    },
+    "%lld 小时" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld 条" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Items: %lld"
+          }
+        }
+      }
+    },
+    "30 分钟" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 minutes"
+          }
+        }
+      }
+    },
+    "AI 助手" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Assistant"
+          }
+        }
+      }
+    },
+    "AI 助手 · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Assistant · %@"
+          }
+        }
+      }
+    },
+    "Base64 解码" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decode Base64"
+          }
+        }
+      }
+    },
+    "Scroll Reverser 还开着，两边同时反向会抵消，请先退出它。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scroll Reverser is also running and the two cancel each other out. Quit it first."
+          }
+        }
+      }
+    },
+    "Toolbox 保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolbox is keeping this Mac awake"
+          }
+        }
+      }
+    },
+    "screenshot.folder" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshots"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "截图"
+          }
+        }
+      }
+    },
+    "“%@”这条指令还没有写要求。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” has no instructions yet."
+          }
+        }
+      }
+    },
+    "“%@”需要“辅助功能”授权才能取到选中的文字。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” needs Accessibility access to read the selected text.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+          }
+        }
+      }
+    },
+    "↑↓ 选择 · 回车粘贴 · ⌘1–9 直接粘贴 · ⌘P 置顶 · ⌘D 删除 · Esc 关闭 · 右键更多" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↑↓ select · Return paste · ⌘1–9 paste directly · ⌘P pin · ⌘D delete · Esc close · right-click for more"
+          }
+        }
+      }
+    },
+    "三指轻点" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three-Finger Tap"
+          }
+        }
+      }
+    },
+    "上半屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top Half"
+          }
+        }
+      }
+    },
+    "上次接电合盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last lid close on power"
+          }
+        }
+      }
+    },
+    "下半屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom Half"
+          }
+        }
+      }
+    },
+    "不思考" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "不指定（由服务自己决定）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not specified (let the service decide)"
+          }
+        }
+      }
+    },
+    "不记录的内容：在访达里复制的文件；密码管理器声明不要记录的内容；超过 20 万字的文字。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not recorded: files copied in Finder, content that password managers mark as private, and text longer than 200,000 characters."
+          }
+        }
+      }
+    },
+    "不限" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Either"
+          }
+        }
+      }
+    },
+    "中" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
+          }
+        }
+      }
+    },
+    "交给 AI 的要求，例如：把下面的文字改成正式的邮件语气" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What the AI should do, for example: Rewrite the text below as a formal email"
+          }
+        }
+      }
+    },
+    "仅右" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right"
+          }
+        }
+      }
+    },
+    "仅合盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid closed only"
+          }
+        }
+      }
+    },
+    "仅在 Windows App 中互换 Option 和 Command" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap Option and Command in Windows App only"
+          }
+        }
+      }
+    },
+    "仅左" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left"
+          }
+        }
+      }
+    },
+    "仅开盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid open only"
+          }
+        }
+      }
+    },
+    "仅清除 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear only %@"
+          }
+        }
+      }
+    },
+    "从开启时计时，到期或拔电即结束。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counts from when you turn it on. Ends when time is up or when unplugged."
+          }
+        }
+      }
+    },
+    "低" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low"
+          }
+        }
+      }
+    },
+    "使用引导…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Setup Guide…"
+          }
+        }
+      }
+    },
+    "使用时，选中的文字和截图会发给你在这里填的这个服务。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected text and screenshots you use with AI are sent to the service you enter here."
+          }
+        }
+      }
+    },
+    "使用电池 · 等待接电" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On battery · waiting for power"
+          }
+        }
+      }
+    },
+    "保存" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "保存位置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to"
+          }
+        }
+      }
+    },
+    "保存到 %@（S）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to %@ (S)"
+          }
+        }
+      }
+    },
+    "保存到文件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to File"
+          }
+        }
+      }
+    },
+    "保存失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save. %@"
+          }
+        }
+      }
+    },
+    "保存失败：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save: %@"
+          }
+        }
+      }
+    },
+    "保护模式" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protect"
+          }
+        }
+      }
+    },
+    "保护触控板两个上角" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protect the top corners of the trackpad"
+          }
+        }
+      }
+    },
+    "保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep awake"
+          }
+        }
+      }
+    },
+    "保留已有绑定，再添加一个快捷键或三指轻点" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the existing ones and add another hotkey or three-finger tap"
+          }
+        }
+      }
+    },
+    "修饰键位置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier Key Sides"
+          }
+        }
+      }
+    },
+    "先跳过" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        }
+      }
+    },
+    "全选" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select All"
+          }
+        }
+      }
+    },
+    "全部清空" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Everything"
+          }
+        }
+      }
+    },
+    "关着时只显示组合键和回车、方向键等。打开后打的每个字都会显示，输密码前请先关掉。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When off, only shortcuts and keys such as Return and the arrows are shown. When on, every character you type is shown, so turn this off before typing a password."
+          }
+        }
+      }
+    },
+    "关闭" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "关闭全部贴图" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close All Pinned Images"
+          }
+        }
+      }
+    },
+    "关闭失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t turn off. %@"
+          }
+        }
+      }
+    },
+    "关闭窗口" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Window"
+          }
+        }
+      }
+    },
+    "关闭防休眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off Sleep Prevention"
+          }
+        }
+      }
+    },
+    "关闭（Esc）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close (Esc)"
+          }
+        }
+      }
+    },
+    "其他功能" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "another feature"
+          }
+        }
+      }
+    },
+    "内容：" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payload:"
+          }
+        }
+      }
+    },
+    "内屏已熄灭" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in display turned off"
+          }
+        }
+      }
+    },
+    "内建触控板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in Trackpad"
+          }
+        }
+      }
+    },
+    "内置键盘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in Keyboard"
+          }
+        }
+      }
+    },
+    "分别设置修饰键使用左侧、右侧或不限" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose left, right or either side for each modifier key"
+          }
+        }
+      }
+    },
+    "切到其他应用后恢复原样。每把键盘的开关会单独保存，重连后继续生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keys return to normal in other apps. Each keyboard keeps its own setting, even after reconnecting."
+          }
+        }
+      }
+    },
+    "删除" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "删除这一条（⌘D）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this item (⌘D)"
+          }
+        }
+      }
+    },
+    "删除这条指令" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this command"
+          }
+        }
+      }
+    },
+    "剪切" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut"
+          }
+        }
+      }
+    },
+    "剪贴板历史" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard History"
+          }
+        }
+      }
+    },
+    "动作作用在当前最前面的那个窗口上，窗口在哪块显示器，就在哪块显示器上摆。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions apply to the frontmost window, on the display it’s currently on."
+          }
+        }
+      }
+    },
+    "动作和快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions and Hotkeys"
+          }
+        }
+      }
+    },
+    "勾上后开始记录你复制的内容，只存在本机" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts recording what you copy. Stored only on this Mac."
+          }
+        }
+      }
+    },
+    "区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱，再设置一次。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telling left and right modifier keys apart needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility, then set the hotkey again."
+          }
+        }
+      }
+    },
+    "区域高度" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner height"
+          }
+        }
+      }
+    },
+    "历史" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        }
+      }
+    },
+    "压成一行" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minify JSON"
+          }
+        }
+      }
+    },
+    "去授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow…"
+          }
+        }
+      }
+    },
+    "发送" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
+          }
+        }
+      }
+    },
+    "取消" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "取消添加" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel adding"
+          }
+        }
+      }
+    },
+    "取消置顶" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unpin"
+          }
+        }
+      }
+    },
+    "取消置顶（⌘P）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unpin (⌘P)"
+          }
+        }
+      }
+    },
+    "只回复两个字：正常" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reply with one word only: OK"
+          }
+        }
+      }
+    },
+    "只恢复范围和保护时长，保留已选设备。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resets only the corner size and time. Your selected trackpads are kept."
+          }
+        }
+      }
+    },
+    "可选" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "右" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "R"
+          }
+        }
+      }
+    },
+    "右半屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right Half"
+          }
+        }
+      }
+    },
+    "右键一条文字，可以让 AI 翻译、总结它。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right-click a text item to have AI translate or summarize it."
+          }
+        }
+      }
+    },
+    "合盖后内屏熄灭，任务继续运行。开盖时按系统设置休眠。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the lid closed, the built-in display turns off and tasks keep running. With it open, the Mac sleeps as usual."
+          }
+        }
+      }
+    },
+    "名称" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "后台工具没有回报新状态，请检查登录项后重试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The background helper hasn’t reported back. Check Login Items and try again."
+          }
+        }
+      }
+    },
+    "启用失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t turn on. %@"
+          }
+        }
+      }
+    },
+    "呼出快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show history"
+          }
+        }
+      }
+    },
+    "和“%@”用了相同的按键，请换一组。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same keys as “%@”. Choose others."
+          }
+        }
+      }
+    },
+    "回答出现在文字旁边的小窗口里。可以复制，也可以点“替换原文”或按 ⌘回车，把选中的文字换成回答。小窗口按 Esc 或点右上角关闭。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer appears in a small window next to the text. Copy it, or click Replace Original or press ⌘Return to swap it in. Press Esc or click the close button to close the window."
+          }
+        }
+      }
+    },
+    "回答没有生成完就断了：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The answer was cut off: %@"
+          }
+        }
+      }
+    },
+    "图片" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
+          }
+        }
+      }
+    },
+    "图片 %lld × %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image %1$lld × %2$lld"
+          }
+        }
+      }
+    },
+    "图片/%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pictures/%@"
+          }
+        }
+      }
+    },
+    "在不改变原意和语言的前提下，把下面的文字改得更通顺、更简洁。只输出改好的文字。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make the text below clearer and more concise without changing its meaning or language. Output only the improved text."
+          }
+        }
+      }
+    },
+    "在任何地方按下快捷键：应用没开就启动，开着就切到最前面；已经在最前面时再按一次就隐藏。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press a hotkey anywhere: the app launches if it isn’t running, or comes to the front if it is. Press again while it’s in front to hide it."
+          }
+        }
+      }
+    },
+    "在任何软件里选中一段文字，按某条指令的快捷键。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select text in any app and press a command’s hotkey."
+          }
+        }
+      }
+    },
+    "在任何软件里选中文字，按快捷键，让 AI 翻译、润色、解释或总结。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select text in any app and press a hotkey to have AI translate, polish, explain or summarize it."
+          }
+        }
+      }
+    },
+    "在访达中显示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        }
+      }
+    },
+    "复制" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        }
+      }
+    },
+    "复制一些文字或图片后，它们会出现在这里。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text and images you copy will show up here."
+          }
+        }
+      }
+    },
+    "复制了时间戳、挤在一行的 JSON、Base64、网址编码、JWT 这类内容时，那一条旁边会多出转换按钮，点一下得到转换结果。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you copy a timestamp, single-line JSON, Base64, URL-encoded text or a JWT, a convert button appears next to that item."
+          }
+        }
+      }
+    },
+    "复制到剪贴板（C）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy to the clipboard (C)"
+          }
+        }
+      }
+    },
+    "外接妙控板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magic Trackpad"
+          }
+        }
+      }
+    },
+    "大小固定的窗口（例如系统设置）只会被挪动，不会被拉伸。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fixed-size windows (such as System Settings) are moved but not resized."
+          }
+        }
+      }
+    },
+    "头部：" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Header:"
+          }
+        }
+      }
+    },
+    "始终" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always"
+          }
+        }
+      }
+    },
+    "它待在菜单栏里，按快捷键时才出现。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It lives in the menu bar and appears when you press a hotkey."
+          }
+        }
+      }
+    },
+    "完成" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "定格画面，可以画箭头、打码、贴在屏幕上" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freeze the screen, draw arrows, pixelate, or pin it on top"
+          }
+        }
+      }
+    },
+    "密钥" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API key"
+          }
+        }
+      }
+    },
+    "密钥存在系统的钥匙串里，不在工程文件和设置文件里，保存后这里也不会再显示它。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The key is stored in the macOS Keychain, not in any settings file, and isn’t shown here again after saving."
+          }
+        }
+      }
+    },
+    "密钥状态" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key status"
+          }
+        }
+      }
+    },
+    "将 %@ 设为「%@」" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "set %1$@ to “%2$@”"
+          }
+        }
+      }
+    },
+    "将指针移到按钮上，抬手后用上角轻点。成功拦截时，按钮收到的次数不变。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the pointer over the button, lift your finger, then tap a top corner. If the tap is blocked, the count on the button doesn’t change."
+          }
+        }
+      }
+    },
+    "尚未保存。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not saved yet. %@"
+          }
+        }
+      }
+    },
+    "尚未确认恢复睡眠，请重试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t confirm that normal sleep was restored. Please try again."
+          }
+        }
+      }
+    },
+    "居中" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center"
+          }
+        }
+      }
+    },
+    "屏幕录制" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Recording"
+          }
+        }
+      }
+    },
+    "屏幕录制授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen Recording access"
+          }
+        }
+      }
+    },
+    "工具箱" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolbox"
+          }
+        }
+      }
+    },
+    "工具箱要替你按键才能打开它，需要在“隐私与安全性 › 辅助功能”里给工具箱授权。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolbox opens this by pressing keys for you, so it needs to be allowed in Privacy & Security › Accessibility."
+          }
+        }
+      }
+    },
+    "左" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L"
+          }
+        }
+      }
+    },
+    "左半屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left Half"
+          }
+        }
+      }
+    },
+    "已从钥匙串里清除。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed from Keychain."
+          }
+        }
+      }
+    },
+    "已保存到 %@/%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved to %1$@/%2$@"
+          }
+        }
+      }
+    },
+    "已保存到钥匙串" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved in Keychain"
+          }
+        }
+      }
+    },
+    "已停止显示按键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped showing keystrokes"
+          }
+        }
+      }
+    },
+    "已关闭接电防休眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep prevention off"
+          }
+        }
+      }
+    },
+    "已占用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In use"
+          }
+        }
+      }
+    },
+    "已在监听电源变化" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already watching for power changes"
+          }
+        }
+      }
+    },
+    "已复制" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied"
+          }
+        }
+      }
+    },
+    "已复制到剪贴板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied to the clipboard"
+          }
+        }
+      }
+    },
+    "已复制颜色 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied color %@"
+          }
+        }
+      }
+    },
+    "已开启" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "已开启接电防休眠 · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep prevention on · %@"
+          }
+        }
+      }
+    },
+    "已拦截最近一次角落操作。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last corner action was blocked."
+          }
+        }
+      }
+    },
+    "已授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed"
+          }
+        }
+      }
+    },
+    "已接电 · 保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugged in · staying awake"
+          }
+        }
+      }
+    },
+    "已接电 · 屏幕常亮" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugged in · display stays on"
+          }
+        }
+      }
+    },
+    "已接电 · 等待合盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugged in · waiting for lid close"
+          }
+        }
+      }
+    },
+    "已接电 · 等待开盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugged in · waiting for lid open"
+          }
+        }
+      }
+    },
+    "已提取并复制到剪贴板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text extracted and copied to the clipboard"
+          }
+        }
+      }
+    },
+    "已放进剪贴板，按 ⌘V 粘贴" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copied to the clipboard. Press ⌘V to paste."
+          }
+        }
+      }
+    },
+    "已用于“%@”，请换一组。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already used by “%@”. Choose others."
+          }
+        }
+      }
+    },
+    "已用于“%@”，请改掉其中一个。其他绑定仍可使用。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already used by “%@”. Change one of them. Your other hotkeys here still work."
+          }
+        }
+      }
+    },
+    "已被系统或其他应用占用，请换一组。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used by macOS or another app. Choose others."
+          }
+        }
+      }
+    },
+    "已被系统或其他应用占用，请换一组按键。其他绑定仍可使用。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Used by macOS or another app. Choose other keys. Your other hotkeys here still work."
+          }
+        }
+      }
+    },
+    "已记录" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recorded"
+          }
+        }
+      }
+    },
+    "已设为始终允许" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Always allowed"
+          }
+        }
+      }
+    },
+    "已设置快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Hotkeys"
+          }
+        }
+      }
+    },
+    "已转换，结果已放进剪贴板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Converted and copied to the clipboard"
+          }
+        }
+      }
+    },
+    "已连接 %lld 把键盘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboards connected: %lld"
+          }
+        }
+      }
+    },
+    "已选的触控板未连接，防误触暂未生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected trackpad isn’t connected, so protection is inactive."
+          }
+        }
+      }
+    },
+    "常用的内容可以按 ⌘P 置顶：置顶的排在最前面，清理旧记录时不会被删。不要的按 ⌘D 删除。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press ⌘P to pin the things you use often. Pinned items stay on top and are kept when old items are removed. Press ⌘D to delete an item."
+          }
+        }
+      }
+    },
+    "应用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apps"
+          }
+        }
+      }
+    },
+    "开关快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toggle hotkey"
+          }
+        }
+      }
+    },
+    "开启防休眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On Sleep Prevention"
+          }
+        }
+      }
+    },
+    "开始使用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "开始显示按键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Showing keystrokes"
+          }
+        }
+      }
+    },
+    "开机时自动打开" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open at login"
+          }
+        }
+      }
+    },
+    "开盖和合盖" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lid open or closed"
+          }
+        }
+      }
+    },
+    "开盖和合盖都能持续运行，合盖时只熄灭内屏。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasks keep running with the lid open or closed. Closing the lid only turns off the built-in display."
+          }
+        }
+      }
+    },
+    "开盖时任务持续运行，合盖后按系统设置休眠。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasks keep running with the lid open. With it closed, the Mac sleeps as usual."
+          }
+        }
+      }
+    },
+    "开盖时让屏幕常亮" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the display on while the lid is open"
+          }
+        }
+      }
+    },
+    "当前这一项" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "this action"
+          }
+        }
+      }
+    },
+    "录制快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record Hotkey"
+          }
+        }
+      }
+    },
+    "快捷键打开应用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Hotkeys"
+          }
+        }
+      }
+    },
+    "怎么用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to Use"
+          }
+        }
+      }
+    },
+    "思考等级" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reasoning effort"
+          }
+        }
+      }
+    },
+    "总结" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarize"
+          }
+        }
+      }
+    },
+    "恢复原始大小" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual Size"
+          }
+        }
+      }
+    },
+    "恢复合盖睡眠失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t restore sleep on lid close. %@"
+          }
+        }
+      }
+    },
+    "恢复预置指令" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Built-in Commands"
+          }
+        }
+      }
+    },
+    "想用的时候，点菜单栏里的工具箱图标。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the Toolbox icon in the menu bar whenever you need it."
+          }
+        }
+      }
+    },
+    "或者直接写一句问题，回车发送" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or type a question and press Return"
+          }
+        }
+      }
+    },
+    "截图" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot"
+          }
+        }
+      }
+    },
+    "截图 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot %@"
+          }
+        }
+      }
+    },
+    "截图失败，请重试" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot failed. Please try again."
+          }
+        }
+      }
+    },
+    "截图快捷键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshot hotkey"
+          }
+        }
+      }
+    },
+    "截图要用，允许后需要重新打开工具箱" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For screenshots. Reopen Toolbox after allowing it."
+          }
+        }
+      }
+    },
+    "截图需要“屏幕录制”授权。\n请在 系统设置 › 隐私与安全性 › 屏幕录制 里打开工具箱，然后退出并重新打开工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screenshots need Screen Recording access.\nTurn on Toolbox in System Settings › Privacy & Security › Screen & System Audio Recording, then quit and reopen Toolbox."
+          }
+        }
+      }
+    },
+    "手指滑入任一上角也会触发保护，抬手后解除。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sliding into a top corner also triggers protection. It ends when you lift your fingers."
+          }
+        }
+      }
+    },
+    "手指进入保护区后，暂停移动、点击、拖动和手势，直到全部抬起。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a finger enters a protected corner, pointer movement, clicks, drags and gestures pause until all fingers lift."
+          }
+        }
+      }
+    },
+    "手掌先放在角落，按键时也会开始保护。时长只影响新落点。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A palm already resting in a corner is also ignored once you start typing. The time only affects new touches."
+          }
+        }
+      }
+    },
+    "打字时" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While Typing"
+          }
+        }
+      }
+    },
+    "打开工具箱…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Toolbox…"
+          }
+        }
+      }
+    },
+    "打开应用 · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open App · %@"
+          }
+        }
+      }
+    },
+    "打开登录项" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Login Items"
+          }
+        }
+      }
+    },
+    "打开键盘设置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Keyboard Settings"
+          }
+        }
+      }
+    },
+    "打开隐私与安全性设置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Privacy & Security Settings"
+          }
+        }
+      }
+    },
+    "打码" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelate"
+          }
+        }
+      }
+    },
+    "打码：把一块区域变成色块（M），再点一次结束" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixelate: cover an area with blocks (M). Click again to finish."
+          }
+        }
+      }
+    },
+    "找不到系统电源服务" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t find the system power service"
+          }
+        }
+      }
+    },
+    "把下面的内容翻译一下：如果它是中文，就译成英文；如果是其他语言，就译成中文。只输出译文，不要解释，不要加引号。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate the text below. If it is in English, translate it into Chinese. If it is in any other language, translate it into English. Output only the translation, with no explanation and no quotation marks."
+          }
+        }
+      }
+    },
+    "把删掉的预置指令（润色、解释、总结）补回来，不会动你改过的。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brings back deleted built-in commands (Polish, Explain, Summarize). Commands you’ve changed are left alone."
+          }
+        }
+      }
+    },
+    "把图里的文字提取出来（O）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract the text in this image (O)"
+          }
+        }
+      }
+    },
+    "把按下的键显示在屏幕下方" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show pressed keys at the bottom of the screen"
+          }
+        }
+      }
+    },
+    "把这张图发给 AI（Q）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this image to the AI (Q)"
+          }
+        }
+      }
+    },
+    "拔电后恢复正常睡眠，下次接电自动生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal sleep returns when unplugged, and this turns on again the next time you plug in."
+          }
+        }
+      }
+    },
+    "拷贝" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy"
+          }
+        }
+      }
+    },
+    "指令清单" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commands"
+          }
+        }
+      }
+    },
+    "按下后才识别到触点，已拦截后续操作。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The touch was recognized after the press. The rest of the action was blocked."
+          }
+        }
+      }
+    },
+    "按下后，工具箱替你按 %@ 打开聚焦，再按 %@ 切到剪贴板历史；再按一次收起。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toolbox presses %1$@ to open Spotlight, then %2$@ to switch to clipboard history. Press again to close it."
+          }
+        }
+      }
+    },
+    "按下快捷键，画面就会定格。移动鼠标时，悬浮提示和菜单也会留在图里。点一下选中蓝框内的区域，滚动滚轮可扩大或缩小范围，也可以直接拖动框选。按 Esc 或点右键取消。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the hotkey to freeze the screen, tooltips and menus included. Click to take the area in the blue frame, scroll to make it larger or smaller, or drag to select your own. Press Esc or right-click to cancel."
+          }
+        }
+      }
+    },
+    "按下时光圈轻轻收紧，按住时保持显示，松开后淡出。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A ring tightens when you press, stays while you hold, and fades when you release."
+          }
+        }
+      }
+    },
+    "按住这里可以拖动窗口" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag here to move the window"
+          }
+        }
+      }
+    },
+    "按呼出快捷键打开列表，默认选中最近的那条。打字可以搜索，↑↓ 选择，回车粘贴到你正在用的应用里。前九条可以按 ⌘1 到 ⌘9 直接粘贴。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the hotkey to open the list with the latest item selected. Type to search, use ↑↓ to select, and press Return to paste into the app you’re using. Press ⌘1 to ⌘9 to paste one of the first nine items directly."
+          }
+        }
+      }
+    },
+    "按快捷键或三指轻点，可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press a hotkey or tap with three fingers, with ⌘⌥⌃⇧ if you like. Press Esc to cancel or Delete to clear this one."
+          }
+        }
+      }
+    },
+    "按快捷键框选一块区域，然后选择：复制到剪贴板、贴在屏幕上，或保存成文件。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press the hotkey, select an area, then copy it, pin it to the screen or save it as a file."
+          }
+        }
+      }
+    },
+    "按钮条上还可以：在图上画箭头、画方框、打码（之后复制、保存、贴图都带着标注），箭头和方框的颜色、粗细可以选，选过会记住；画好的方框和箭头，按住它的线可以拖动挪位置；提取图里的文字；把图发给 AI 提问。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The buttons also let you draw arrows and boxes, pixelate areas, extract text and ask AI about the image. Annotations are kept when you copy, save or pin. The color and thickness you choose are remembered. Drag the edge of a box or arrow to move it."
+          }
+        }
+      }
+    },
+    "按键之后" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a key press"
+          }
+        }
+      }
+    },
+    "按键或三指轻点…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press keys or tap…"
+          }
+        }
+      }
+    },
+    "换个词试试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try another word."
+          }
+        }
+      }
+    },
+    "授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissions"
+          }
+        }
+      }
+    },
+    "授权后可识别更多控件。未授权时仍可框选窗口和图中的清晰矩形。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow it to detect more controls. Windows and clear boxes work without it."
+          }
+        }
+      }
+    },
+    "接口地址" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
+          }
+        }
+      }
+    },
+    "接口地址、模型、密钥三样要先填齐。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill in the address, model and API key first."
+          }
+        }
+      }
+    },
+    "接口地址不对：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid address: %@"
+          }
+        }
+      }
+    },
+    "接口按 OpenAI 的格式调用。地址是 http:// 开头的（不加密的）可能被系统拦截，报错时会显示原因。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests use the OpenAI format. Unencrypted addresses starting with http:// may be blocked by macOS; if so, the error explains why."
+          }
+        }
+      }
+    },
+    "接口正常。AI 回答的是：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection works. The AI replied: %@"
+          }
+        }
+      }
+    },
+    "接口设置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Service"
+          }
+        }
+      }
+    },
+    "接口返回了错误（状态码 %lld）：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service returned an error (status %1$lld): %2$@"
+          }
+        }
+      }
+    },
+    "接口返回的内容看不懂：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t understand the response: %@"
+          }
+        }
+      }
+    },
+    "接电时" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While Plugged In"
+          }
+        }
+      }
+    },
+    "接电时 · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On power · %@"
+          }
+        }
+      }
+    },
+    "接电防休眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevent sleep on power"
+          }
+        }
+      }
+    },
+    "接触时未处于打字保护时段，已放行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed: the touch wasn’t within the typing protection time."
+          }
+        }
+      }
+    },
+    "控制合盖睡眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preventing sleep on lid close"
+          }
+        }
+      }
+    },
+    "控制屏幕常亮" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeping the display on"
+          }
+        }
+      }
+    },
+    "控制未生效" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not in effect"
+          }
+        }
+      }
+    },
+    "控制空闲睡眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preventing idle sleep"
+          }
+        }
+      }
+    },
+    "推荐的快捷键，点一下可以改" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested hotkeys (click to change)"
+          }
+        }
+      }
+    },
+    "提取文字失败：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t extract text: %@"
+          }
+        }
+      }
+    },
+    "提取的文字（已复制）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extracted Text (Copied)"
+          }
+        }
+      }
+    },
+    "搜索剪贴板历史" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search clipboard history"
+          }
+        }
+      }
+    },
+    "搜索应用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search apps"
+          }
+        }
+      }
+    },
+    "摆放时会避开菜单栏和程序坞。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The menu bar and Dock are kept clear."
+          }
+        }
+      }
+    },
+    "摆放窗口需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arranging windows needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+          }
+        }
+      }
+    },
+    "撤销" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
+          }
+        }
+      }
+    },
+    "撤销上一处标注" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo Last Annotation"
+          }
+        }
+      }
+    },
+    "撤销上一处标注（Z）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo the last annotation (Z)"
+          }
+        }
+      }
+    },
+    "操作来源与所选触控板不符，已放行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed: the action didn’t come from a selected trackpad."
+          }
+        }
+      }
+    },
+    "放弃这张图（Esc）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard this image (Esc)"
+          }
+        }
+      }
+    },
+    "文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        }
+      }
+    },
+    "文字 %lld 条（最多 %lld），图片 %lld 张（最多 %lld）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text: %1$lld (up to %2$lld), images: %3$lld (up to %4$lld)"
+          }
+        }
+      }
+    },
+    "新指令" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Command"
+          }
+        }
+      }
+    },
+    "无法保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t keep the Mac awake"
+          }
+        }
+      }
+    },
+    "无法启动左右修饰键监听，已保留原设置。请重新打开工具箱再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t tell left and right modifier keys apart. Your previous setting was kept. Reopen Toolbox and try again."
+          }
+        }
+      }
+    },
+    "无法启动左右修饰键监听，请重新打开工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t tell left and right modifier keys apart. Reopen Toolbox."
+          }
+        }
+      }
+    },
+    "无法启用合盖唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t keep the Mac awake with the lid closed"
+          }
+        }
+      }
+    },
+    "无法建立合盖监听" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t set up lid monitoring"
+          }
+        }
+      }
+    },
+    "无法恢复合盖睡眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t restore sleep on lid close"
+          }
+        }
+      }
+    },
+    "无法监听合盖状态" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t watch the lid state"
+          }
+        }
+      }
+    },
+    "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t detect when keys are pressed, so protection may be late if your palm is already down. Check Accessibility access."
+          }
+        }
+      }
+    },
+    "无法监听显示器变化" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t watch for display changes"
+          }
+        }
+      }
+    },
+    "无法监听电源切换" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t watch for power source changes"
+          }
+        }
+      }
+    },
+    "无法监听鼠标点击，请检查工具箱的辅助功能权限后再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t detect mouse clicks. Check Toolbox’s Accessibility access and try again."
+          }
+        }
+      }
+    },
+    "无法确定是哪块触控板，已放行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed: couldn’t tell which trackpad it came from."
+          }
+        }
+      }
+    },
+    "无法确认电源或上盖状态，暂时按系统设置休眠。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t confirm the power or lid state. Following system sleep settings for now."
+          }
+        }
+      }
+    },
+    "无法解除保持唤醒" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t stop keeping the Mac awake"
+          }
+        }
+      }
+    },
+    "无法读取防休眠设置，已请求恢复系统默认行为。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t read the sleep prevention settings. The system default has been requested."
+          }
+        }
+      }
+    },
+    "无法连接系统电源服务" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t connect to the system power service"
+          }
+        }
+      }
+    },
+    "显示按键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keystroke Display"
+          }
+        }
+      }
+    },
+    "显示按键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Showing keystrokes needs Accessibility access.\nTurn on Toolbox in System Settings › Privacy & Security › Accessibility."
+          }
+        }
+      }
+    },
+    "显示按键（开/关）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Keystrokes (On/Off)"
+          }
+        }
+      }
+    },
+    "普通打字也显示" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show regular typing too"
+          }
+        }
+      }
+    },
+    "暂停记录" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause recording"
+          }
+        }
+      }
+    },
+    "暂未检测到键盘，连接后会自动显示。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No keyboard found. Keyboards appear here when connected."
+          }
+        }
+      }
+    },
+    "替你粘贴、读取选中的文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pastes for you and reads selected text"
+          }
+        }
+      }
+    },
+    "替换原文" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace Original"
+          }
+        }
+      }
+    },
+    "最大化" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximize"
+          }
+        }
+      }
+    },
+    "最小化" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimize"
+          }
+        }
+      }
+    },
+    "最近一次角落接触已纳入保护。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The last corner touch was protected."
+          }
+        }
+      }
+    },
+    "最高" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Highest"
+          }
+        }
+      }
+    },
+    "有效期" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duration"
+          }
+        }
+      }
+    },
+    "服务商给的接口地址，通常以 /v1 结尾" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your provider, usually ending in /v1"
+          }
+        }
+      }
+    },
+    "服务商给的模型名，照原样填" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The exact model name from your provider"
+          }
+        }
+      }
+    },
+    "未启用" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inactive"
+          }
+        }
+      }
+    },
+    "未命名键盘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unnamed Keyboard"
+          }
+        }
+      }
+    },
+    "未授权。取选中的文字、替换原文都需要它。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed. Needed to read and replace text."
+          }
+        }
+      }
+    },
+    "未授权。授权后要退出并重新打开工具箱才生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed. Reopen Toolbox after allowing it."
+          }
+        }
+      }
+    },
+    "未授权。没有它挪不了别的应用的窗口。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed. Windows can’t be moved without it."
+          }
+        }
+      }
+    },
+    "未授权。选中条目后只会放进剪贴板，要自己按 ⌘V。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not allowed. Items are only copied; press ⌘V yourself."
+          }
+        }
+      }
+    },
+    "未检测到触控板，连接后会自动显示。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No trackpad found. Trackpads appear here when connected."
+          }
+        }
+      }
+    },
+    "未能开启角落保护，请检查辅助功能权限。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t turn on corner protection. Check Accessibility access."
+          }
+        }
+      }
+    },
+    "未能更新这把键盘的改键设置，请重新连接这把键盘后再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t update the key swap for this keyboard. Reconnect it and try again."
+          }
+        }
+      }
+    },
+    "未设置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
+    "本次已结束" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ended"
+          }
+        }
+      }
+    },
+    "本次拔电后自动关闭，下次需手动开启。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turns off when unplugged. Turn it on again yourself next time."
+          }
+        }
+      }
+    },
+    "松开鼠标后，截下的图留在原位不动，旁边出现一条按钮：复制、贴图、保存、取消。也可以直接按 C、T、S、Esc。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After you release the mouse, the image stays in place with a row of buttons: Copy, Pin, Save and Cancel. You can also press C, T, S or Esc."
+          }
+        }
+      }
+    },
+    "极少" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimal"
+          }
+        }
+      }
+    },
+    "标注粗细" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annotation Thickness"
+          }
+        }
+      }
+    },
+    "标注颜色" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annotation Color"
+          }
+        }
+      }
+    },
+    "格式化 JSON" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format JSON"
+          }
+        }
+      }
+    },
+    "框选时鼠标旁边会显示所指位置的颜色值，按 C 复制它并退出。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While selecting, the color under the pointer is shown. Press C to copy it and exit."
+          }
+        }
+      }
+    },
+    "检测到 Karabiner 虚拟键盘。如改键不生效，请检查 Karabiner 是否接管了键盘。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Karabiner virtual keyboard was found. If key swapping doesn’t work, check whether Karabiner has taken over the keyboard."
+          }
+        }
+      }
+    },
+    "模型" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model"
+          }
+        }
+      }
+    },
+    "横向滚动也反向" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse horizontal scrolling too"
+          }
+        }
+      }
+    },
+    "橙" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orange"
+          }
+        }
+      }
+    },
+    "欢迎使用工具箱" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Toolbox"
+          }
+        }
+      }
+    },
+    "正在应用设置…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applying settings…"
+          }
+        }
+      }
+    },
+    "正在恢复系统设置…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restoring system settings…"
+          }
+        }
+      }
+    },
+    "正在测试…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testing…"
+          }
+        }
+      }
+    },
+    "正在生成…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing…"
+          }
+        }
+      }
+    },
+    "正在等 AI 回答…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for the AI…"
+          }
+        }
+      }
+    },
+    "正在识别文字…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recognizing text…"
+          }
+        }
+      }
+    },
+    "每侧宽度" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner width"
+          }
+        }
+      }
+    },
+    "每次接电" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whenever plugged in"
+          }
+        }
+      }
+    },
+    "没有存进钥匙串，请再试一次。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save to Keychain. Please try again."
+          }
+        }
+      }
+    },
+    "没有找到" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No matches"
+          }
+        }
+      }
+    },
+    "没有找到可以摆放的窗口" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No window to arrange"
+          }
+        }
+      }
+    },
+    "没有选中文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text selected"
+          }
+        }
+      }
+    },
+    "没能修改开机自动打开：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t change Open at login: %@"
+          }
+        }
+      }
+    },
+    "测试" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test"
+          }
+        }
+      }
+    },
+    "测试点击  ·  按钮收到 %lld 次" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Click  ·  Received: %lld"
+          }
+        }
+      }
+    },
+    "测试连接" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Connection"
+          }
+        }
+      }
+    },
+    "测试防误触" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Palm Guard"
+          }
+        }
+      }
+    },
+    "润色" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Polish"
+          }
+        }
+      }
+    },
+    "添加快捷键或三指轻点" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a hotkey or three-finger tap"
+          }
+        }
+      }
+    },
+    "添加指令" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Command"
+          }
+        }
+      }
+    },
+    "清掉的记录不能恢复。系统剪贴板里当前的内容不受影响。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleared items can’t be recovered. What’s on the system clipboard now isn’t affected."
+          }
+        }
+      }
+    },
+    "清空剪贴板历史？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear clipboard history?"
+          }
+        }
+      }
+    },
+    "清空历史…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear History…"
+          }
+        }
+      }
+    },
+    "清空，但保留置顶的" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear All but Pinned Items"
+          }
+        }
+      }
+    },
+    "清除 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear %@"
+          }
+        }
+      }
+    },
+    "清除密钥" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Key"
+          }
+        }
+      }
+    },
+    "滚轮反向（触控板不变）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse the scroll wheel (trackpad unchanged)"
+          }
+        }
+      }
+    },
+    "点击反馈 · 轻轻收紧" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click feedback"
+          }
+        }
+      }
+    },
+    "点击鼠标时显示光圈" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show a ring when you click"
+          }
+        }
+      }
+    },
+    "点快捷键旁的「＋」可为同一条指令添加其他快捷键或三指轻点。选中的文字会随指令一起发给 AI。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click ＋ next to a hotkey to add another hotkey or three-finger tap. The selected text is sent to the AI with the command."
+          }
+        }
+      }
+    },
+    "照常复制。工具箱会把复制过的文字和图片记下来，重启后还在。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy as usual. Toolbox keeps the text and images you copy, even after a restart."
+          }
+        }
+      }
+    },
+    "熄屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turning off the display"
+          }
+        }
+      }
+    },
+    "现在只接了一块显示器" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only one display is connected"
+          }
+        }
+      }
+    },
+    "现在截一张试试" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take One Now"
+          }
+        }
+      }
+    },
+    "现在打开列表" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open History Now"
+          }
+        }
+      }
+    },
+    "生效时间" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not before"
+          }
+        }
+      }
+    },
+    "生效设备（可多选）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpads to protect"
+          }
+        }
+      }
+    },
+    "用中文总结下面内容的要点，分条列出，尽量简短。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summarize the key points of the content below in English, as a short list."
+          }
+        }
+      }
+    },
+    "用回答换掉选中的文字（⌘回车）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the selected text with the answer (⌘Return)"
+          }
+        }
+      }
+    },
+    "用快捷键把当前窗口摆到左半屏、右半屏、铺满，或者挪到另一块显示器。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use hotkeys to move the current window to the left or right half, fill the screen, or send it to another display."
+          }
+        }
+      }
+    },
+    "用简单直白的中文解释下面的内容。如果是报错信息，说明原因和通常的解决办法。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explain the content below in simple, plain English. If it is an error message, describe the cause and the usual fix."
+          }
+        }
+      }
+    },
+    "电源状态未知" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Power state unknown"
+          }
+        }
+      }
+    },
+    "画方框" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw Box"
+          }
+        }
+      }
+    },
+    "画方框（R），再点一次结束" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw boxes (R). Click again to finish."
+          }
+        }
+      }
+    },
+    "画箭头" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw Arrow"
+          }
+        }
+      }
+    },
+    "画箭头（A），再点一次结束" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw arrows (A). Click again to finish."
+          }
+        }
+      }
+    },
+    "留在屏幕上（T）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep it on the screen (T)"
+          }
+        }
+      }
+    },
+    "白" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "White"
+          }
+        }
+      }
+    },
+    "直到拔电" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Until unplugged"
+          }
+        }
+      }
+    },
+    "移到下一块显示器" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Next Display"
+          }
+        }
+      }
+    },
+    "空格" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Space"
+          }
+        }
+      }
+    },
+    "窗口" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window"
+          }
+        }
+      }
+    },
+    "窗口占满屏幕上边一半" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the top half of the screen"
+          }
+        }
+      }
+    },
+    "窗口占满屏幕下边一半" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the bottom half of the screen"
+          }
+        }
+      }
+    },
+    "窗口占满屏幕右边一半" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the right half of the screen"
+          }
+        }
+      }
+    },
+    "窗口占满屏幕左边一半" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the left half of the screen"
+          }
+        }
+      }
+    },
+    "窗口挪到另一块显示器上，位置和大小按比例保持" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to another display, keeping relative position and size"
+          }
+        }
+      }
+    },
+    "窗口挪到屏幕正中间，大小不变" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to the center of the screen without resizing"
+          }
+        }
+      }
+    },
+    "窗口管理" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window Management"
+          }
+        }
+      }
+    },
+    "窗口管理 · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Window Management · %@"
+          }
+        }
+      }
+    },
+    "窗口缩成屏幕的六成宽、七成高，放在正中间。和“最大化”相反，用来把铺满的窗口收回来" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resize to 60% of the screen’s width and 70% of its height, centered. Use it to bring a maximized window back down."
+          }
+        }
+      }
+    },
+    "窗口铺满屏幕的可用区域，菜单栏和程序坞仍然看得见（不是系统的全屏）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill the usable area of the screen. The menu bar and Dock stay visible (this isn’t full screen)."
+          }
+        }
+      }
+    },
+    "等待后台运行授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for permission to run in the background"
+          }
+        }
+      }
+    },
+    "签发时间" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Issued at"
+          }
+        }
+      }
+    },
+    "箭头和方框的粗细（现在是%@）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thickness of arrows and boxes (now %@)"
+          }
+        }
+      }
+    },
+    "箭头和方框的颜色（现在是%@）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color of arrows and boxes (now %@)"
+          }
+        }
+      }
+    },
+    "粗" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thick"
+          }
+        }
+      }
+    },
+    "粘贴" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste"
+          }
+        }
+      }
+    },
+    "粘贴密钥后点保存" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paste your key, then click Save"
+          }
+        }
+      }
+    },
+    "粘贴板历史在系统搜索框“聚焦”里。需要先在“键盘 › 键盘快捷键 › 聚焦”里打开“显示聚焦搜索”。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clipboard history lives in Spotlight. First turn on “Show Spotlight search” in Keyboard › Keyboard Shortcuts › Spotlight."
+          }
+        }
+      }
+    },
+    "系统功能" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Features"
+          }
+        }
+      }
+    },
+    "系统未接受 %@ 请求（%d）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn’t accept the %1$@ request (%2$d)"
+          }
+        }
+      }
+    },
+    "系统现在设的是始终拒绝，工具箱读不到你复制的内容，历史记不下来。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS is set to always deny. Toolbox can’t read what you copy, so nothing is recorded."
+          }
+        }
+      }
+    },
+    "系统的粘贴板历史（聚焦）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System clipboard history (Spotlight)"
+          }
+        }
+      }
+    },
+    "系统规定，程序自己去读剪贴板要先问你。不改的话，每次记录都可能被询问或被拒绝。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS asks before an app reads the clipboard on its own. Unless you change this, each copy may prompt you or be denied."
+          }
+        }
+      }
+    },
+    "紫" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purple"
+          }
+        }
+      }
+    },
+    "红" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red"
+          }
+        }
+      }
+    },
+    "细" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thin"
+          }
+        }
+      }
+    },
+    "结束时间" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ends"
+          }
+        }
+      }
+    },
+    "结束标注" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish Annotating"
+          }
+        }
+      }
+    },
+    "绿" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Green"
+          }
+        }
+      }
+    },
+    "编辑" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        }
+      }
+    },
+    "缩小居中" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shrink and Center"
+          }
+        }
+      }
+    },
+    "网址解码" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decode URL"
+          }
+        }
+      }
+    },
+    "置顶" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "置顶（⌘P）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin (⌘P)"
+          }
+        }
+      }
+    },
+    "翻译" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate"
+          }
+        }
+      }
+    },
+    "翻译选中的文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translate selected text"
+          }
+        }
+      }
+    },
+    "自动框选窗口内的区域" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detect areas inside windows"
+          }
+        }
+      }
+    },
+    "蓝" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue"
+          }
+        }
+      }
+    },
+    "裁剪截图失败" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t crop the screenshot"
+          }
+        }
+      }
+    },
+    "要先填自己的 AI 接口，点“开始使用”后会带你去填" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs your own AI service. You’ll be taken there next."
+          }
+        }
+      }
+    },
+    "要求" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instructions"
+          }
+        }
+      }
+    },
+    "角落保护已停止，请检查辅助功能权限后重新开启。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner protection stopped. Check Accessibility access, then turn it on again."
+          }
+        }
+      }
+    },
+    "角落接触 %lld 次　拦截点击 %lld 次" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner touches: %1$lld   Clicks blocked: %2$lld"
+          }
+        }
+      }
+    },
+    "解析 JWT" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decode JWT"
+          }
+        }
+      }
+    },
+    "解释" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explain"
+          }
+        }
+      }
+    },
+    "触控板防误触" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad Palm Guard"
+          }
+        }
+      }
+    },
+    "触控板防误触、滚轮反向和显示按键需要辅助功能授权。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The trackpad palm guard, reversed scrolling and keystroke display need Accessibility access."
+          }
+        }
+      }
+    },
+    "触控板防误触、点击反馈、滚轮反向、改键和显示按键。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trackpad palm guard, click feedback, scroll direction, key swapping and keystroke display."
+          }
+        }
+      }
+    },
+    "触点从保护区外滑入，已放行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed: the finger slid in from outside the corner."
+          }
+        }
+      }
+    },
+    "让 AI 回答前“想”多久。想得越久通常答得越细，但更慢、更贵。哪几档能用取决于模型，不接受时会自动不带这个设置并提示。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How long the AI thinks before answering. More thinking usually gives better answers but is slower and costs more. Available levels depend on the model. If a level isn’t accepted, Toolbox retries without it and tells you."
+          }
+        }
+      }
+    },
+    "让 AI 处理" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Process with AI"
+          }
+        }
+      }
+    },
+    "记下你复制过的文字和图片。按快捷键呼出列表，选一条粘贴出去。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps the text and images you copy. Press the hotkey to open the list and paste any item."
+          }
+        }
+      }
+    },
+    "设置 %@ 的修饰键位置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose modifier key sides for %@"
+          }
+        }
+      }
+    },
+    "设置好了。工具箱在屏幕右上角的菜单栏里。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All set. Toolbox is in the menu bar at the top right."
+          }
+        }
+      }
+    },
+    "设置读取失败。重新选择规则后可以保存。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read the settings. Choose the options again to save them."
+          }
+        }
+      }
+    },
+    "设置需要检查" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check settings"
+          }
+        }
+      }
+    },
+    "说明" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
+    },
+    "请在 系统设置 › 隐私与安全性 里，找到管理“从其他应用粘贴”或“剪贴板”之类的那一项（确切名称以你的系统为准），把工具箱设成始终允许。工具箱要先读过一次剪贴板，才会出现在那个列表里。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In System Settings › Privacy & Security, find the entry about pasting from other apps or the clipboard (the exact name depends on your macOS version) and set Toolbox to always allow. Toolbox appears in that list only after it has read the clipboard once."
+          }
+        }
+      }
+    },
+    "请在“登录项与扩展”里允许工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Toolbox in Login Items & Extensions."
+          }
+        }
+      }
+    },
+    "请在“登录项与扩展”里允许工具箱在后台运行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Toolbox to run in the background in Login Items & Extensions."
+          }
+        }
+      }
+    },
+    "请在辅助功能里允许工具箱区分左右修饰键。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow Toolbox in Accessibility to tell left and right modifier keys apart."
+          }
+        }
+      }
+    },
+    "请求系统睡眠失败。%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sleep request failed. %@"
+          }
+        }
+      }
+    },
+    "请至少选择一块触控板，防误触才会生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select at least one trackpad to turn on protection."
+          }
+        }
+      }
+    },
+    "读剪贴板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the clipboard"
+          }
+        }
+      }
+    },
+    "贴图" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin"
+          }
+        }
+      }
+    },
+    "跟随系统设置" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Following system settings"
+          }
+        }
+      }
+    },
+    "转成时间" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Convert to Time"
+          }
+        }
+      }
+    },
+    "软件模拟的操作已放行。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allowed: the action was generated by software."
+          }
+        }
+      }
+    },
+    "辅助功能" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility"
+          }
+        }
+      }
+    },
+    "辅助功能授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility access"
+          }
+        }
+      }
+    },
+    "辅助功能（替你按 ⌘V 粘贴）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibility (press ⌘V for you)"
+          }
+        }
+      }
+    },
+    "过期时间" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expires at"
+          }
+        }
+      }
+    },
+    "还原 \\u 转义" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unescape \\u"
+          }
+        }
+      }
+    },
+    "还原范围和时长" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset Size and Time"
+          }
+        }
+      }
+    },
+    "还没有记录" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing here yet"
+          }
+        }
+      }
+    },
+    "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI service isn’t set up yet. Open Toolbox, go to AI Assistant, and fill in the address, model and API key."
+          }
+        }
+      }
+    },
+    "还没有配置 AI 接口，请先到工具箱的“AI 助手”页填写。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The AI service isn’t set up yet. Fill it in on the AI Assistant page first."
+          }
+        }
+      }
+    },
+    "这个模型不接受现在选的思考等级，这次没有带这个设置。可以到“AI 助手”页换一档，或选“不指定”。服务的原话：%@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This model doesn’t accept the selected reasoning effort, so it was left out this time. Choose another level or “Not specified” on the AI Assistant page. The service said: %@"
+          }
+        }
+      }
+    },
+    "这个窗口不允许被移动" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This window can’t be moved"
+          }
+        }
+      }
+    },
+    "这个窗口正处于全屏状态，先退出全屏再摆放" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This window is in full screen. Exit full screen first."
+          }
+        }
+      }
+    },
+    "这些功能需要的授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permissions these features need"
+          }
+        }
+      }
+    },
+    "这些指令在截图的“问 AI”和剪贴板历史里也能用，不用另外设置。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These commands also work in Ask AI for screenshots and in clipboard history."
+          }
+        }
+      }
+    },
+    "这张图会发给 AI" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This image will be sent to the AI"
+          }
+        }
+      }
+    },
+    "这张图没法转成能发送的格式" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This image can’t be converted for sending"
+          }
+        }
+      }
+    },
+    "这张图片的文件找不到了" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file for this image can’t be found"
+          }
+        }
+      }
+    },
+    "这张图里没有识别到文字" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text found in this image"
+          }
+        }
+      }
+    },
+    "这组快捷键已被系统或其他应用占用，已保留原设置。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This hotkey is used by macOS or another app. Your previous setting was kept."
+          }
+        }
+      }
+    },
+    "远程控制软件发来的滚动也反向（例如 UU 远程）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reverse scrolling sent by remote-control software too (such as UU Remote)"
+          }
+        }
+      }
+    },
+    "退出工具箱" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit Toolbox"
+          }
+        }
+      }
+    },
+    "退出工具箱后规则仍然有效。关闭上方开关可停用后台工具。合盖运行时请保持通风。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This keeps working after you quit Toolbox. Turn off the switch above to stop the background helper. Keep the Mac well ventilated when running with the lid closed."
+          }
+        }
+      }
+    },
+    "选中的文字太长（%lld 个字），请缩小范围后再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The selected text is too long (%lld characters). Select less and try again."
+          }
+        }
+      }
+    },
+    "选贴图后，图就停在原位，浮在所有窗口上面：拖动可以移动，滚轮缩放，按住 ⌥ 滚轮调透明度，双击关闭（或先点一下再按 Esc）；右键可以复制、保存、画箭头、画方框、打码、换颜色和粗细。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A pinned image floats above all windows. Drag to move it, scroll to zoom, hold ⌥ and scroll to change opacity, and double-click to close it (or click it, then press Esc). Right-click to copy, save or annotate."
+          }
+        }
+      }
+    },
+    "透明度 %lld%%" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacity %lld%%"
+          }
+        }
+      }
+    },
+    "部分所选触控板无法读取触点，请重新连接或重启工具箱。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t read touches from some of the selected trackpads. Reconnect them or restart Toolbox."
+          }
+        }
+      }
+    },
+    "部分系统手势和触控板振动仍可能触发。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some system gestures and trackpad haptics may still occur."
+          }
+        }
+      }
+    },
+    "重新计时" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Timer"
+          }
+        }
+      }
+    },
+    "重试" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
+    "键%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key %lld"
+          }
+        }
+      }
+    },
+    "键盘与鼠标" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboard & Mouse"
+          }
+        }
+      }
+    },
+    "问 AI" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask AI"
+          }
+        }
+      }
+    },
+    "防休眠设置…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep Prevention Settings…"
+          }
+        }
+      }
+    },
+    "防止休眠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevent Sleep"
+          }
+        }
+      }
+    },
+    "需授权" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow…"
+          }
+        }
+      }
+    },
+    "靠近键盘的一侧" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Side nearest the keyboard"
+          }
+        }
+      }
+    },
+    "高" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High"
+          }
+        }
+      }
+    },
+    "黄" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yellow"
+          }
+        }
+      }
+    },
+    "黑" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Black"
+          }
+        }
+      }
+    },
+    "默认不预设任何快捷键，免得和你已经装的其他工具抢键。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hotkeys are set by default, to avoid clashing with tools you already use."
+          }
+        }
+      }
+    },
+    "默认行为：选中的是中文就译成英文，其他语言译成中文。想换成别的规则，直接改上面这句话。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By default, English is translated into Chinese and everything else into English. To change this, edit the text above."
+          }
+        }
+      }
+    },
+    "鼠标滚轮" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouse Wheel"
+          }
+        }
+      }
+    },
+    "鼠标点击" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouse Clicks"
+          }
+        }
+      }
+    },
+    "（%lld 字节，不是文字）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(%lld bytes, not text)"
+          }
+        }
+      }
+    },
+    "，" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

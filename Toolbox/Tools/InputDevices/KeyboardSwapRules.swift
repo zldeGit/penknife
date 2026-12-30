@@ -10,7 +10,7 @@ struct KeyboardDevice: Identifiable, Equatable {
     init(name: String, isBuiltIn: Bool, vendorID: Int, productID: Int,
          serial: String?, physicalID: String?, transport: String, location: Int) {
         self.isBuiltIn = isBuiltIn
-        self.name = isBuiltIn ? "内置键盘" : name
+        self.name = isBuiltIn ? String(localized: "内置键盘") : name
         modelID = Self.modelID(vendorID, productID)
         if isBuiltIn {
             id = "built-in"

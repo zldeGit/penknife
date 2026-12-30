@@ -107,7 +107,7 @@ final class ModifierSwapper {
             func property(_ key: String) -> CFTypeRef? {
                 IOHIDServiceClientCopyProperty(service, key as CFString)
             }
-            let name = property("Product") as? String ?? "未命名键盘"
+            let name = property("Product") as? String ?? String(localized: "未命名键盘")
             if name.localizedCaseInsensitiveContains("Karabiner") {
                 hasKarabinerKeyboard = true
                 return nil

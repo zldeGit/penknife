@@ -45,7 +45,10 @@ final class WindowManagerStore {
     }
 
     private func register(_ action: WindowAction) {
-        registrations[action] = HotKeyCenter.shared.update(registrations[action], to: combos[action]) { [weak self] in
+        registrations[action] = HotKeyCenter.shared.update(
+            registrations[action], to: combos[action],
+            owner: { String(localized: "窗口管理 · \(action.title)") }
+        ) { [weak self] in
             self?.perform(action)
         }
     }

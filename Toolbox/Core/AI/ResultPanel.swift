@@ -136,15 +136,24 @@ private struct ResultPanelView: View {
                     .padding(.bottom, 6)
             }
 
-            if !model.isLoading, model.errorMessage == nil, !model.text.isEmpty {
+            if model.errorMessage == nil, !model.text.isEmpty {
                 Divider()
                 HStack(spacing: 8) {
                     Button("复制", systemImage: "doc.on.doc", action: onCopy)
                     if model.canReplace {
                         Button("替换原文", systemImage: "arrow.uturn.left", action: onReplace)
+                            .keyboardShortcut(.return, modifiers: .command)
+                            .help("用回答换掉选中的文字（⌘回车）")
+                        Text(verbatim: "⌘↩").font(.caption).foregroundStyle(.secondary)
                     }
                     Spacer()
+                    if model.isLoading {
+                        ProgressView().controlSize(.small)
+                        Text("正在生成…").font(.callout).foregroundStyle(.secondary)
+                    }
                 }
+                // 没生成完时不能复制和替换，免得只拿到半句话。
+                .disabled(model.isLoading)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
             }
@@ -153,7 +162,7 @@ private struct ResultPanelView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if model.isLoading {
+        if model.isLoading, model.text.isEmpty {
             HStack(spacing: 8) {
                 ProgressView().controlSize(.small)
                 Text("正在等 AI 回答…").foregroundStyle(.secondary)
@@ -215,14 +224,21 @@ enum AIRunner {
             do {
                 let response = try await AIClient.complete(
                     request, baseURL: baseURL, model: model, apiKey: apiKey,
-                    reasoningEffort: reasoningEffort
+                    reasoningEffort: reasoningEffort,
+                    onPartial: { panel.model.text = $0 }
                 )
                 panel.model.text = response.text
                 panel.model.note = response.note
             } catch is CancellationError {
                 // 用户关掉了小窗口，不用提示。
             } catch {
-                panel.model.errorMessage = error.localizedDescription
+                if panel.model.text.isEmpty {
+                    panel.model.errorMessage = error.localizedDescription
+                } else {
+                    // 已经显示了一部分：留着给用户看，但不让拿它去替换原文。
+                    panel.model.canReplace = false
+                    panel.model.note = String(localized: "回答没有生成完就断了：\(error.localizedDescription)")
+                }
             }
             panel.model.isLoading = false
         }

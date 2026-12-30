@@ -59,7 +59,7 @@ struct TrackpadGuardView: View {
                             hint("手指滑入任一上角也会触发保护，抬手后解除。")
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         } else {
-                            slider("按键之后", $settings.delayMilliseconds, in: 100...1000, step: 50, unit: " 毫秒")
+                            slider("按键之后", $settings.delayMilliseconds, in: 100...1000, step: 50, unit: String(localized: " 毫秒"))
                         }
                     }
                 }
@@ -101,7 +101,7 @@ struct TrackpadGuardView: View {
         }
     }
 
-    private func resultText(_ result: TrackpadGuardRules.Outcome) -> String {
+    private func resultText(_ result: TrackpadGuardRules.Outcome) -> LocalizedStringKey {
         switch result {
         case .protectedContact: "最近一次角落接触已纳入保护。"
         case .blocked: "已拦截最近一次角落操作。"
@@ -128,7 +128,7 @@ struct TrackpadGuardView: View {
     }
 
     private func slider(
-        _ name: String, _ value: Binding<Int>, in range: ClosedRange<Double>,
+        _ name: LocalizedStringKey, _ value: Binding<Int>, in range: ClosedRange<Double>,
         step: Double = 1, unit: String = "%"
     ) -> some View {
         let amount = String(value.wrappedValue) + unit
@@ -168,7 +168,7 @@ struct TrackpadGuardView: View {
         .accessibilityHidden(true)
     }
 
-    private func hint(_ text: String) -> some View {
+    private func hint(_ text: LocalizedStringKey) -> some View {
         Text(text).font(.callout).foregroundStyle(.secondary)
     }
 }

@@ -122,7 +122,7 @@ final class InputDevicesStore {
                 if result != .protectedContact { self.guardResult = result }
                 if result == .protectedContact { self.guardCount += 1 }
             }) else {
-                guardIssue = "未能开启角落保护，请检查辅助功能权限。"
+                guardIssue = String(localized: "未能开启角落保护，请检查辅助功能权限。")
                 return
             }
             guardTap = tap
@@ -140,11 +140,11 @@ final class InputDevicesStore {
         let online = trackpads.filter { monitoredPads?.contains($0.touchID) == true }
         if guardTap?.configure(options, devices: online) != true {
             stopGuard()
-            guardIssue = "角落保护已停止，请检查辅助功能权限后重新开启。"
+            guardIssue = String(localized: "角落保护已停止，请检查辅助功能权限后重新开启。")
         } else if trackpads.contains(where: { options.selectedIDs.contains($0.id) && !online.contains($0) }) {
-            guardIssue = "部分所选触控板无法读取触点，请重新连接或重启工具箱。"
+            guardIssue = String(localized: "部分所选触控板无法读取触点，请重新连接或重启工具箱。")
         } else if !options.alwaysProtect && guardTap?.timingAvailable != true {
-            guardIssue = "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。"
+            guardIssue = String(localized: "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。")
         }
     }
 
@@ -227,7 +227,7 @@ final class InputDevicesStore {
     }
 
     private func registerHotKey() {
-        registration = HotKeyCenter.shared.update(registration, to: settings.keystrokeCombo) { [weak self] in
+        registration = HotKeyCenter.shared.update(registration, to: settings.keystrokeCombo, owner: { String(localized: "显示按键") }) { [weak self] in
             self?.toggleKeystrokes()
         }
     }

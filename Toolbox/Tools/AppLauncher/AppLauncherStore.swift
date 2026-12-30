@@ -19,9 +19,6 @@ final class AppLauncherStore {
         keyCode: UInt32(kVK_ANSI_4), modifiers: UInt32(cmdKey)
     )
 
-    /// 有没有任何一项设了快捷键。
-    var hasAnyCombo: Bool { entries.contains { $0.combo != nil } }
-
     @ObservationIgnored private let fileURL: URL
 
     init() {
@@ -147,7 +144,10 @@ final class AppLauncherStore {
 
     private func register(_ entry: AppEntry) {
         let id = entry.id
-        registrations[id] = HotKeyCenter.shared.update(registrations[id], to: entry.combo) { [weak self] in
+        registrations[id] = HotKeyCenter.shared.update(
+            registrations[id], to: entry.combo,
+            owner: { String(localized: "打开应用 · \(entry.name)") }
+        ) { [weak self] in
             guard let self, let current = self.entries.first(where: { $0.id == id }) else { return }
             self.activate(current)
         }

@@ -14,13 +14,13 @@ enum Tool: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .appLauncher: "快捷键打开应用"
-        case .screenshot: "截图"
-        case .clipboard: "剪贴板历史"
-        case .windowManager: "窗口管理"
-        case .textAI: "AI 助手"
-        case .inputDevices: "键盘与鼠标"
-        case .sleep: "防止休眠"
+        case .appLauncher: String(localized: "快捷键打开应用")
+        case .screenshot: String(localized: "截图")
+        case .clipboard: String(localized: "剪贴板历史")
+        case .windowManager: String(localized: "窗口管理")
+        case .textAI: String(localized: "AI 助手")
+        case .inputDevices: String(localized: "键盘与鼠标")
+        case .sleep: String(localized: "防止休眠")
         }
     }
 
@@ -72,6 +72,20 @@ struct RootView: View {
                 Label(tool.title, systemImage: tool.systemImage).tag(tool)
             }
             .navigationSplitViewColumnWidth(min: 170, ideal: 190, max: 260)
+            .safeAreaInset(edge: .bottom) {
+                Toggle("开机时自动打开", isOn: Binding(
+                    get: { LoginItem.shared.isOn }, set: { LoginItem.shared.set($0) }
+                ))
+                .toggleStyle(.checkbox)
+                .font(.callout)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .onAppear { LoginItem.shared.refresh() }
+            // 用户在系统设置里改了之后切回来，重新读一次。
+            .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+                LoginItem.shared.refresh()
+            }
         } detail: {
             switch navigation.selection {
             case .appLauncher, nil:

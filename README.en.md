@@ -1,0 +1,106 @@
+# Penknife
+
+[简体中文](README.md) | English
+
+A lightweight macOS menu bar toolkit that appears only when you press a hotkey. Written in Swift 6 with no third-party libraries.
+
+This is an early version (0.1.0). The app itself is currently named “Toolbox”.
+
+## Three things worth trying first
+
+### Take a screenshot, then draw, pixelate or pin it
+
+<img src="docs/images/capture.en.png" width="620" alt="A screenshot with an arrow, a box and a pixelated phone number, with a row of buttons below">
+
+Press the hotkey and the screen freezes, so open menus and tooltips can be captured too. The image stays where it was, with a row of buttons next to it: arrows, boxes, pixelate, extract text, or pin it on top of other windows for reference. Copy, the most used one, is closest to your pointer, and every button has a single-key shortcut.
+
+### Copy something, then convert it right there
+
+<img src="docs/images/clipboard.en.png" width="560" alt="Clipboard history with convert buttons next to a timestamp and JSON">
+
+Clipboard history recognizes timestamps, JSON, Base64, URL-encoded text and JWTs, and offers a convert button next to them, so you don’t need a web tool. Press ⌘1 to ⌘9 to paste one of the first nine items.
+
+### Select text, then ask AI
+
+<img src="docs/images/ai.en.png" width="760" alt="Selected English text with its translation in a small window next to it">
+
+Select text in any app and press a hotkey to translate, polish, explain or summarize it. The answer appears as it’s written, and ⌘Return replaces the original. It uses your own AI service, and you can add your own commands.
+
+The images use demo data.
+
+## All features
+
+| Tool | What it does |
+|---|---|
+| Screenshot | Freezes the screen when you press the hotkey and detects windows and areas inside them. Draw arrows and boxes, pixelate, pick colors, extract text, pin images to the screen, or ask AI about them |
+| Clipboard History | Remembers text and images you copy, with search, pinning and ⌘1–⌘9 to paste directly. Offers one-click conversion for timestamps, JSON, Base64, URL-encoded text and JWTs |
+| Window Management | Halves, maximize, center, shrink and center, move to the next display |
+| App Hotkeys | One hotkey per app: launch it, bring it to the front, or hide it if it’s already in front |
+| AI Assistant | Select text in any app and press a hotkey to translate, polish, explain or summarize it. Add your own commands |
+| Keyboard & Mouse | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, Option/Command swap in Windows App |
+| Prevent Sleep | Keeps your Mac awake on power, with separate options for lid open and closed, and an optional timer |
+
+Hotkeys can also be a three-finger tap on a trackpad, and can tell left and right modifier keys apart.
+
+## Install
+
+There are no prebuilt downloads yet, so you need to build it yourself.
+
+Requirements:
+
+- macOS 26 or later
+- Xcode 27 (the only version it has been built with so far)
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
+
+```bash
+brew install xcodegen
+git clone https://github.com/zldeGit/penknife.git
+cd penknife
+make install
+open /Applications/Toolbox.app
+```
+
+`make install` puts the app at `/Applications/Toolbox.app` and replaces any app already there with that name.
+
+The first time you open it, a setup guide suggests three hotkeys and explains the permissions. Nothing you copy is recorded until you click Get Started.
+
+Builds are ad-hoc signed by default, so no Apple developer account is needed. The downside is that macOS asks for permissions again after every rebuild. If you rebuild often, copy `Config/Signing.local.xcconfig.example` to `Config/Signing.local.xcconfig` and fill in your own team ID.
+
+## Language
+
+The interface is available in English and Simplified Chinese and follows your system language. Any other system language shows English. To choose a language for this app only, go to System Settings › General › Language & Region › Applications.
+
+## Permissions
+
+Each one is needed only for the features listed:
+
+| Permission | Used for |
+|---|---|
+| Screen Recording | Screenshots |
+| Accessibility | Moving windows, reading selected text, automatic pasting, detecting areas inside windows, reversed scrolling, click feedback, keystroke display, palm guard, telling left and right modifier keys apart |
+| Reading the clipboard | Clipboard history |
+| Running in the background | Sleep prevention |
+
+## Privacy
+
+- No analytics and no account. The app goes online only when you use an AI feature, and sends content only to the service you set up.
+- AI requests use the OpenAI format. You provide the address, model and API key. The key is stored in the macOS Keychain.
+- Clipboard history is stored unencrypted on your Mac in `~/Library/Application Support/Toolbox`. Content that password managers mark as private is skipped. You can pause recording or clear the history at any time.
+
+## Known limitations
+
+- Three-finger tap, the palm guard and staying awake with the lid closed rely on system interfaces that Apple doesn’t officially support. They may break after a macOS update, and they rule out the App Store.
+- The palm guard and lid-closed mode haven’t been tested on many Mac models. Reports are welcome.
+- Code comments, logs and most project documents are in Chinese.
+
+## Windows
+
+[windows/](windows/) contains a Windows 11 version written in C#, with roughly the same features and a Chinese-only interface. macOS is the main focus. The Windows version is maintained on the side and may not get new features.
+
+## Contributing
+
+Issues and pull requests in English are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) (in Chinese).
+
+## License
+
+[MIT](LICENSE)

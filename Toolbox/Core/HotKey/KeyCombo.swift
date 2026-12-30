@@ -7,9 +7,9 @@ enum ModifierSide: String, Codable, CaseIterable, Sendable {
 
     var title: String {
         switch self {
-        case .any: "不限"
-        case .left: "仅左"
-        case .right: "仅右"
+        case .any: String(localized: "不限")
+        case .left: String(localized: "仅左")
+        case .right: String(localized: "仅右")
         }
     }
 }
@@ -164,16 +164,16 @@ struct KeyCombo: Codable, Hashable, Sendable {
         var text = ""
         for modifier in activeModifiers {
             switch side(for: modifier) {
-            case .left: text += "左"
-            case .right: text += "右"
+            case .left: text += String(localized: "左")
+            case .right: text += String(localized: "右")
             case .any: break
             }
             text += modifier.symbol
         }
         if gesture == .threeFingerTap {
-            return text + "三指轻点"
+            return text.isEmpty ? String(localized: "三指轻点") : String(localized: "\(text)三指轻点")
         }
-        return text + (Self.keyNames[Int(keyCode)] ?? "键\(keyCode)")
+        return text + (Self.keyNames[Int(keyCode)] ?? String(localized: "键\(Int(keyCode))"))
     }
 
     /// 模拟按键时用的修饰键标志。
@@ -225,7 +225,7 @@ struct KeyCombo: Codable, Hashable, Sendable {
         kVK_ANSI_RightBracket: "]", kVK_ANSI_Backslash: "\\", kVK_ANSI_Semicolon: ";",
         kVK_ANSI_Quote: "'", kVK_ANSI_Comma: ",", kVK_ANSI_Period: ".", kVK_ANSI_Slash: "/",
         kVK_ANSI_Grave: "`",
-        kVK_Space: "空格", kVK_Return: "↩", kVK_Tab: "⇥", kVK_Escape: "⎋",
+        kVK_Space: String(localized: "空格"), kVK_Return: "↩", kVK_Tab: "⇥", kVK_Escape: "⎋",
         kVK_Delete: "⌫", kVK_ForwardDelete: "⌦",
         kVK_LeftArrow: "←", kVK_RightArrow: "→", kVK_UpArrow: "↑", kVK_DownArrow: "↓",
         kVK_Home: "↖", kVK_End: "↘", kVK_PageUp: "⇞", kVK_PageDown: "⇟",

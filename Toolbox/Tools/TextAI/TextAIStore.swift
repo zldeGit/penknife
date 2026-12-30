@@ -85,7 +85,7 @@ final class TextAIStore {
     }
 
     func addCommand() {
-        settings.commands.append(AICommand(name: "新指令", prompt: ""))
+        settings.commands.append(AICommand(name: String(localized: "新指令"), prompt: ""))
         saveNow()
     }
 
@@ -102,14 +102,14 @@ final class TextAIStore {
     }
 
     /// 把被删掉的预置指令补回来。用户改过、还留着的条目不动。
-    /// “翻译”按固定编号认；其余预置指令没有固定编号，按名字认。
+    /// 按固定编号认，这样换了系统语言、名字不一样时也不会补出重复的；早期版本存下的没有固定编号，再按名字认一次。
     func restorePresets() {
         for preset in AICommand.presets {
             if preset.id == AICommand.translateID {
                 if settings.translateCommand == nil {
                     settings.commands.insert(preset, at: 0)
                 }
-            } else if !settings.commands.contains(where: { $0.name == preset.name }) {
+            } else if !settings.commands.contains(where: { $0.id == preset.id || $0.name == preset.name }) {
                 settings.commands.append(preset)
             }
         }
@@ -156,7 +156,7 @@ final class TextAIStore {
     func testConnection() {
         guard !isTesting else { return }
         guard settings.isConfigured, let apiKey = settings.apiKey() else {
-            testResult = .failure("接口地址、模型、密钥三样要先填齐。")
+            testResult = .failure(String(localized: "接口地址、模型、密钥三样要先填齐。"))
             return
         }
         let baseURL = settings.baseURL
@@ -168,7 +168,7 @@ final class TextAIStore {
         Task {
             do {
                 let response = try await AIClient.complete(
-                    AIRequest(prompt: "只回复两个字：正常"),
+                    AIRequest(prompt: String(localized: "只回复两个字：正常")),
                     baseURL: baseURL, model: model, apiKey: apiKey,
                     reasoningEffort: reasoningEffort
                 )
@@ -221,7 +221,13 @@ final class TextAIStore {
 
     private func register(_ command: AICommand) {
         let id = command.id
-        registrations[id] = HotKeyCenter.shared.update(registrations[id], to: command.combo) { [weak self] in
+        registrations[id] = HotKeyCenter.shared.update(
+            registrations[id], to: command.combo,
+            owner: { [weak self] in
+                let name = self?.settings.commands.first { $0.id == id }?.name ?? command.name
+                return String(localized: "AI 助手 · \(name)")
+            }
+        ) { [weak self] in
             self?.trigger(id)
         }
     }

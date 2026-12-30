@@ -4,7 +4,7 @@ APP := $(BUILD_DIR)/Build/Products/Release/$(APP_NAME).app
 INSTALL_DIR := /Applications
 INSTALLED_APP := $(INSTALL_DIR)/$(APP_NAME).app
 
-.PHONY: gen build test run install clean
+.PHONY: gen build test check-text run install clean
 
 # 根据 project.yml 生成 Xcode 工程文件
 gen:
@@ -24,6 +24,10 @@ test:
 		test -n "$$cmd" || { echo "没有找到编译命令"; exit 1; }; \
 		bash -c "$$cmd"; \
 	done; echo "全部通过"
+
+# 检查界面文字有没有漏写英文，先编译再查
+check-text: build
+	python3 -I Tests/check-text.py $(BUILD_DIR)
 
 # 编译并启动
 run: build

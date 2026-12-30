@@ -110,7 +110,7 @@ private struct CaptureActionView: View {
 
             Divider().frame(height: 18)
 
-            button("保存", "square.and.arrow.down", key: "s", help: "保存到 图片/截图（S）") { onAction(.save) }
+            button("保存", "square.and.arrow.down", key: "s", help: "保存到 \(ScreenshotStore.saveLocation)（S）") { onAction(.save) }
             button("贴图", "pin", key: "t", help: "留在屏幕上（T）") { onAction(.pin) }
             button("复制", "doc.on.doc", key: "c", help: "复制到剪贴板（C）") { onAction(.copy) }
         }
@@ -121,7 +121,7 @@ private struct CaptureActionView: View {
     }
 
     private func button(
-        _ title: String, _ symbol: String, key: KeyEquivalent, help: String, action: @escaping () -> Void
+        _ title: LocalizedStringKey, _ symbol: String, key: KeyEquivalent, help: LocalizedStringKey, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) { Label(title, systemImage: symbol) }
             .keyboardShortcut(key, modifiers: [])
@@ -130,7 +130,7 @@ private struct CaptureActionView: View {
 
     /// 标注工具的按钮（只有图标，鼠标停上去有说明）：点一下开始用这个工具，再点一下结束。正在用的那个显示为强调色。
     private func toolButton(
-        _ symbol: String, tool: AnnotationTool, key: KeyEquivalent, help: String
+        _ symbol: String, tool: AnnotationTool, key: KeyEquivalent, help: LocalizedStringKey
     ) -> some View {
         Button {
             state.tool = state.tool == tool ? nil : tool

@@ -120,9 +120,9 @@ struct AppLauncherView: View {
 
 /// 系统功能那一行的说明文字，以及缺条件时带的一个按钮。
 struct SystemHint {
-    let text: String
+    let text: LocalizedStringKey
     let isWarning: Bool
-    let buttonTitle: String?
+    let buttonTitle: LocalizedStringKey?
     let action: @MainActor () -> Void
 }
 

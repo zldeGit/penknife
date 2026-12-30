@@ -21,12 +21,12 @@ struct AICommand: Codable, Identifiable, Hashable, Sendable {
     static let presets: [AICommand] = [
         AICommand(
             id: translateID,
-            name: "翻译",
-            prompt: "把下面的内容翻译一下：如果它是中文，就译成英文；如果是其他语言，就译成中文。只输出译文，不要解释，不要加引号。"
+            name: String(localized: "翻译"),
+            prompt: String(localized: "把下面的内容翻译一下：如果它是中文，就译成英文；如果是其他语言，就译成中文。只输出译文，不要解释，不要加引号。")
         ),
-        AICommand(id: polishID, name: "润色", prompt: "在不改变原意和语言的前提下，把下面的文字改得更通顺、更简洁。只输出改好的文字。"),
-        AICommand(id: explainID, name: "解释", prompt: "用简单直白的中文解释下面的内容。如果是报错信息，说明原因和通常的解决办法。"),
-        AICommand(id: summarizeID, name: "总结", prompt: "用中文总结下面内容的要点，分条列出，尽量简短。"),
+        AICommand(id: polishID, name: String(localized: "润色"), prompt: String(localized: "在不改变原意和语言的前提下，把下面的文字改得更通顺、更简洁。只输出改好的文字。")),
+        AICommand(id: explainID, name: String(localized: "解释"), prompt: String(localized: "用简单直白的中文解释下面的内容。如果是报错信息，说明原因和通常的解决办法。")),
+        AICommand(id: summarizeID, name: String(localized: "总结"), prompt: String(localized: "用中文总结下面内容的要点，分条列出，尽量简短。")),
     ]
 }
 
@@ -50,13 +50,13 @@ final class AISettings {
     /// 可以选的思考等级。value 是 OpenAI 接口格式里 reasoning_effort 这个参数的取值。
     /// 具体哪几档能用取决于模型：有的模型不能设成不思考，有的模型根本不认这个参数。
     static let reasoningOptions: [(value: String, title: String)] = [
-        ("none", "不思考"),
-        ("minimal", "极少"),
-        ("low", "低"),
-        ("medium", "中"),
-        ("high", "高"),
-        ("xhigh", "最高"),
-        ("", "不指定（由服务自己决定）"),
+        ("none", String(localized: "不思考")),
+        ("minimal", String(localized: "极少")),
+        ("low", String(localized: "低")),
+        ("medium", String(localized: "中")),
+        ("high", String(localized: "高")),
+        ("xhigh", String(localized: "最高")),
+        ("", String(localized: "不指定（由服务自己决定）")),
     ]
 
     /// 钥匙串里有没有存密钥。密钥本身不放在这里，用的时候才去钥匙串取。

@@ -25,6 +25,7 @@ struct ScreenshotView: View {
                             } else {
                                 Text("未授权。授权后要退出并重新打开工具箱才生效。")
                                     .font(.callout)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.orange)
                                 Button("去授权", action: store.requestPermission)
                             }
@@ -38,6 +39,7 @@ struct ScreenshotView: View {
                             } else {
                                 Text("授权后可识别更多控件。未授权时仍可框选窗口和图中的清晰矩形。")
                                     .font(.callout)
+                                    .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.orange)
                                 Button("去授权") {
                                     KeySender.promptForTrust()
@@ -48,7 +50,8 @@ struct ScreenshotView: View {
                     }
                     LabeledContent("保存位置") {
                         HStack(spacing: 8) {
-                            Text("图片/截图（自动选 PNG 或 JPEG，哪个小用哪个）").foregroundStyle(.secondary)
+                            Text("\(ScreenshotStore.saveLocation)（自动选 PNG 或 JPEG，哪个小用哪个）").foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                             Button("在访达中显示", action: store.revealSaveDirectory)
                         }
                     }
@@ -88,7 +91,7 @@ struct ScreenshotView: View {
         .padding(16)
     }
 
-    private func tip(_ number: String, _ text: String) -> some View {
+    private func tip(_ number: String, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(number).foregroundStyle(.secondary).monospacedDigit()
             Text(text)

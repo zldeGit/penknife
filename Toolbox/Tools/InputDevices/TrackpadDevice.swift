@@ -36,7 +36,7 @@ struct TrackpadDevice: Identifiable, Equatable, Sendable {
                 id = "multitouch/\(touchID)"
             }
             let product = (property("Product") as? String ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-            let name = builtIn ? "内建触控板" : (product.isEmpty ? "外接妙控板" : product)
+            let name = builtIn ? String(localized: "内建触控板") : (product.isEmpty ? String(localized: "外接妙控板") : product)
             result.append(Self(id: id, name: name, touchID: touchID, senderIDs: senderIDs(of: service)))
         }
         var seen: Set<String> = []
@@ -44,7 +44,7 @@ struct TrackpadDevice: Identifiable, Equatable, Sendable {
         return list.map { device in
             var display = device
             if list.filter({ $0.name == device.name }).count > 1 {
-                display.name += "（\(device.id.suffix(4))）"
+                display.name = String(localized: "\(device.name)（\(String(device.id.suffix(4)))）")
             }
             return display
         }

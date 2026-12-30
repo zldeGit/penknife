@@ -16,6 +16,7 @@
 brew install xcodegen
 make build     # 编译
 make test      # 运行全部测试
+make check-text  # 编译，并检查界面文字有没有漏写英文
 make install   # 安装到 /Applications，安装前请先退出正在运行的工具箱
 ```
 
@@ -38,6 +39,16 @@ Windows 版的编译和测试方法见 [windows/README.md](windows/README.md)。
 | `windows` | Windows 版 |
 
 加一个新工具：在 `Toolbox/Tools` 下建目录，再到 `Toolbox/App/RootView.swift` 里加上它的名称、状态和界面。
+
+## 界面文字
+
+界面有中文和英文，都写在 `Toolbox/Resources/Localizable.xcstrings` 里，中文原文就是每一条的名字。加新文字时：
+
+- `Text("…")`、`Button("…")` 这类直接写中文就会自动翻译。其他地方要写成 `String(localized: "…")`。
+- 一句话写完整，不要用加号把几段拼起来，因为英文的语序不一样。
+- 在 `Localizable.xcstrings` 里补上英文，然后运行 `make check-text`。
+
+日志和代码注释用中文就行，不用翻译。
 
 ## 提交
 

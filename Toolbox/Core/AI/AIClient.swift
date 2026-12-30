@@ -29,18 +29,19 @@ enum AIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured:
-            "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。"
+            String(localized: "还没有配置 AI 接口。请打开工具箱的“AI 助手”页，填写接口地址、模型和密钥。")
         case .badURL(let url):
-            "接口地址不对：\(url)"
+            String(localized: "接口地址不对：\(url)")
         case .http(let status, let body):
-            "接口返回了错误（状态码 \(status)）：\(body)"
+            String(localized: "接口返回了错误（状态码 \(status)）：\(body)")
         case .unexpectedResponse(let body):
-            "接口返回的内容看不懂：\(body)"
+            String(localized: "接口返回的内容看不懂：\(body)")
         }
     }
 }
 
-/// 按 OpenAI 的"聊天补全"接口格式调用 AI：向 `接口地址/chat/completions` 发一个请求，等它一次性返回完整回答。
+/// 按 OpenAI 的"聊天补全"接口格式调用 AI：向 `接口地址/chat/completions` 发一个请求。
+/// 给了 onPartial 时请服务边生成边发，陆续把已经收到的文字交出去；服务不支持时自动退回等完整回答。
 ///
 /// 这个格式是凭通行做法写的，没有对着具体某一家服务核对过；出错时会把状态码和返回内容原样显示出来，方便对照。
 enum AIClient {
@@ -53,15 +54,19 @@ enum AIClient {
     ///
     /// 思考等级哪几档能用取决于模型（有的模型不能设成"不思考"，有的根本不认这个参数），服务不接受时会返回 400。
     /// 遇到这种情况，这里去掉这个参数自动再试一次，并在结果里带一句说明，而不是直接让整次请求失败。
+    ///
+    /// - Parameter onPartial: 每收到一些就调用一次，参数是到目前为止的全部文字。中途断开时会抛出错误，已经交出去的文字不收回。
     static func complete(
-        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String? = nil
+        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String? = nil,
+        onPartial: (@MainActor @Sendable (String) -> Void)? = nil
     ) async throws -> AIResponse {
         let effort = reasoningEffort.flatMap { $0.isEmpty ? nil : $0 }
         let rejectionKey = "\(baseURL)|\(model)|\(effort ?? "")"
         guard let effort, !rejectedEfforts.withLock({ $0.contains(rejectionKey) }) else {
             return AIResponse(
                 text: try await send(
-                    request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: nil
+                    request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: nil,
+                    onPartial: onPartial
                 ),
                 note: nil
             )
@@ -69,31 +74,73 @@ enum AIClient {
 
         do {
             let text = try await send(
-                request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: effort
+                request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: effort,
+                onPartial: onPartial
             )
             return AIResponse(text: text, note: nil)
         } catch AIError.http(let status, let body) where status == 400 {
             let text = try await send(
-                request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: nil
+                request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: nil,
+                onPartial: onPartial
             )
             // 不带这个参数就成功了，说明问题确实出在思考等级上。
             rejectedEfforts.withLock { _ = $0.insert(rejectionKey) }
             let reason = body.count > 160 ? String(body.prefix(160)) + "…" : body
             return AIResponse(
                 text: text,
-                note: "这个模型不接受现在选的思考等级，这次没有带这个设置。可以到“AI 助手”页换一档，或选“不指定”。服务的原话：\(reason)"
+                note: String(localized: "这个模型不接受现在选的思考等级，这次没有带这个设置。可以到“AI 助手”页换一档，或选“不指定”。服务的原话：\(reason)")
             )
         }
     }
 
     private static func send(
-        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String?
+        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String?,
+        onPartial: (@MainActor @Sendable (String) -> Void)?
     ) async throws -> String {
         let urlRequest = try makeURLRequest(
-            request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: reasoningEffort
+            request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: reasoningEffort,
+            stream: onPartial != nil
         )
-        let (data, response) = try await URLSession.shared.data(for: urlRequest)
+        guard let onPartial else {
+            let (data, response) = try await URLSession.shared.data(for: urlRequest)
+            return try answer(in: data, response: response)
+        }
 
+        let (bytes, response) = try await URLSession.shared.bytes(for: urlRequest)
+        let http = response as? HTTPURLResponse
+        let isEventStream = http?.value(forHTTPHeaderField: "Content-Type")?.contains("text/event-stream") == true
+        guard isEventStream, (200..<300).contains(http?.statusCode ?? 0) else {
+            // 出错了，或者服务不理会“边生成边发”、还是一次性返回：收完整份再看。
+            var data = Data()
+            for try await byte in bytes { data.append(byte) }
+            do {
+                return try answer(in: data, response: response)
+            } catch AIError.http(let status, let body)
+                where status == 400 && body.localizedCaseInsensitiveContains("stream") {
+                // 服务明说不接受 stream 这个参数，按一次性返回的方式再试。
+                return try await send(
+                    request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: reasoningEffort,
+                    onPartial: nil
+                )
+            }
+        }
+
+        var parser = AIStreamParser()
+        var lastShown = ContinuousClock.now - .seconds(1)
+        for try await line in bytes.lines {
+            guard try parser.consume(line) else { continue }
+            if parser.isFinished { break }
+            // 字来得很快时，界面每秒最多更新二十次，省得白费力气。
+            if ContinuousClock.now - lastShown >= .milliseconds(50), !parser.text.isEmpty {
+                lastShown = .now
+                await onPartial(parser.text)
+            }
+        }
+        return parser.text.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// 从一次性返回的内容里取出回答。
+    private static func answer(in data: Data, response: URLResponse) throws -> String {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
             throw AIError.http(status: status, body: snippet(data))
@@ -117,7 +164,8 @@ enum AIClient {
 
     /// 拼出要发的网络请求。单独成一个函数，是为了不发请求也能核对它的结构。
     static func makeURLRequest(
-        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String? = nil
+        _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String? = nil,
+        stream: Bool = false
     ) throws -> URLRequest {
         guard let url = endpoint(for: baseURL) else { throw AIError.badURL(baseURL) }
 
@@ -143,6 +191,7 @@ enum AIClient {
         if let reasoningEffort, !reasoningEffort.isEmpty {
             body["reasoning_effort"] = reasoningEffort
         }
+        if stream { body["stream"] = true }
 
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = "POST"
@@ -172,7 +221,39 @@ enum AIClient {
     }
 
     private static func snippet(_ data: Data) -> String {
-        let text = String(data: data, encoding: .utf8) ?? "（\(data.count) 字节，不是文字）"
+        let text = String(data: data, encoding: .utf8) ?? String(localized: "（\(data.count) 字节，不是文字）")
         return text.count > 600 ? String(text.prefix(600)) + "…" : text
+    }
+}
+
+/// 拼接边生成边发的回答。服务每次发来一行 `data: {…}`，里面是新增的几个字，最后一行是 `data: [DONE]`。
+struct AIStreamParser {
+    /// 到目前为止收到的全部文字，开头的空白已去掉。
+    private(set) var text = ""
+    private(set) var isFinished = false
+
+    /// 处理一行。返回 true 表示有新内容，或者已经结束。
+    mutating func consume(_ line: String) throws -> Bool {
+        guard line.hasPrefix("data:") else { return false }
+        let payload = line.dropFirst(5).trimmingCharacters(in: .whitespaces)
+        if payload == "[DONE]" {
+            isFinished = true
+            return true
+        }
+        guard let object = try? JSONSerialization.jsonObject(with: Data(payload.utf8)) as? [String: Any] else {
+            return false
+        }
+        // 生成到一半出错时，有的服务会在这里发来错误说明。
+        if let error = object["error"], !(error is NSNull) {
+            let message = (error as? [String: Any])?["message"] as? String
+            throw AIError.unexpectedResponse(message ?? String(payload.prefix(600)))
+        }
+        guard let choices = object["choices"] as? [[String: Any]],
+              let delta = choices.first?["delta"] as? [String: Any],
+              let piece = delta["content"] as? String, !piece.isEmpty
+        else { return false }
+        text += piece
+        if text.first?.isWhitespace == true { text = String(text.drop(while: \.isWhitespace)) }
+        return true
     }
 }

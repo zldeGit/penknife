@@ -123,7 +123,7 @@ private struct AskAIView: View {
     private func send() {
         let text = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
-        onSubmit("问 AI", text)
+        onSubmit(String(localized: "问 AI"), text)
     }
 
     /// 每行最多放 4 条指令。

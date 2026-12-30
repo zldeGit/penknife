@@ -305,7 +305,7 @@ final class ClipboardStore {
     }
 
     private func register() {
-        registration = HotKeyCenter.shared.update(registration, to: combo) { [weak self] in
+        registration = HotKeyCenter.shared.update(registration, to: combo, owner: { String(localized: "剪贴板历史") }) { [weak self] in
             self?.togglePanel()
         }
     }

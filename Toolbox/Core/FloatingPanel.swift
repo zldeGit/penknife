@@ -64,7 +64,13 @@ enum Toast {
     private static var panel: FloatingPanel?
     private static var hideTask: Task<Void, Never>?
 
-    static func show(_ text: String, seconds: Double = 1.6) {
+    /// 直接写在代码里的提示，会按系统语言显示。
+    static func show(_ text: LocalizedStringResource, seconds: Double = 1.6) {
+        show(verbatim: String(localized: text), seconds: seconds)
+    }
+
+    /// 已经翻译好的，或者来自系统、服务的文字，原样显示。
+    static func show(verbatim text: String, seconds: Double = 1.6) {
         hideTask?.cancel()
         panel?.close()
 

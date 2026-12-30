@@ -25,8 +25,26 @@ struct ClipboardItem: Codable, Identifiable, Hashable, Sendable {
 
     /// 列表里显示的预览文字：去掉开头的空白，最多取前 300 个字。
     var preview: String {
-        guard let text else { return "图片" }
+        guard let text else { return String(localized: "图片") }
         let trimmed = text.drop { $0.isWhitespace }
         return String(trimmed.prefix(300))
+    }
+}
+
+extension [ClipboardItem] {
+    /// 列表里显示的样子：符合搜索词的记录，置顶的排最前面。
+    func visible(matching query: String) -> [ClipboardItem] {
+        let keyword = query.trimmingCharacters(in: .whitespaces)
+        let matched = keyword.isEmpty
+            ? self
+            : filter { ($0.text ?? String(localized: "图片")).localizedCaseInsensitiveContains(keyword) }
+        return matched.filter(\.isPinned) + matched.filter { !$0.isPinned }
+    }
+
+    /// 删掉一条之后该选中哪条：原来在它下面的那条，它是最后一条时选上面的。
+    func neighbor(of id: UUID) -> UUID? {
+        guard let index = firstIndex(where: { $0.id == id }) else { return first?.id }
+        if index + 1 < count { return self[index + 1].id }
+        return index > 0 ? self[index - 1].id : nil
     }
 }

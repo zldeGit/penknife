@@ -12,6 +12,7 @@ struct SideHotKeyTests {
         checkRouting(.option, optionKey, .maskAlternate, NX_DEVICELALTKEYMASK, NX_DEVICERALTKEYMASK)
         checkRouting(.shift, shiftKey, .maskShift, NX_DEVICELSHIFTKEYMASK, NX_DEVICERSHIFTKEYMASK)
         checkGesture()
+        checkOwner()
         print("SideHotKeyTests passed")
     }
 
@@ -72,5 +73,25 @@ struct SideHotKeyTests {
             contacts: [], timestamp: 1.1, physicalButtonDown: false, currentModifiers: []
         )
         precondition(start == nil && end == flags)
+    }
+
+    /// 录到已经用过的按键时，要说得出是哪个功能占着。登记前先暂停，这些按键不会真的生效。
+    static func checkOwner() {
+        MainActor.assumeIsolated {
+            let center = HotKeyCenter.shared
+            center.suspend()
+            let any = KeyCombo(keyCode: UInt32(kVK_ANSI_J), modifiers: UInt32(cmdKey))
+            let left = any.withSide(.left, for: .command)
+            var name = "AI 助手 · 翻译"
+            let registration = center.update(nil, to: ShortcutBindings([left]), owner: { name }, action: {})
+            precondition(center.conflict(for: any, excluding: nil)?.combo == left)
+            precondition(center.conflict(for: any, excluding: nil)?.owner == "AI 助手 · 翻译")
+            name = "AI 助手 · 改过名"
+            precondition(center.conflict(for: any, excluding: nil)?.owner == "AI 助手 · 改过名")
+            precondition(center.conflict(for: any.withSide(.right, for: .command), excluding: nil) == nil)
+            precondition(center.conflict(for: any, excluding: left) == nil)
+            center.unregister(registration!)
+            precondition(center.conflict(for: any, excluding: nil) == nil)
+        }
     }
 }

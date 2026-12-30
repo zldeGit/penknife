@@ -133,14 +133,16 @@ struct ShortcutRecorderButton: View {
         let recorderID = value == nil ? addID : id + ".edit.\(index)"
         let recording = ShortcutRecorder.shared.activeID == recorderID
         let displayed = value ?? (editor?.index == index ? editor?.draft : nil)
-        let title = recording ? "按键或三指轻点…" : displayed?.displayString ?? "录制快捷键"
+        let title = recording
+            ? String(localized: "按键或三指轻点…")
+            : displayed?.displayString ?? String(localized: "录制快捷键")
         let hasPicker = !recording && displayed?.activeModifiers.isEmpty == false
         return HStack(spacing: 8) {
             if let value, registration?.failed.contains(value) == true {
                 Label("已占用", systemImage: "exclamationmark.triangle.fill")
                     .font(.callout)
                     .foregroundStyle(.orange)
-                    .help("这项绑定无法登记，请检查快捷键冲突。其他绑定仍可使用。")
+                    .help(failureHint(for: value))
             } else if let value, value.hasSideRestrictions, !value.isGesture,
                       !HotKeyCenter.shared.sideMonitorAvailable {
                 if KeySender.isTrusted {
@@ -275,13 +277,18 @@ struct ShortcutRecorderButton: View {
     private func apply(_ next: KeyCombo, replacing original: KeyCombo?, index: Int) {
         let needsRegistration = next != original || registration?.failed.contains(next) == true
         if needsRegistration, let occupied = conflict(for: next, excluding: original) {
-            let reason = "\(occupied.displayString) 已被占用。"
+            let owner = occupied.owner ?? String(localized: "其他功能")
             if let free = availableVariant(of: next, excluding: original) {
                 let changes = next.activeModifiers.filter { free.side(for: $0) != next.side(for: $0) }
-                let hint = changes.map { "将 \($0.title) 设为「\(free.side(for: $0).title)」" }.joined(separator: "，")
-                editor = SideEditor(index: index, draft: next, warning: reason + "可" + hint + "。")
+                let hint = changes.map {
+                    String(localized: "将 \($0.title) 设为「\(free.side(for: $0).title)」")
+                }.joined(separator: String(localized: "，"))
+                editor = SideEditor(
+                    index: index, draft: next,
+                    warning: String(localized: "\(occupied.combo.displayString) 已用于“\(owner)”。可\(hint)。")
+                )
             } else {
-                Toast.show(reason + "请先修改已有绑定，或换一组按键。", seconds: 3)
+                Toast.show("\(occupied.combo.displayString) 已用于“\(owner)”。请先改掉那边的，或换一组按键。", seconds: 4)
             }
             return
         }
@@ -303,8 +310,18 @@ struct ShortcutRecorderButton: View {
         if editor?.index == index { editor = SideEditor(index: index, draft: next) }
     }
 
-    private func conflict(for next: KeyCombo, excluding original: KeyCombo?) -> KeyCombo? {
-        if let other = combo?.values.first(where: { $0 != original && $0.overlaps(next) }) { return other }
+    /// 启动时就没登记上的绑定：是工具箱里另一项占着就说出是哪一项，否则是系统或其他应用。
+    private func failureHint(for value: KeyCombo) -> LocalizedStringKey {
+        if let owner = HotKeyCenter.shared.conflict(for: value, excluding: nil)?.owner {
+            return "已用于“\(owner)”，请改掉其中一个。其他绑定仍可使用。"
+        }
+        return "已被系统或其他应用占用，请换一组按键。其他绑定仍可使用。"
+    }
+
+    private func conflict(for next: KeyCombo, excluding original: KeyCombo?) -> HotKeyCenter.Conflict? {
+        if let other = combo?.values.first(where: { $0 != original && $0.overlaps(next) }) {
+            return HotKeyCenter.Conflict(combo: other, owner: String(localized: "当前这一项"))
+        }
         // 原绑定登记失败时，相同按键可能属于别的动作，不能把它排除掉。
         let registered = original.flatMap { registration?.failed.contains($0) == false ? $0 : nil }
         return HotKeyCenter.shared.conflict(for: next, excluding: registered)

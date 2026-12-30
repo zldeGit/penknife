@@ -9,7 +9,7 @@ enum SystemFunction: String, Codable, CaseIterable, Sendable {
     var name: String {
         switch self {
         // 工具箱现在有自己的"剪贴板历史"工具，这里的名字写明是系统那一份，免得混淆。
-        case .clipboardHistory: "系统的粘贴板历史（聚焦）"
+        case .clipboardHistory: String(localized: "系统的粘贴板历史（聚焦）")
         }
     }
 

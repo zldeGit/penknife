@@ -6,7 +6,8 @@ options:
     # 截图用的系统截屏接口从 macOS 26 开始才有。
     macOS: "26.0"
   createIntermediateGroups: true
-  developmentLanguage: zh-Hans
+  # 界面有中文和英文。系统是其他语言时显示英文。
+  developmentLanguage: en
 # 签名设置单独放在这个文件里，说明也写在里面。
 configFiles:
   Debug: Config/Signing.xcconfig
@@ -36,12 +37,14 @@ targets:
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "6.0"
+        # 编译时列出代码里所有要翻译的文字，make check-text 靠它查漏。
+        SWIFT_EMIT_LOC_STRINGS: YES
         # 不进沙盒（沙盒里的应用不能随意打开别的应用）。
         ENABLE_APP_SANDBOX: NO
         ENABLE_HARDENED_RUNTIME: NO
         # Info.plist 由编译时自动生成，不单独维护文件。
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 工具箱
+        INFOPLIST_KEY_CFBundleDisplayName: Toolbox
         # 只在菜单栏显示图标，不占程序坞位置。
         INFOPLIST_KEY_LSUIElement: YES
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
@@ -56,4 +59,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.local.toolbox.sleep
         SWIFT_VERSION: "6.0"
+        # 编译时列出代码里所有要翻译的文字，make check-text 靠它查漏。
+        SWIFT_EMIT_LOC_STRINGS: YES
         SKIP_INSTALL: YES

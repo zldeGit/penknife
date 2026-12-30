@@ -64,7 +64,7 @@ struct SleepView: View {
                 } header: {
                     Text("接电时")
                 } footer: {
-                    Text(scopeNote + durationNote)
+                    Text("\(scopeNote)\(durationNote)")
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Section {
@@ -101,17 +101,17 @@ struct SleepView: View {
 
     private var scopeNote: String {
         switch store.plan.scope {
-        case .closed: "合盖后内屏熄灭，任务继续运行。开盖时按系统设置休眠。"
-        case .both: "开盖和合盖都能持续运行，合盖时只熄灭内屏。"
-        case .open: "开盖时任务持续运行，合盖后按系统设置休眠。"
+        case .closed: String(localized: "合盖后内屏熄灭，任务继续运行。开盖时按系统设置休眠。")
+        case .both: String(localized: "开盖和合盖都能持续运行，合盖时只熄灭内屏。")
+        case .open: String(localized: "开盖时任务持续运行，合盖后按系统设置休眠。")
         }
     }
 
     private var durationNote: String {
         switch store.plan.duration {
-        case .always: "拔电后恢复正常睡眠，下次接电自动生效。"
-        case .connection: "本次拔电后自动关闭，下次需手动开启。"
-        default: "从开启时计时，到期或拔电即结束。"
+        case .always: String(localized: "拔电后恢复正常睡眠，下次接电自动生效。")
+        case .connection: String(localized: "本次拔电后自动关闭，下次需手动开启。")
+        default: String(localized: "从开启时计时，到期或拔电即结束。")
         }
     }
 

@@ -25,7 +25,8 @@ final class ClipboardPanel {
     func show() {
         close()
         model.reset()
-        model.selectedID = model.visibleItems(in: store).first?.id
+        // 记录按最近复制或用过的时间排，第一条就是最近的那条。置顶的虽然显示在上面，但不抢默认选中。
+        model.selectedID = store.items.first?.id
 
         // 放在鼠标所在那块屏幕的中间偏上。
         let mouse = NSEvent.mouseLocation
@@ -84,6 +85,10 @@ final class ClipboardPanel {
             if let editor = panel.firstResponder as? NSTextView, editor.hasMarkedText() {
                 return event
             }
+            if event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
+               self.handleCommandKey(event) {
+                return nil
+            }
             switch Int(event.keyCode) {
             case kVK_DownArrow:
                 self.model.moveSelection(by: 1, in: self.store)
@@ -100,6 +105,32 @@ final class ClipboardPanel {
             }
             return nil
         }
+    }
+
+    private static let digitKeys = [
+        kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
+        kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9,
+    ]
+
+    /// 按住 ⌘ 的几个键：数字直接粘贴对应的那条，P 置顶，D 删除。返回 false 表示不归这里管。
+    /// 不用 ⌘⌫ 删除，因为在搜索框里它的意思是清掉打的字，容易误删记录。
+    private func handleCommandKey(_ event: NSEvent) -> Bool {
+        let key = Int(event.keyCode)
+        if let index = Self.digitKeys.firstIndex(of: key) {
+            let items = model.visibleItems(in: store)
+            if !event.isARepeat, items.indices.contains(index) { store.paste(items[index]) }
+            return true
+        }
+        guard key == kVK_ANSI_P || key == kVK_ANSI_D else { return false }
+        // 按住不放时系统会连着发按键，不处理，免得一口气删掉一串。
+        guard !event.isARepeat, let item = model.selectedItem(in: store) else { return true }
+        if key == kVK_ANSI_P {
+            model.selectedID = item.id
+            store.togglePin(item.id)
+        } else {
+            model.remove(item.id, from: store)
+        }
+        return true
     }
 
     // MARK: - 转换和 AI
@@ -144,11 +175,15 @@ final class ClipboardPanelModel {
 
     /// 符合搜索词的记录，置顶的排最前面。
     func visibleItems(in store: ClipboardStore) -> [ClipboardItem] {
-        let keyword = query.trimmingCharacters(in: .whitespaces)
-        let matched = keyword.isEmpty
-            ? store.items
-            : store.items.filter { ($0.text ?? "图片").localizedCaseInsensitiveContains(keyword) }
-        return matched.filter(\.isPinned) + matched.filter { !$0.isPinned }
+        store.items.visible(matching: query)
+    }
+
+    /// 删掉一条。删的是选中的那条时，选中挪到相邻的一条，方便接着操作。
+    func remove(_ id: UUID, from store: ClipboardStore) {
+        if id == selectedItem(in: store)?.id {
+            selectedID = visibleItems(in: store).neighbor(of: id)
+        }
+        store.remove(id)
     }
 
     func selectedItem(in store: ClipboardStore) -> ClipboardItem? {
@@ -213,16 +248,17 @@ private struct ClipboardListView: View {
                 ScrollViewReader { proxy in
                     ScrollView {
                         LazyVStack(spacing: 2) {
-                            ForEach(items) { item in
+                            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                                 ClipboardRow(
                                     item: item,
+                                    number: index < 9 ? index + 1 : nil,
                                     isSelected: item.id == model.selectedID,
                                     thumbnail: item.kind == .image ? store.thumbnail(for: item) : nil,
                                     conversions: model.conversions(for: item),
                                     onPaste: { onPaste(item) },
                                     onConvert: onConvert,
                                     onTogglePin: { store.togglePin(item.id) },
-                                    onDelete: { store.remove(item.id) },
+                                    onDelete: { model.remove(item.id, from: store) },
                                     onRunAI: { command in onRunAI(command, item) }
                                 )
                                 .id(item.id)
@@ -236,12 +272,20 @@ private struct ClipboardListView: View {
                             proxy.scrollTo(selected)
                         }
                     }
+                    // 置顶后那条会挪到上面，跟着滚过去。
+                    .onChange(of: items.map(\.id)) {
+                        if let selected = model.selectedID { proxy.scrollTo(selected) }
+                    }
+                    // 置顶的很多时，默认选中的那条一开始可能不在看得见的地方。
+                    .onAppear {
+                        if let selected = model.selectedID { proxy.scrollTo(selected) }
+                    }
                 }
             }
 
             Divider()
 
-            Text("↑↓ 选择 · 回车粘贴 · Esc 关闭 · 右键更多操作")
+            Text("↑↓ 选择 · 回车粘贴 · ⌘1–9 直接粘贴 · ⌘P 置顶 · ⌘D 删除 · Esc 关闭 · 右键更多")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.vertical, 6)
@@ -262,6 +306,8 @@ private struct ClipboardListView: View {
 
 private struct ClipboardRow: View {
     let item: ClipboardItem
+    /// 前九条的序号，按 ⌘ 加它直接粘贴。
+    let number: Int?
     let isSelected: Bool
     let thumbnail: NSImage?
     let conversions: [DevConversion]
@@ -296,13 +342,17 @@ private struct ClipboardRow: View {
                     Image(systemName: item.isPinned ? "pin.slash" : "pin")
                 }
                 .buttonStyle(.borderless)
-                .help(item.isPinned ? "取消置顶" : "置顶")
+                .help(item.isPinned ? "取消置顶（⌘P）" : "置顶（⌘P）")
 
                 Button(action: onDelete) {
                     Image(systemName: "trash")
                 }
                 .buttonStyle(.borderless)
-                .help("删除这一条")
+                .help("删除这一条（⌘D）")
+            }
+
+            if let number {
+                Text(verbatim: "⌘\(number)").font(.caption.monospacedDigit()).foregroundStyle(.tertiary)
             }
         }
         .padding(.horizontal, 8)

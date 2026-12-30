@@ -41,7 +41,7 @@ final class SleepController {
             requestError = nil
         } catch {
             plan = SleepPlan()
-            requestError = "无法读取防休眠设置，已请求恢复系统默认行为。"
+            requestError = agentText("无法读取防休眠设置，已请求恢复系统默认行为。")
         }
         update()
     }
@@ -64,7 +64,7 @@ final class SleepController {
         state.appliedPlan = plan
         state.problem = requestError
         if enabled && (sensors.ac == nil || sensors.closed == nil) {
-            state.problem = "无法确认电源或上盖状态，暂时按系统设置休眠。"
+            state.problem = agentText("无法确认电源或上盖状态，暂时按系统设置休眠。")
         }
 
         deadline?.invalidate()
@@ -74,18 +74,18 @@ final class SleepController {
         // 释放失败时仍然尝试其余操作，以免拔电后某一项阻止恢复。
         func apply(_ name: String, _ action: () throws -> Void) {
             do { try action() }
-            catch { state.problem = name + "失败。" + error.localizedDescription }
+            catch { state.problem = agentText("\(name)失败。\(error.localizedDescription)") }
         }
-        apply("控制屏幕常亮") {
+        apply(agentText("控制屏幕常亮")) {
             try hardware.setDisplayHold(actions.keepDisplay)
             state.displayHeld = actions.keepDisplay
         }
-        apply("控制空闲睡眠") {
+        apply(agentText("控制空闲睡眠")) {
             try hardware.setIdleHold(actions.preventIdle)
             state.idleHeld = actions.preventIdle
         }
         if actions.armLid || state.armed {
-            apply("控制合盖睡眠") {
+            apply(agentText("控制合盖睡眠")) {
                 try hardware.setLidOverride(actions.armLid)
                 state.armed = actions.armLid
             }
@@ -104,7 +104,7 @@ final class SleepController {
                 let check = hardware.read()
                 if plan.actions(for: check, at: Date(), ended: state.ended).darken {
                     lastBlank = now
-                    apply("熄屏") { try hardware.sleepDisplay() }
+                    apply(agentText("熄屏")) { try hardware.sleepDisplay() }
                 }
             }
         }
@@ -121,7 +121,7 @@ final class SleepController {
                 guard check.closed == true, check.ac == false, check.external == false else { return }
                 do { try self.hardware.sleepSystem() }
                 catch {
-                    self.state.problem = "请求系统睡眠失败。" + error.localizedDescription
+                    self.state.problem = agentText("请求系统睡眠失败。\(error.localizedDescription)")
                     self.publish()
                 }
             }
@@ -174,7 +174,7 @@ final class SleepController {
                 try hardware.setLidOverride(false)
                 state.armed = false
             } catch {
-                if attempt == 3 { state.problem = "恢复合盖睡眠失败。" + error.localizedDescription }
+                if attempt == 3 { state.problem = agentText("恢复合盖睡眠失败。\(error.localizedDescription)") }
             }
         }
         if plan.duration != .always { state.ended = plan.startedAt }

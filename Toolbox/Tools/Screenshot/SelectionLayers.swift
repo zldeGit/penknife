@@ -127,7 +127,7 @@ final class SelectionLayers {
         vertical.frame = CGRect(x: point.x.rounded(), y: 0, width: 1, height: bounds.height)
         guard let color else { return }
 
-        colorTag.setText("\(color.hex)  按 C 复制", swatch: color.color)
+        colorTag.setText(String(localized: "\(color.hex)  按 C 复制"), swatch: color.color)
         let size = colorTag.layer.bounds.size
         var x = point.x + 16, y = point.y - size.height - 16
         if x + size.width > bounds.maxX { x = point.x - size.width - 16 }

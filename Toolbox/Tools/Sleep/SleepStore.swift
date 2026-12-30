@@ -21,7 +21,7 @@ final class SleepStore {
     init() {
         if FileManager.default.fileExists(atPath: SleepFiles.plan.path) {
             do { plan = try SleepFiles.read(SleepPlan.self, at: SleepFiles.plan) }
-            catch { failure = "设置读取失败。重新选择规则后可以保存。" }
+            catch { failure = String(localized: "设置读取失败。重新选择规则后可以保存。") }
         }
         if let data = UserDefaults.standard.data(forKey: shortcutKey) {
             combo = try? JSONDecoder().decode(ShortcutBindings.self, from: data)
@@ -39,24 +39,24 @@ final class SleepStore {
     var enabled: Bool { plan.isEnabled(at: Date(), ended: report.ended) }
 
     var status: String {
-        if failure != nil { return "设置需要检查" }
+        if failure != nil { return String(localized: "设置需要检查") }
         guard enabled else {
-            if !report.released { return "正在恢复系统设置…" }
-            return plan.startedAt == nil ? "跟随系统设置" : "本次已结束"
+            if !report.released { return String(localized: "正在恢复系统设置…") }
+            return plan.startedAt == nil ? String(localized: "跟随系统设置") : String(localized: "本次已结束")
         }
-        if needsApproval { return "等待后台运行授权" }
-        guard running, report.appliedPlan == plan else { return "正在应用设置…" }
-        if report.problem != nil { return "控制未生效" }
-        if report.sensors.ac == false { return "使用电池 · 等待接电" }
-        if report.sensors.ac == nil { return "电源状态未知" }
-        if report.idleHeld { return report.displayHeld ? "已接电 · 屏幕常亮" : "已接电 · 保持唤醒" }
-        return report.armed ? "已接电 · 等待合盖" : "已接电 · 等待开盖"
+        if needsApproval { return String(localized: "等待后台运行授权") }
+        guard running, report.appliedPlan == plan else { return String(localized: "正在应用设置…") }
+        if report.problem != nil { return String(localized: "控制未生效") }
+        if report.sensors.ac == false { return String(localized: "使用电池 · 等待接电") }
+        if report.sensors.ac == nil { return String(localized: "电源状态未知") }
+        if report.idleHeld { return report.displayHeld ? String(localized: "已接电 · 屏幕常亮") : String(localized: "已接电 · 保持唤醒") }
+        return report.armed ? String(localized: "已接电 · 等待合盖") : String(localized: "已接电 · 等待开盖")
     }
 
     var warning: String? {
         if let failure { return failure }
         if !enabled { return report.released ? nil : report.problem }
-        if needsApproval { return "请在“登录项与扩展”里允许工具箱在后台运行。" }
+        if needsApproval { return String(localized: "请在“登录项与扩展”里允许工具箱在后台运行。") }
         return report.appliedPlan == plan ? report.problem : nil
     }
 
@@ -67,7 +67,7 @@ final class SleepStore {
         needsApproval = service.status == .requiresApproval
         running = service.status == .enabled && report.pid > 0 && kill(report.pid, 0) == 0
         if running && report.appliedPlan == plan && failure == Self.timeout { failure = nil }
-        if report.released && failure == "尚未确认恢复睡眠，请重试。" { failure = nil }
+        if report.released && failure == Self.notReleased { failure = nil }
         if !enabled, service.status == .enabled, report.released, cleanup == nil {
             // 临时任务合盖拔电后，留出 2 秒让后台完成睡眠复核。
             cleanup = Task { [weak self] in
@@ -103,7 +103,7 @@ final class SleepStore {
             failure = nil
             synchronize()
         } catch {
-            failure = "保存失败。" + error.localizedDescription
+            failure = String(localized: "保存失败。\(error.localizedDescription)")
         }
     }
 
@@ -111,14 +111,15 @@ final class SleepStore {
 
     func showLoginItems() { SMAppService.openSystemSettingsLoginItems() }
 
-    private static let timeout = "后台工具没有回报新状态，请检查登录项后重试。"
+    private static let timeout = String(localized: "后台工具没有回报新状态，请检查登录项后重试。")
+    private static let notReleased = String(localized: "尚未确认恢复睡眠，请重试。")
 
     private func unregister() {
         do {
             try service.unregister()
             running = false
         } catch {
-            failure = "关闭失败。" + error.localizedDescription
+            failure = String(localized: "关闭失败。\(error.localizedDescription)")
         }
     }
 
@@ -159,7 +160,7 @@ final class SleepStore {
                         guard !Task.isCancelled, let self, !self.enabled else { return }
                         self.refresh()
                         if !self.report.released {
-                            self.failure = "尚未确认恢复睡眠，请重试。"
+                            self.failure = Self.notReleased
                         }
                     }
                 }
@@ -168,7 +169,8 @@ final class SleepStore {
             refresh()
             Log.info("防休眠登录项注册状态 \(service.status.rawValue)，\(error)")
             if !needsApproval {
-                failure = (enabled ? "启用失败。" : "关闭失败。") + error.localizedDescription
+                let reason = error.localizedDescription
+                failure = enabled ? String(localized: "启用失败。\(reason)") : String(localized: "关闭失败。\(reason)")
             }
         }
     }
@@ -184,11 +186,13 @@ final class SleepStore {
     }
 
     private func registerShortcut() {
-        registration = HotKeyCenter.shared.update(registration, to: combo) { [weak self] in
+        registration = HotKeyCenter.shared.update(registration, to: combo, owner: { String(localized: "防止休眠") }) { [weak self] in
             guard let self else { return }
             self.refresh()
             self.setEnabled(!self.enabled)
-            Toast.show(self.warning ?? (self.enabled ? "已开启接电防休眠 · " + self.plan.scope.title : "已关闭接电防休眠"))
+            if let warning = self.warning { Toast.show(verbatim: warning) }
+            else if self.enabled { Toast.show("已开启接电防休眠 · \(self.plan.scope.title)") }
+            else { Toast.show("已关闭接电防休眠") }
         }
     }
 }

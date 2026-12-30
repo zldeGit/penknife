@@ -14,10 +14,19 @@ final class ScreenshotStore {
     /// 用户是否已经给工具箱"辅助功能"授权。有它才能自动框选窗口里面的区域，没有时只能框到整个窗口。
     private(set) var elementDetectionAvailable = false
 
-    /// 保存截图的文件夹："图片"文件夹下的"截图"。
-    let saveDirectory: URL = FileManager.default
-        .urls(for: .picturesDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("截图", isDirectory: true)
+    /// 保存截图的文件夹："图片"文件夹下的"截图"，英文界面下是 Screenshots。
+    /// 以前已经有"截图"文件夹、后来换成英文界面的，继续用原来那个，免得截图分在两处。
+    static let saveDirectory: URL = {
+        let pictures = FileManager.default.urls(for: .picturesDirectory, in: .userDomainMask)[0]
+        let folder = pictures.appendingPathComponent(
+            String(localized: "screenshot.folder", defaultValue: "截图"), isDirectory: true
+        )
+        let original = pictures.appendingPathComponent("截图", isDirectory: true)  // 旧文件夹的真名，不翻译
+        let files = FileManager.default
+        return !files.fileExists(atPath: folder.path) && files.fileExists(atPath: original.path) ? original : folder
+    }()
+    /// 界面上显示的保存位置，例如"图片/截图"。
+    static var saveLocation: String { String(localized: "图片/\(saveDirectory.lastPathComponent)") }
 
     @ObservationIgnored private let overlay = SelectionOverlay()
     /// 刚截完、用户还没选怎么处理的那张图。它已经原地显示在屏幕上，等用户在按钮条里做选择。
@@ -58,7 +67,7 @@ final class ScreenshotStore {
     }
 
     private func register() {
-        registration = HotKeyCenter.shared.update(registration, to: combo) { [weak self] in
+        registration = HotKeyCenter.shared.update(registration, to: combo, owner: { String(localized: "截图") }) { [weak self] in
             self?.startCapture()
         }
     }
@@ -86,9 +95,7 @@ final class ScreenshotStore {
     /// 让系统弹出授权提示，并打开系统设置里的对应页面。
     func requestPermission() {
         CGRequestScreenCaptureAccess()
-        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
-            NSWorkspace.shared.open(url)
-        }
+        KeySender.openScreenRecordingSettings()
     }
 
     // MARK: - 截图
@@ -225,7 +232,7 @@ final class ScreenshotStore {
                 pasteboard.clearContents()
                 pasteboard.setString(text, forType: .string)
                 Toast.show("已提取并复制到剪贴板")
-                AIRunner.showText(title: "提取的文字（已复制）", text: text, near: anchor)
+                AIRunner.showText(title: String(localized: "提取的文字（已复制）"), text: text, near: anchor)
             } catch {
                 Log.info("提取文字失败：\(error.localizedDescription)")
                 Toast.show("提取文字失败：\(error.localizedDescription)", seconds: 4)
@@ -274,24 +281,24 @@ final class ScreenshotStore {
 
     private func save(_ screenshot: Screenshot) {
         do {
-            try FileManager.default.createDirectory(at: saveDirectory, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: Self.saveDirectory, withIntermediateDirectories: true)
 
             let formatter = DateFormatter()
             formatter.locale = Locale(identifier: "en_US_POSIX")
             formatter.dateFormat = "yyyy-MM-dd HH.mm.ss"
-            let baseName = "截图 " + formatter.string(from: Date())
+            let baseName = String(localized: "截图 \(formatter.string(from: Date()))")
 
             // 同一秒内存了两张时，后一张加上序号，不覆盖前一张。
             let (data, fileExtension) = smallestEncoding(for: screenshot)
-            var fileURL = saveDirectory.appendingPathComponent("\(baseName).\(fileExtension)")
+            var fileURL = Self.saveDirectory.appendingPathComponent("\(baseName).\(fileExtension)")
             var index = 2
             while FileManager.default.fileExists(atPath: fileURL.path) {
-                fileURL = saveDirectory.appendingPathComponent("\(baseName)-\(index).\(fileExtension)")
+                fileURL = Self.saveDirectory.appendingPathComponent("\(baseName)-\(index).\(fileExtension)")
                 index += 1
             }
 
             try data.write(to: fileURL)
-            Toast.show("已保存到 图片/截图/\(fileURL.lastPathComponent)", seconds: 2.5)
+            Toast.show("已保存到 \(Self.saveLocation)/\(fileURL.lastPathComponent)", seconds: 2.5)
         } catch {
             Log.info("保存截图失败：\(error.localizedDescription)")
             Toast.show("保存失败：\(error.localizedDescription)", seconds: 4)
@@ -318,7 +325,7 @@ final class ScreenshotStore {
 
     /// 在访达里打开保存截图的文件夹（还没有就先建出来）。
     func revealSaveDirectory() {
-        try? FileManager.default.createDirectory(at: saveDirectory, withIntermediateDirectories: true)
-        NSWorkspace.shared.open(saveDirectory)
+        try? FileManager.default.createDirectory(at: Self.saveDirectory, withIntermediateDirectories: true)
+        NSWorkspace.shared.open(Self.saveDirectory)
     }
 }

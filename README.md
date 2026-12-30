@@ -1,19 +1,39 @@
 # Penknife
 
-一个轻量的 macOS 效率工具合集，常驻菜单栏。截图、剪贴板历史、窗口管理、快捷键打开应用、AI 助手、键盘鼠标调整、防止休眠，都在一个应用里。
+简体中文 | [English](README.en.md)
 
-用 Swift 6 写成，不带任何第三方库。
-
-> A lightweight, dependency-free macOS menu bar toolkit: screenshots, clipboard history, window management, app hotkeys, AI on selected text, input device tweaks and sleep prevention. The interface is currently in Simplified Chinese only.
+一个轻量的 macOS 菜单栏工具合集，按快捷键时才出现。用 Swift 6 写成，不带任何第三方库。
 
 目前是早期版本（0.1.0）。应用里显示的名字是“工具箱”。
 
-## 功能
+## 最值得一试的三件事
+
+### 截图后直接画、打码、贴在屏幕上
+
+<img src="docs/images/capture.zh.png" width="620" alt="截图后画箭头、方框和打码，下面是一排操作按钮">
+
+按下快捷键画面就定格，展开的菜单和悬浮提示也能截到。截完的图留在原位，旁边出现一排按钮：画箭头、画方框、打码、提取文字、贴在屏幕上对照着看。最常用的“复制”离鼠标最近，每个按钮都有单键。
+
+### 复制之后，直接转换
+
+<img src="docs/images/clipboard.zh.png" width="560" alt="剪贴板历史列表，时间戳和 JSON 旁边有转换按钮">
+
+剪贴板历史会认出时间戳、JSON、Base64、网址编码和 JWT，旁边直接给出转换按钮，不用再打开网页工具。前九条按 ⌘1 到 ⌘9 直接粘贴。
+
+### 选中文字，直接问 AI
+
+<img src="docs/images/ai.zh.png" width="760" alt="选中英文后，旁边的小窗口显示译文">
+
+在任何软件里选中文字，按快捷键翻译、润色、解释或总结，回答边生成边显示，按 ⌘回车替换原文。用你自己的 AI 接口，指令也可以自己增删。
+
+图中内容都是演示数据。
+
+## 全部功能
 
 | 工具 | 能做什么 |
 |---|---|
 | 截图 | 按下快捷键就定格画面，自动框选窗口和窗口里的区域。可以画箭头、画方框、打码、取色、提取文字、贴在屏幕上，或发给 AI 提问 |
-| 剪贴板历史 | 记住复制过的文字和图片，可以搜索、置顶。识别到时间戳、JSON、Base64、网址编码、JWT 时，旁边会出现转换按钮 |
+| 剪贴板历史 | 记住复制过的文字和图片，可以搜索、置顶，按 ⌘1 到 ⌘9 直接粘贴。识别到时间戳、JSON、Base64、网址编码、JWT 时，旁边会出现转换按钮 |
 | 窗口管理 | 左右上下半屏、最大化、居中、缩小居中、移到下一块显示器 |
 | 快捷键打开应用 | 给任意应用设快捷键：没开就启动，开着就切到最前面，再按一次隐藏 |
 | AI 助手 | 在任何软件里选中文字，按快捷键翻译、润色、解释、总结。指令可以自己增删 |
@@ -42,7 +62,13 @@ open /Applications/Toolbox.app
 
 `make install` 会把编译好的应用放到 `/Applications/Toolbox.app`，已经有同名应用时会替换它。
 
+第一次打开时会出现引导页，推荐三个快捷键，并说明需要哪些授权。在你点“开始使用”之前，不会记录剪贴板。
+
 默认用临时签名，不需要苹果开发者账号。缺点是每次重新编译后，系统授权要重新给一遍。经常改代码的话，按 [Config/Signing.xcconfig](Config/Signing.xcconfig) 里的说明换成自己的证书。
+
+## 界面语言
+
+有简体中文和英文，跟随系统语言。系统是其他语言时显示英文。想单独给它指定语言，在“系统设置 › 通用 › 语言与地区 › 应用程序”里添加。
 
 ## 需要的授权
 
@@ -63,13 +89,12 @@ open /Applications/Toolbox.app
 
 ## 已知限制
 
-- 界面只有简体中文。
 - 三指轻点、触控板防误触和合盖不休眠用到了苹果没有公开承诺的系统接口，升级 macOS 后可能失效。也因为这个，上不了 App Store。
 - 触控板防误触、合盖不休眠还没有在很多机型上试过，遇到问题欢迎反馈。
 
 ## Windows 版
 
-[windows/](windows/) 目录里有一个 C# 写的 Windows 11 版本，功能大体对应，说明见 [windows/README.md](windows/README.md)。项目以 macOS 为主，Windows 版只做附带维护，新功能不保证同步。
+[windows/](windows/) 目录里有一个 C# 写的 Windows 11 版本，功能大体对应，界面只有中文，说明见 [windows/README.md](windows/README.md)。项目以 macOS 为主，Windows 版只做附带维护，新功能不保证同步。
 
 ## 参与开发
 
