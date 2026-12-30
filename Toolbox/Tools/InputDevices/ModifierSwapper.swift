@@ -11,8 +11,8 @@ final class ModifierSwapper {
         let keyboard: KeyboardDevice
     }
 
-    private static let windowsAppID = "com.microsoft.rdc.macos"
-    private var inWindowsApp = false
+    /// 上一次按哪个改法写的。切换应用时改法没变就不用动键盘。
+    private var current: ModifierMapping?
     private var rules = KeyboardSwapRules()
     /// services 里的接口都依附于这个连接，要和它们一起更换。
     private var client: IOHIDEventSystemClient?
@@ -36,7 +36,7 @@ final class ModifierSwapper {
             forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self, self.inWindowsApp != self.windowsAppIsFrontmost else { return }
+                guard let self, self.current != self.rules.mapping(in: self.frontmostApp) else { return }
                 self.scheduleApply()
             }
         })
@@ -74,7 +74,7 @@ final class ModifierSwapper {
         if let notifyPort { IONotificationPortDestroy(notifyPort) }
         notifyPort = nil
         for service in services where originals[service.id] != nil {
-            _ = write(swapped: false, to: service)
+            _ = write(nil, to: service)
         }
         services.removeAll()
         originals.removeAll()
@@ -147,58 +147,58 @@ final class ModifierSwapper {
         scheduleApply()
     }
 
-    private var windowsAppIsFrontmost: Bool {
-        NSWorkspace.shared.frontmostApplication?.bundleIdentifier == Self.windowsAppID
-    }
+    private var frontmostApp: String? { NSWorkspace.shared.frontmostApplication?.bundleIdentifier }
 
     private func scheduleApply() {
         pendingApply?.cancel()
-        inWindowsApp = windowsAppIsFrontmost
-        guard !originals.isEmpty || services.contains(where: { rules[$0.keyboard] }) else {
+        current = rules.mapping(in: frontmostApp)
+        guard !originals.isEmpty || current != nil else {
             onWriteFailures([])
             return
         }
         // 用 ⌘Tab 切应用时先等修饰键松开，避免系统收到不同的按下键和松开键。
         pendingApply = Task { [weak self] in
             while !Task.isCancelled, !CGEventSource.flagsState(.hidSystemState)
-                .intersection([.maskCommand, .maskAlternate]).isEmpty {
+                .intersection([.maskCommand, .maskAlternate, .maskControl, .maskShift]).isEmpty {
                 try? await Task.sleep(for: .milliseconds(30))
             }
             guard !Task.isCancelled, let self else { return }
-            self.inWindowsApp = self.windowsAppIsFrontmost
+            let app = self.frontmostApp
+            self.current = self.rules.mapping(in: app)
             var failures = Set<String>()
             for service in self.services {
-                let swap = self.rules.shouldSwap(service.keyboard, inWindowsApp: self.inWindowsApp)
-                if !self.write(swapped: swap, to: service) { failures.insert(service.keyboard.id) }
+                let mapping = self.rules.mapping(for: service.keyboard, in: app)
+                if !self.write(mapping, to: service) { failures.insert(service.keyboard.id) }
             }
             self.onWriteFailures(failures)
         }
     }
 
-    // MARK: - 只改左右 Option 和 Command
+    // MARK: - 写入系统改键表，只动修饰键
 
     private static let sourceKey = "HIDKeyboardModifierMappingSrc"
     private static let destinationKey = "HIDKeyboardModifierMappingDst"
-    private static let swapTable: [[String: Int]] = [
-        (0x7_0000_00E2, 0x7_0000_00E3), (0x7_0000_00E3, 0x7_0000_00E2),
-        (0x7_0000_00E6, 0x7_0000_00E7), (0x7_0000_00E7, 0x7_0000_00E6),
-    ].map { [sourceKey: $0.0, destinationKey: $0.1] }
+    private static let modifierUsages = Set(ShortcutModifier.allCases.flatMap(\.keyboardUsages))
 
-    private func write(swapped: Bool, to service: Service) -> Bool {
-        guard swapped || originals[service.id] != nil else { return true }
+    /// mapping 为 nil 时恢复成我们改之前的样子。
+    private func write(_ mapping: ModifierMapping?, to service: Service) -> Bool {
+        guard mapping != nil || originals[service.id] != nil else { return true }
         let key = kIOHIDUserKeyUsageMapKey as CFString
         let current = IOHIDServiceClientCopyProperty(service.client, key) as? [[String: Int]] ?? []
         func isModifier(_ entry: [String: Int]) -> Bool {
-            Self.swapTable.contains { $0[Self.sourceKey] == entry[Self.sourceKey] }
+            entry[Self.sourceKey].map(Self.modifierUsages.contains) ?? false
         }
         let modifiers = current.filter { isModifier($0) }
-        let replacement = swapped ? Self.swapTable : originals[service.id] ?? []
-        let table = current.filter { !isModifier($0) } + replacement
+        // 用户自己或别的软件原来就改过的修饰键，这次没涉及到的照样保留。
+        let original = originals[service.id] ?? modifiers
+        let table = (mapping?.table ?? []).map { [Self.sourceKey: $0.source, Self.destinationKey: $0.target] }
+        let changed = Set(table.compactMap { $0[Self.sourceKey] })
+        let replacement = table + original.filter { !changed.contains($0[Self.sourceKey] ?? 0) }
         if modifiers != replacement {
-            guard IOHIDServiceClientSetProperty(service.client, key, table as CFArray) else { return false }
-            if swapped, originals[service.id] == nil { originals[service.id] = modifiers }
+            let full = current.filter { !isModifier($0) } + replacement
+            guard IOHIDServiceClientSetProperty(service.client, key, full as CFArray) else { return false }
         }
-        if !swapped { originals[service.id] = nil }
+        originals[service.id] = mapping == nil ? nil : original
         return true
     }
 }

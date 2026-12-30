@@ -43,25 +43,132 @@ struct KeyboardDevice: Identifiable, Equatable {
     }
 }
 
+/// 四个修饰键各自当作哪个键用。没写的保持原样。
+struct ModifierMapping: Codable, Equatable {
+    private var targets: [String: String] = [:]
+
+    init(_ pairs: [ShortcutModifier: ShortcutModifier] = [:]) {
+        for (key, target) in pairs { self[key] = target }
+    }
+
+    static func swapping(_ a: ShortcutModifier, _ b: ShortcutModifier) -> Self { Self([a: b, b: a]) }
+
+    subscript(_ key: ShortcutModifier) -> ShortcutModifier {
+        get { targets[key.rawValue].flatMap(ShortcutModifier.init) ?? key }
+        set { targets[key.rawValue] = newValue == key ? nil : newValue.rawValue }
+    }
+
+    var isIdentity: Bool { ShortcutModifier.allCases.allSatisfy { self[$0] == $0 } }
+
+    /// 交给系统的改键表，左右两个键分别改，左边的还是左边。
+    var table: [(source: Int, target: Int)] {
+        ShortcutModifier.allCases.filter { self[$0] != $0 }.flatMap { key in
+            zip(key.keyboardUsages, self[key].keyboardUsages).map { (source: $0, target: $1) }
+        }
+    }
+}
+
+extension ShortcutModifier {
+    /// 左右两个键在键盘标准（USB HID）里的编号。
+    var keyboardUsages: [Int] {
+        let left = switch self {
+        case .control: 0x7_0000_00E0
+        case .shift: 0x7_0000_00E1
+        case .option: 0x7_0000_00E2
+        case .command: 0x7_0000_00E3
+        }
+        return [left, left + 4]
+    }
+}
+
+/// 清单里的一行：某个应用在最前面时，修饰键怎么改。
+struct AppModifierRule: Codable, Equatable, Identifiable {
+    enum Kind: String, Codable, CaseIterable {
+        case optionCommand, controlCommand, custom
+    }
+
+    /// 应用的唯一标识，例如 com.microsoft.rdc.macos。
+    let appID: String
+    /// 添加时的名字。应用被删掉、查不到现在的名字时用它。
+    var name: String
+    private(set) var kind: Kind
+    private var custom = ModifierMapping()
+
+    var id: String { appID }
+
+    init(appID: String, name: String, kind: Kind = .optionCommand) {
+        self.appID = appID
+        self.name = name
+        self.kind = kind
+    }
+
+    var mapping: ModifierMapping {
+        switch kind {
+        case .optionCommand: .swapping(.option, .command)
+        case .controlCommand: .swapping(.control, .command)
+        case .custom: custom
+        }
+    }
+
+    /// 换成自定义时，从正在用的改法开始调，不用从头设。以前自定义过的保留原来的。
+    mutating func change(to kind: Kind) {
+        if kind == .custom, custom.isIdentity { custom = mapping }
+        self.kind = kind
+    }
+
+    mutating func setCustom(_ key: ShortcutModifier, to target: ShortcutModifier) {
+        change(to: .custom)
+        custom[key] = target
+    }
+}
+
+/// 哪些应用要改修饰键、对哪几把键盘生效。
 struct KeyboardSwapRules: Codable, Equatable {
+    private(set) var apps: [AppModifierRule] = []
     private var choices: [String: Bool] = [:]
+    /// 没单独设过的键盘算不算生效。新用户加了应用就希望马上能用，所以算；
+    /// 从旧版搬过来的保持旧版的习惯，不算，免得别的键盘突然变了。
+    private var includesNewKeyboards = true
 
     init() {}
 
-    // 旧版有总开关和按型号保存的名单。只迁移当时真正生效的选项，包括尚未接回来的键盘。
-    private enum Keys: String, CodingKey { case choices, isEnabled, swapsBuiltIn, externalModels }
+    // 旧版只能在 Windows App 里互换 Option 和 Command，没有 apps 这一项。
+    // 更早的版本有总开关和按型号保存的名单，只迁移当时真正生效的选项，包括尚未接回来的键盘。
+    private enum Keys: String, CodingKey {
+        case apps, choices, includesNewKeyboards, isEnabled, swapsBuiltIn, externalModels
+    }
     private struct OldModel: Decodable { let vendorID: Int, productID: Int }
 
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: Keys.self)
+        if let saved = try values.decodeIfPresent([AppModifierRule].self, forKey: .apps) {
+            apps = saved
+            choices = try values.decodeIfPresent([String: Bool].self, forKey: .choices) ?? [:]
+            includesNewKeyboards = try values.decodeIfPresent(Bool.self, forKey: .includesNewKeyboards) ?? true
+            return
+        }
+
+        var old: [String: Bool] = [:]
         if let saved = try values.decodeIfPresent([String: Bool].self, forKey: .choices) {
-            choices = saved
+            old = saved
         } else if try values.decodeIfPresent(Bool.self, forKey: .isEnabled) == true {
-            choices["built-in"] = try values.decodeIfPresent(Bool.self, forKey: .swapsBuiltIn) ?? false
+            old["built-in"] = try values.decodeIfPresent(Bool.self, forKey: .swapsBuiltIn) ?? false
             for model in try values.decodeIfPresent([OldModel].self, forKey: .externalModels) ?? [] {
-                choices[KeyboardDevice.modelID(model.vendorID, model.productID)] = true
+                old[KeyboardDevice.modelID(model.vendorID, model.productID)] = true
             }
         }
+        // 从没打开过的，等于没用过这个功能，按新用户处理。
+        guard old.values.contains(true) else { return }
+        apps = [AppModifierRule(appID: "com.microsoft.rdc.macos", name: "Windows App")]
+        choices = old
+        includesNewKeyboards = false
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var values = encoder.container(keyedBy: Keys.self)
+        try values.encode(apps, forKey: .apps)
+        try values.encode(choices, forKey: .choices)
+        try values.encode(includesNewKeyboards, forKey: .includesNewKeyboards)
     }
 
     /// 旧名单里的型号首次接入时，把偏好落到当时连接的每一把键盘上。
@@ -76,12 +183,35 @@ struct KeyboardSwapRules: Codable, Equatable {
         return changed
     }
 
+    // MARK: - 应用清单
+
+    /// 一个应用只有一行，已经有的不重复加。
+    mutating func add(_ rule: AppModifierRule) {
+        guard !apps.contains(where: { $0.id == rule.id }) else { return }
+        apps.append(rule)
+    }
+
+    mutating func remove(_ id: String) { apps.removeAll { $0.id == id } }
+
+    mutating func edit(_ id: String, _ change: (inout AppModifierRule) -> Void) {
+        guard let index = apps.firstIndex(where: { $0.id == id }) else { return }
+        change(&apps[index])
+    }
+
+    // MARK: - 键盘
+
     subscript(_ keyboard: KeyboardDevice) -> Bool {
-        get { choices[keyboard.id] ?? false }
+        get { choices[keyboard.id] ?? includesNewKeyboards }
         set { choices[keyboard.id] = newValue }
     }
 
-    func shouldSwap(_ keyboard: KeyboardDevice, inWindowsApp: Bool) -> Bool {
-        self[keyboard] && inWindowsApp
+    /// 这个应用在最前面时，改键表应该是什么。nil 表示不改。
+    func mapping(in appID: String?) -> ModifierMapping? {
+        guard let mapping = apps.first(where: { $0.appID == appID })?.mapping, !mapping.isIdentity else { return nil }
+        return mapping
+    }
+
+    func mapping(for keyboard: KeyboardDevice, in appID: String?) -> ModifierMapping? {
+        self[keyboard] ? mapping(in: appID) : nil
     }
 }

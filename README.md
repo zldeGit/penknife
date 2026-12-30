@@ -39,7 +39,7 @@
 | <img src="docs/images/tool-windows.png" width="32" alt=""> | **窗口管理** | 左右上下半屏、最大化、居中、缩小居中、移到下一块显示器 |
 | <img src="docs/images/tool-apps.png" width="32" alt=""> | **快捷键打开应用** | 给任意应用设快捷键：没开就启动，开着就切到最前面，再按一次隐藏 |
 | <img src="docs/images/tool-ai.png" width="32" alt=""> | **AI 助手** | 在任何软件里选中文字，按快捷键翻译、润色、解释、总结。指令可以自己增删 |
-| <img src="docs/images/tool-input.png" width="32" alt=""> | **键盘与鼠标** | 触控板防误触、鼠标滚轮反向（触控板不变）、点击反馈、显示按键、在 Windows App 里互换 Option 和 Command |
+| <img src="docs/images/tool-input.png" width="32" alt=""> | **键盘与鼠标** | 触控板防误触、鼠标滚轮反向（触控板不变）、点击反馈、显示按键、按应用改修饰键（例如只在远程桌面里互换 Option 和 Command） |
 | <img src="docs/images/tool-sleep.png" width="32" alt=""> | **防止休眠** | 接电时保持唤醒，合盖、开盖可以分开设，可以定时结束 |
 
 快捷键除了键盘组合，还支持妙控板三指轻点，也能区分左右两侧的修饰键。

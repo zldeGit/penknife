@@ -39,7 +39,7 @@ The images use demo data.
 | <img src="docs/images/tool-windows.png" width="32" alt=""> | **Window Management** | Halves, maximize, center, shrink and center, move to the next display |
 | <img src="docs/images/tool-apps.png" width="32" alt=""> | **App Hotkeys** | One hotkey per app: launch it, bring it to the front, or hide it if it’s already in front |
 | <img src="docs/images/tool-ai.png" width="32" alt=""> | **AI Assistant** | Select text in any app and press a hotkey to translate, polish, explain or summarize it. Add your own commands |
-| <img src="docs/images/tool-input.png" width="32" alt=""> | **Keyboard & Mouse** | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, Option/Command swap in Windows App |
+| <img src="docs/images/tool-input.png" width="32" alt=""> | **Keyboard & Mouse** | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, modifier keys per app (for example, swap Option and Command only in a remote desktop) |
 | <img src="docs/images/tool-sleep.png" width="32" alt=""> | **Prevent Sleep** | Keeps your Mac awake on power, with separate options for lid open and closed, and an optional timer |
 
 Hotkeys can also be a three-finger tap on a trackpad, and can tell left and right modifier keys apart.

@@ -111,6 +111,17 @@
         }
       }
     },
+    "%@（不变）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (no change)"
+          }
+        }
+      }
+    },
     "%@（自动选 PNG 或 JPEG，哪个小用哪个）" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -218,6 +229,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decode Base64"
+          }
+        }
+      }
+    },
+    "Control 和 Command 互换" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap Control and Command"
+          }
+        }
+      }
+    },
+    "Option 和 Command 互换" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swap Option and Command"
           }
         }
       }
@@ -349,6 +382,17 @@
         }
       }
     },
+    "上面所有应用共用这一份。每把键盘的开关会单独保存，重连后继续生效。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared by all the apps above. Each keyboard keeps its own setting, even after reconnecting."
+          }
+        }
+      }
+    },
     "下半屏" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -448,17 +492,6 @@
         }
       }
     },
-    "仅在 Windows App 中互换 Option 和 Command" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Swap Option and Command in Windows App only"
-          }
-        }
-      }
-    },
     "仅左" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -499,6 +532,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Counts from when you turn it on. Ends when time is up or when unplugged."
+          }
+        }
+      }
+    },
+    "从清单里删除" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from the list"
           }
         }
       }
@@ -840,17 +884,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Choose left, right or either side for each modifier key"
-          }
-        }
-      }
-    },
-    "切到其他应用后恢复原样。每把键盘的开关会单独保存，重连后继续生效。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keys return to normal in other apps. Each keyboard keeps its own setting, even after reconnecting."
           }
         }
       }
@@ -1449,6 +1482,17 @@
         }
       }
     },
+    "对这些键盘生效" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keyboards"
+          }
+        }
+      }
+    },
     "将 %@ 设为「%@」" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1900,6 +1944,17 @@
         }
       }
     },
+    "应用在最前面时才改，切走就恢复原样。适合远程桌面、虚拟机这类按键习惯和 Mac 不一样的应用。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applies only while the app is in front and goes back to normal when you switch away. Useful for remote desktops, virtual machines and other apps that don’t follow Mac key habits."
+          }
+        }
+      }
+    },
     "开关快捷键" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1995,6 +2050,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keep the display on while the lid is open"
+          }
+        }
+      }
+    },
+    "当作" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acts as"
           }
         }
       }
@@ -2472,6 +2538,17 @@
         }
       }
     },
+    "按应用改修饰键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier Keys per App"
+          }
+        }
+      }
+    },
     "按快捷键或三指轻点，可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2853,6 +2930,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allowed: the action didn’t come from a selected trackpad."
+          }
+        }
+      }
+    },
+    "改法" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change"
           }
         }
       }
@@ -3693,6 +3781,17 @@
         }
       }
     },
+    "添加应用…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add App…"
+          }
+        }
+      }
+    },
     "添加快捷键或三指轻点" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4474,6 +4573,17 @@
         }
       }
     },
+    "自定义" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
     "蓝" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4584,13 +4694,13 @@
         }
       }
     },
-    "触控板防误触、点击反馈、滚轮反向、改键和显示按键。" : {
+    "触控板防误触、点击反馈、滚轮反向、按应用改修饰键和显示按键。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trackpad palm guard, click feedback, scroll direction, key swapping and keystroke display."
+            "value" : "Trackpad palm guard, click feedback, scroll direction, per-app modifier keys and keystroke display."
           }
         }
       }
@@ -4965,6 +5075,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "These commands also work in Ask AI for screenshots and in clipboard history."
+          }
+        }
+      }
+    },
+    "这台电脑上没有安装" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not installed on this Mac"
           }
         }
       }

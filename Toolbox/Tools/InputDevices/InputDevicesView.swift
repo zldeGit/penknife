@@ -10,7 +10,7 @@ struct InputDevicesView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("键盘与鼠标").font(.title3.weight(.semibold))
-                    Text("触控板防误触、点击反馈、滚轮反向、改键和显示按键。")
+                    Text("触控板防误触、点击反馈、滚轮反向、按应用改修饰键和显示按键。")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }
@@ -50,7 +50,7 @@ struct InputDevicesView: View {
                     }
                 }
                 scrollSection
-                swapSection
+                AppModifierView(store: store)
                 keystrokeSection
             }
             .formStyle(.grouped)
@@ -71,32 +71,6 @@ struct InputDevicesView: View {
                 Toggle("横向滚动也反向", isOn: bind(\.reversesHorizontal))
                 Toggle("远程控制软件发来的滚动也反向（例如 UU 远程）", isOn: bind(\.reversesSoftwareScroll))
             }
-        }
-    }
-
-    private var swapSection: some View {
-        Section {
-            if store.keyboards.isEmpty {
-                Text("暂未检测到键盘，连接后会自动显示。").foregroundStyle(.secondary)
-            }
-            ForEach(store.keyboards) { keyboard in
-                Toggle(keyboardName(keyboard), isOn: keyboardBinding(keyboard))
-                    .toggleStyle(.switch)
-                if store.failedKeyboardIDs.contains(keyboard.id) {
-                    warning("未能更新这把键盘的改键设置，请重新连接这把键盘后再试。")
-                }
-            }
-            if store.hasKarabinerKeyboard {
-                warning("检测到 Karabiner 虚拟键盘。如改键不生效，请检查 Karabiner 是否接管了键盘。")
-            }
-        } header: {
-            HStack {
-                Text("仅在 Windows App 中互换 Option 和 Command")
-                Spacer()
-                Text("已连接 \(store.keyboards.count) 把键盘").foregroundStyle(.secondary)
-            }
-        } footer: {
-            Text("切到其他应用后恢复原样。每把键盘的开关会单独保存，重连后继续生效。")
         }
     }
 
@@ -127,18 +101,5 @@ struct InputDevicesView: View {
 
     private func bind(_ path: WritableKeyPath<InputDevicesStore.Settings, Bool>) -> Binding<Bool> {
         Binding(get: { store.settings[keyPath: path] }, set: { value in store.change { $0[keyPath: path] = value } })
-    }
-
-    private func keyboardName(_ keyboard: KeyboardDevice) -> String {
-        let sameName = store.keyboards.filter { $0.name == keyboard.name }
-        guard sameName.count > 1, let index = sameName.firstIndex(of: keyboard) else { return keyboard.name }
-        return String(localized: "\(keyboard.name)（\(index + 1)）")
-    }
-
-    private func keyboardBinding(_ keyboard: KeyboardDevice) -> Binding<Bool> {
-        Binding(
-            get: { store.settings.swap[keyboard] },
-            set: { isOn in store.change { $0.swap[keyboard] = isOn } }
-        )
     }
 }
