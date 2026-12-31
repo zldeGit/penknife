@@ -12,6 +12,8 @@ final class WindowManagerStore {
     private(set) var accessibilityGranted = false
 
     @ObservationIgnored private let settingsURL: URL
+    /// 正在摆放窗口。全屏窗口换显示器要一两秒，这期间再按快捷键不理会，免得两次操作打架。
+    @ObservationIgnored private var isMoving = false
 
     private struct Settings: Codable {
         /// 动作名 → 快捷键。用动作名当键，以后增减动作时旧设置仍然读得出来。
@@ -95,13 +97,25 @@ final class WindowManagerStore {
             return
         }
 
-        switch WindowMover.perform(action) {
+        guard !isMoving else { return }
+        isMoving = true
+        Task {
+            let outcome = await WindowMover.perform(action)
+            isMoving = false
+            report(outcome)
+        }
+    }
+
+    private func report(_ outcome: WindowMover.Outcome) {
+        switch outcome {
         case .done:
             break
         case .noWindow:
             Toast.show("没有找到可以摆放的窗口")
         case .fullScreen:
             Toast.show("这个窗口正处于全屏状态，先退出全屏再摆放")
+        case .fullScreenNotRestored:
+            Toast.show("窗口已经挪过去了，但没能重新进入全屏")
         case .singleDisplay:
             Toast.show("现在只接了一块显示器")
         case .refused:

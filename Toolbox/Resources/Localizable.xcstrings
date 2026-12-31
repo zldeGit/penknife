@@ -4342,13 +4342,24 @@
         }
       }
     },
-    "窗口挪到另一块显示器上，位置和大小按比例保持" : {
+    "窗口已经挪过去了，但没能重新进入全屏" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Move to another display, keeping relative position and size"
+            "value" : "The window was moved, but couldn’t go back to full screen"
+          }
+        }
+      }
+    },
+    "窗口挪到另一块显示器上，位置和大小按比例保持。全屏的窗口会先退出全屏，挪过去再进全屏" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to another display, keeping relative position and size. Full-screen windows leave full screen, move, then go full screen again"
           }
         }
       }

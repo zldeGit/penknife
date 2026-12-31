@@ -41,7 +41,7 @@ enum WindowAction: String, Codable, CaseIterable, Identifiable, Sendable {
         case .maximize: String(localized: "窗口铺满屏幕的可用区域，菜单栏和程序坞仍然看得见（不是系统的全屏）")
         case .compactCenter: String(localized: "窗口缩成屏幕的六成宽、七成高，放在正中间。和“最大化”相反，用来把铺满的窗口收回来")
         case .center: String(localized: "窗口挪到屏幕正中间，大小不变")
-        case .nextDisplay: String(localized: "窗口挪到另一块显示器上，位置和大小按比例保持")
+        case .nextDisplay: String(localized: "窗口挪到另一块显示器上，位置和大小按比例保持。全屏的窗口会先退出全屏，挪过去再进全屏")
         }
     }
 

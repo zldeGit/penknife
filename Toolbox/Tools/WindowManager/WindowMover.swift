@@ -16,18 +16,20 @@ enum WindowMover {
         case done
         case noWindow
         case fullScreen
+        /// 全屏窗口已经挪到另一块显示器，但没能重新进入全屏。
+        case fullScreenNotRestored
         case singleDisplay
         case refused
     }
 
     /// 对当前最前面的那个窗口执行一个动作。
-    static func perform(_ action: WindowAction) -> Outcome {
+    static func perform(_ action: WindowAction) async -> Outcome {
         AccessibilityTimeout.applyOnce()
 
         guard let window = focusedWindow() else { return .noWindow }
-        // 系统全屏的窗口独占一个桌面，位置大小改不了，直接告诉用户。
-        if boolAttribute(window, "AXFullScreen") == true {
-            return .fullScreen
+        // 系统全屏的窗口独占一个桌面，位置大小改不了。换显示器可以绕一下，其他摆放直接告诉用户。
+        if isFullScreen(window) {
+            return action == .nextDisplay ? await moveFullScreenToNextDisplay(window) : .fullScreen
         }
         guard let current = frame(of: window) else { return .noWindow }
 
@@ -68,6 +70,90 @@ enum WindowMover {
         }
 
         return apply(target.integral, to: window) ? .done : .refused
+    }
+
+    // MARK: - 全屏窗口换显示器
+
+    /// 全屏的窗口不能直接挪到另一块显示器，只能替用户走一遍：退出全屏、挪过去、再进全屏。
+    ///
+    /// 进出全屏都有动画，动画没放完时系统会忽略新的请求，所以每一步都等到结果出来再做下一步。
+    private static func moveFullScreenToNextDisplay(_ window: AXUIElement) async -> Outcome {
+        let displays = displayAreas()
+        guard displays.count > 1 else { return .singleDisplay }
+        guard let current = frame(of: window) else { return .noWindow }
+        // 趁还在全屏先定好去哪块，退出全屏后窗口的位置不一定还在原来那块。
+        let targetIndex = (displayIndex(containing: current, in: displays) + 1) % displays.count
+
+        guard setFullScreen(false, window),
+              // 必须明确答“不是全屏”才算。放动画时应用可能来不及回答，没回答不能当成已经退出。
+              await wait(seconds: 3, until: { boolAttribute(window, "AXFullScreen") == false })
+        else { return .refused }
+        await waitUntilStill(window)
+
+        let moved = await move(window, toDisplay: targetIndex, in: displays)
+        // 没挪成也要恢复全屏，不能把窗口留在半路上。
+        let restored = await enterFullScreen(window)
+        guard moved else { return .refused }
+        return restored ? .done : .fullScreenNotRestored
+    }
+
+    /// 挪到指定的显示器，并确认真的到了：有的应用会在退出全屏的最后一刻把自己放回原处，这时再挪一次。
+    private static func move(
+        _ window: AXUIElement, toDisplay index: Int, in displays: [DisplayArea]
+    ) async -> Bool {
+        for _ in 0..<3 {
+            if let current = frame(of: window),
+               case let source = displayIndex(containing: current, in: displays), source != index {
+                let target = scaled(current, from: displays[source].visible, to: displays[index].visible)
+                _ = apply(target.integral, to: window)
+            }
+            await waitUntilStill(window)
+            if let now = frame(of: window), displayIndex(containing: now, in: displays) == index {
+                return true
+            }
+        }
+        return false
+    }
+
+    private static func enterFullScreen(_ window: AXUIElement) async -> Bool {
+        for _ in 0..<3 {
+            _ = setFullScreen(true, window)
+            if await wait(seconds: 1.5, until: { isFullScreen(window) }) { return true }
+        }
+        return false
+    }
+
+    /// 等窗口的位置和大小连续 0.25 秒不变，最多等 2 秒。
+    private static func waitUntilStill(_ window: AXUIElement) async {
+        var last = frame(of: window)
+        var stillCount = 0
+        _ = await wait(seconds: 2) {
+            let now = frame(of: window)
+            stillCount = now != nil && now == last ? stillCount + 1 : 0
+            last = now
+            return stillCount > 5
+        }
+    }
+
+    /// 每 0.05 秒看一次条件成立没有，成立返回 true，到时间还不成立返回 false。
+    private static func wait(seconds: Double, until condition: () -> Bool) async -> Bool {
+        let deadline = ContinuousClock.now + .seconds(seconds)
+        while !condition() {
+            guard ContinuousClock.now < deadline else { return false }
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        return true
+    }
+
+    private static func isFullScreen(_ window: AXUIElement) -> Bool {
+        boolAttribute(window, "AXFullScreen") == true
+    }
+
+    /// 请求进入或退出全屏。返回 false 表示应用明确拒绝。
+    /// 应用忙着放动画、没来得及回答时也返回 true，到底成没成由调用的地方等结果。
+    private static func setFullScreen(_ on: Bool, _ window: AXUIElement) -> Bool {
+        let result = AXUIElementSetAttributeValue(window, "AXFullScreen" as CFString, on as CFBoolean)
+        return result == .success || result == .cannotComplete
     }
 
     // MARK: - 找窗口
