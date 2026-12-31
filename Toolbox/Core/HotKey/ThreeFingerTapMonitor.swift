@@ -18,6 +18,8 @@ struct ThreeFingerTapRecognizer: Sendable {
         var state: Int32
         var x: Float
         var y: Float
+        /// 接触面长轴，单位毫米。0 表示没有这项数据。
+        var size: Float = 0
     }
 
     /// 首指落触到全部抬起的总时长上限（秒）。
@@ -234,6 +236,7 @@ private enum MTTouchLayout {
     static let stateOffset = 20
     static let normalizedXOffset = 32
     static let normalizedYOffset = 36
+    static let majorAxisOffset = 60
 }
 
 private func threeFingerContactCallback(
@@ -253,7 +256,8 @@ private func threeFingerContactCallback(
             let state = base.loadUnaligned(fromByteOffset: MTTouchLayout.stateOffset, as: Int32.self)
             let x = base.loadUnaligned(fromByteOffset: MTTouchLayout.normalizedXOffset, as: Float.self)
             let y = base.loadUnaligned(fromByteOffset: MTTouchLayout.normalizedYOffset, as: Float.self)
-            contacts.append(.init(identifier: identifier, state: state, x: x, y: y))
+            let size = base.loadUnaligned(fromByteOffset: MTTouchLayout.majorAxisOffset, as: Float.self)
+            contacts.append(.init(identifier: identifier, state: state, x: x, y: y, size: size))
         }
     }
 

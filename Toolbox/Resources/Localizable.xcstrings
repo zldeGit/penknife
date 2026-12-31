@@ -349,6 +349,17 @@
         }
       }
     },
+    "三角形" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triangle"
+          }
+        }
+      }
+    },
     "上半屏" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -642,6 +653,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn’t save: %@"
+          }
+        }
+      }
+    },
+    "保护已开启。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protection is on."
           }
         }
       }
@@ -976,6 +998,17 @@
         }
       }
     },
+    "区域形状" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner shape"
+          }
+        }
+      }
+    },
     "区域高度" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1125,7 +1158,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resets only the corner size and time. Your selected trackpads are kept."
+            "value" : "Resets only the corner area and time. Your selected trackpads are kept."
           }
         }
       }
@@ -1533,6 +1566,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "set %1$@ to “%2$@”"
+          }
+        }
+      }
+    },
+    "将指针移到按钮上，抬手后按一下字母键，马上用上角轻点。成功拦截时，按钮收到的次数不变。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the pointer over the button, lift your finger, press a letter key, then tap a top corner right away. If the tap is blocked, the count on the button doesn’t change."
           }
         }
       }
@@ -2307,35 +2351,46 @@
         }
       }
     },
-    "手指滑入任一上角也会触发保护，抬手后解除。" : {
+    "扇形" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sliding into a top corner also triggers protection. It ends when you lift your fingers."
+            "value" : "Quarter Circle"
           }
         }
       }
     },
-    "手指进入保护区后，暂停移动、点击、拖动和手势，直到全部抬起。" : {
+    "手指滑入任一上角也会触发保护，移出或抬手后解除。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When a finger enters a protected corner, pointer movement, clicks, drags and gestures pause until all fingers lift."
+            "value" : "Sliding a finger into a top corner also starts protection. It ends when the finger moves out or lifts."
           }
         }
       }
     },
-    "手掌先放在角落，按键时也会开始保护。时长只影响新落点。" : {
+    "手指进入保护区后，暂停移动、点击、拖动和手势，移出保护区后恢复。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A palm already resting in a corner is also ignored once you start typing. The time only affects new touches."
+            "value" : "Pauses movement, clicks, drags, and gestures while a finger is in a protected corner. They resume when it moves out."
+          }
+        }
+      }
+    },
+    "手掌先放在角落，按键时也会开始保护。手指一移动就恢复，手掌滑动不会。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If your palm is already resting in a corner, protection starts when you type. Moving a finger resumes input; a sliding palm doesn’t."
           }
         }
       }
@@ -3099,13 +3154,13 @@
         }
       }
     },
-    "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。" : {
+    "无法监听按键，“打字时”的保护不会生效。请检查辅助功能权限，或改用“始终”。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can’t detect when keys are pressed, so protection may be late if your palm is already down. Check Accessibility access."
+            "value" : "Can’t detect key presses, so protection while typing won’t work. Check Accessibility access, or choose Always."
           }
         }
       }
@@ -4199,6 +4254,17 @@
         }
       }
     },
+    "矩形" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle"
+          }
+        }
+      }
+    },
     "移到下一块显示器" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5041,7 +5107,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reset Size and Time"
+            "value" : "Reset Area and Time"
           }
         }
       }

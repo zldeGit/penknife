@@ -33,6 +33,8 @@ final class TrackpadGuardTap: @unchecked Sendable {
     // 仅当所选板先报按下、尚未报触点时使用。由 rules 锁保护，等待时不占锁。
     private var awaitingFrame: (id: UInt64, signal: DispatchSemaphore)?
     private var reportedDrag = false
+    // 拉回过指针，还没解除系统随之而来的短暂停顿。由 rules 锁保护。
+    private var warped = false
 
     @MainActor var timingAvailable: Bool {
         guard let timingPort else { return false }
@@ -139,6 +141,11 @@ final class TrackpadGuardTap: @unchecked Sendable {
                 cursor.protect(typing: state.protectsWhileTyping)
             } else if cursor.holdPoint != nil && !state.hasProtectedInput {
                 cursor.releasePoint()
+                // 系统在拉回指针后约 0.25 秒内不理会触控板的移动，重新关联可以立即恢复。
+                if warped {
+                    CGAssociateMouseAndMouseCursorPosition(1)
+                    warped = false
+                }
             }
             if let pending = awaitingFrame, state.hasActiveContact(pending.id) { endWait() }
             return (result, state.protectedCount - old)
@@ -149,7 +156,7 @@ final class TrackpadGuardTap: @unchecked Sendable {
 
     func receive(_ id: UInt64, _ contacts: [ThreeFingerTapRecognizer.Contact]) -> Bool {
         let now = ProcessInfo.processInfo.systemUptime
-        return update { $0.frame(deviceID: id, contacts: contacts, now: now, sinceKey: Self.typingAge()) }
+        return update { $0.frame(deviceID: id, contacts: contacts, now: now) }
     }
 
     private func endWait() {
@@ -157,9 +164,9 @@ final class TrackpadGuardTap: @unchecked Sendable {
         awaitingFrame = nil
     }
 
-    private func waitForContact(sender: UInt64?, now: Double, sinceKey: Double) {
+    private func waitForContact(sender: UInt64?, now: Double) {
         let signal = rules.withLock { state -> DispatchSemaphore? in
-            guard let id = state.needsFrame(sender: sender, now: now, sinceKey: sinceKey) else { return nil }
+            guard let id = state.needsFrame(sender: sender, now: now) else { return nil }
             let signal = DispatchSemaphore(value: 0)
             awaitingFrame = (id, signal)
             return signal
@@ -169,14 +176,6 @@ final class TrackpadGuardTap: @unchecked Sendable {
         rules.withLock { _ in
             if awaitingFrame?.signal === signal { awaitingFrame = nil }
         }
-    }
-
-    // 首帧还要考虑启用之前、热插拔期间以及按键监听临时不可用时的输入。
-    private static func typingAge() -> Double {
-        min(CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .keyDown),
-            CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .keyUp),
-            CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown),
-            CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyUp))
     }
 
     fileprivate func noteKey(_ type: CGEventType) {
@@ -192,6 +191,7 @@ final class TrackpadGuardTap: @unchecked Sendable {
     private func pointer(_ event: CGEvent, blocked: Bool) {
         if cursor.holdPoint != nil, let target = cursor.correction(for: event.location, blocked: blocked) {
             CGWarpMouseCursorPosition(target)
+            warped = true
         }
         cursor.movement(blocked: blocked, hasDelta:
             event.getIntegerValueField(.mouseEventDeltaX) != 0 ||
@@ -231,12 +231,11 @@ final class TrackpadGuardTap: @unchecked Sendable {
         switch type {
         case .leftMouseDown, .rightMouseDown, .otherMouseDown:
             let number = event.getIntegerValueField(.mouseEventNumber)
-            let sinceKey = Self.typingAge()
-            waitForContact(sender: sender, now: now, sinceKey: sinceKey)
+            waitForContact(sender: sender, now: now)
             let decisionTime = ProcessInfo.processInfo.systemUptime
             let (blocked, outcome) = update { rules in
                 let result = rules.down(number: number, sender: sender, now: decisionTime,
-                                        sinceKey: sinceKey, button: button(type), receivedAt: now)
+                                        button: button(type), receivedAt: now)
                 if !result { cursor.reveal() }
                 return (result, rules.outcome)
             }

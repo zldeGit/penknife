@@ -14,7 +14,7 @@ struct TrackpadGuardView: View {
         Section("触控板防误触") {
             Toggle(isOn: $settings.enabled) {
                 Text("保护触控板两个上角")
-                Text("手指进入保护区后，暂停移动、点击、拖动和手势，直到全部抬起。")
+                Text("手指进入保护区后，暂停移动、点击、拖动和手势，移出保护区后恢复。")
             }
             .toggleStyle(.switch)
 
@@ -43,11 +43,20 @@ struct TrackpadGuardView: View {
                         hint("已选的触控板未连接，防误触暂未生效。")
                     } else if let lastResult {
                         hint(resultText(lastResult))
+                    } else {
+                        // 没有结果时也占一行。忽隐忽现会让下面的滑块和测试按钮上下跳，指针就点偏了。
+                        hint("保护已开启。")
                     }
                 }
                 Picker("保护模式", selection: $settings.alwaysProtect) {
                     Text("打字时").tag(false)
                     Text("始终").tag(true)
+                }
+                .pickerStyle(.segmented)
+                Picker("区域形状", selection: $settings.shape) {
+                    Text("矩形").tag(TrackpadCornerShape.rectangle)
+                    Text("扇形").tag(TrackpadCornerShape.sector)
+                    Text("三角形").tag(TrackpadCornerShape.triangle)
                 }
                 .pickerStyle(.segmented)
                 HStack(spacing: 16) {
@@ -56,7 +65,7 @@ struct TrackpadGuardView: View {
                         slider("每侧宽度", $settings.widthPercent, in: 5...45)
                         slider("区域高度", $settings.heightPercent, in: 5...80)
                         if settings.alwaysProtect {
-                            hint("手指滑入任一上角也会触发保护，抬手后解除。")
+                            hint("手指滑入任一上角也会触发保护，移出或抬手后解除。")
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         } else {
                             slider("按键之后", $settings.delayMilliseconds, in: 100...1000, step: 50, unit: String(localized: " 毫秒"))
@@ -66,7 +75,11 @@ struct TrackpadGuardView: View {
                 .padding(.vertical, 4)
                 DisclosureGroup("测试防误触") {
                     VStack(alignment: .leading, spacing: 6) {
-                        hint("将指针移到按钮上，抬手后用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        if settings.alwaysProtect {
+                            hint("将指针移到按钮上，抬手后用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        } else {
+                            hint("将指针移到按钮上，抬手后按一下字母键，马上用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        }
                         Button {
                             arrivals += 1
                         } label: {
@@ -82,7 +95,7 @@ struct TrackpadGuardView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
                         if !settings.alwaysProtect {
-                            hint("手掌先放在角落，按键时也会开始保护。时长只影响新落点。")
+                            hint("手掌先放在角落，按键时也会开始保护。手指一移动就恢复，手掌滑动不会。")
                         }
                         hint("部分系统手势和触控板振动仍可能触发。")
                     }
@@ -90,6 +103,7 @@ struct TrackpadGuardView: View {
                     Button("还原范围和时长") {
                         let defaults = TrackpadGuardSettings()
                         var updated = settings
+                        updated.shape = defaults.shape
                         updated.widthPercent = defaults.widthPercent
                         updated.heightPercent = defaults.heightPercent
                         updated.delayMilliseconds = defaults.delayMilliseconds
@@ -152,13 +166,13 @@ struct TrackpadGuardView: View {
         return VStack(spacing: 5) {
             Text("靠近键盘的一侧").font(.caption).foregroundStyle(.secondary)
             HStack(alignment: .top, spacing: 0) {
-                let corner = Rectangle()
+                let corner = CornerArea(shape: settings.shape)
                     .fill(Color.accentColor.opacity(0.65))
                     .frame(width: 112 * CGFloat(settings.widthPercent) / 100,
                            height: 80 * CGFloat(settings.heightPercent) / 100)
                 corner
                 Spacer(minLength: 0)
-                corner
+                corner.scaleEffect(x: -1)
             }
             .frame(width: 112, height: 80, alignment: .top)
             .background(.secondary.opacity(0.08))
@@ -170,5 +184,31 @@ struct TrackpadGuardView: View {
 
     private func hint(_ text: LocalizedStringKey) -> some View {
         Text(text).font(.callout).foregroundStyle(.secondary)
+    }
+}
+
+/// 预览里左上角的保护区，右上角左右翻转即可。
+private struct CornerArea: Shape {
+    let shape: TrackpadCornerShape
+
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            switch shape {
+            case .rectangle:
+                path.addRect(rect)
+            case .sector:
+                // 宽高不等时，圆弧随之拉伸，和判断触点的算法一致。
+                path.move(to: rect.origin)
+                path.addArc(center: .zero, radius: 1, startAngle: .zero, endAngle: .degrees(90), clockwise: false,
+                            transform: CGAffineTransform(translationX: rect.minX, y: rect.minY)
+                                .scaledBy(x: rect.width, y: rect.height))
+                path.closeSubpath()
+            case .triangle:
+                path.move(to: rect.origin)
+                path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+                path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+                path.closeSubpath()
+            }
+        }
     }
 }

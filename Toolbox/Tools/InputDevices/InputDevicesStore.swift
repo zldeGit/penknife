@@ -91,6 +91,11 @@ final class InputDevicesStore {
         updated.normalize()
         guard updated != guardSettings else { return }
         let toggled = updated.enabled != guardSettings.enabled
+        // 只接了一块触控板时直接选上，不用打开开关后再勾一次。
+        if toggled && updated.enabled && updated.selectedIDs.isEmpty {
+            let pads = TrackpadDevice.connected()
+            if pads.count == 1 { updated.selectedIDs = [pads[0].id] }
+        }
         settings.trackpadGuard = updated
         guardResult = nil
         if toggled {
@@ -110,7 +115,8 @@ final class InputDevicesStore {
 
     private func applyGuard() {
         let options = guardSettings
-        guardIssue = nil
+        guardIssue = options.enabled && !accessibilityGranted
+            ? String(localized: "未能开启角落保护，请检查辅助功能权限。") : nil
         guard options.enabled, accessibilityGranted,
               trackpads.contains(where: { options.selectedIDs.contains($0.id) })
         else { stopGuard(); return }
@@ -144,7 +150,7 @@ final class InputDevicesStore {
         } else if trackpads.contains(where: { options.selectedIDs.contains($0.id) && !online.contains($0) }) {
             guardIssue = String(localized: "部分所选触控板无法读取触点，请重新连接或重启 Penknife。")
         } else if !options.alwaysProtect && guardTap?.timingAvailable != true {
-            guardIssue = String(localized: "无法监听按键时机，先落掌再打字时保护可能延迟。请检查辅助功能权限。")
+            guardIssue = String(localized: "无法监听按键，“打字时”的保护不会生效。请检查辅助功能权限，或改用“始终”。")
         }
     }
 
