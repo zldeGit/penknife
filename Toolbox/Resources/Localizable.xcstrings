@@ -657,6 +657,17 @@
         }
       }
     },
+    "保护已开启。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protection is on."
+          }
+        }
+      }
+    },
     "保护模式" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1555,6 +1566,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "set %1$@ to “%2$@”"
+          }
+        }
+      }
+    },
+    "将指针移到按钮上，抬手后按一下字母键，马上用上角轻点。成功拦截时，按钮收到的次数不变。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move the pointer over the button, lift your finger, press a letter key, then tap a top corner right away. If the tap is blocked, the count on the button doesn’t change."
           }
         }
       }

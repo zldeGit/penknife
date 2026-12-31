@@ -91,6 +91,11 @@ final class InputDevicesStore {
         updated.normalize()
         guard updated != guardSettings else { return }
         let toggled = updated.enabled != guardSettings.enabled
+        // 只接了一块触控板时直接选上，不用打开开关后再勾一次。
+        if toggled && updated.enabled && updated.selectedIDs.isEmpty {
+            let pads = TrackpadDevice.connected()
+            if pads.count == 1 { updated.selectedIDs = [pads[0].id] }
+        }
         settings.trackpadGuard = updated
         guardResult = nil
         if toggled {
@@ -110,7 +115,8 @@ final class InputDevicesStore {
 
     private func applyGuard() {
         let options = guardSettings
-        guardIssue = nil
+        guardIssue = options.enabled && !accessibilityGranted
+            ? String(localized: "未能开启角落保护，请检查辅助功能权限。") : nil
         guard options.enabled, accessibilityGranted,
               trackpads.contains(where: { options.selectedIDs.contains($0.id) })
         else { stopGuard(); return }

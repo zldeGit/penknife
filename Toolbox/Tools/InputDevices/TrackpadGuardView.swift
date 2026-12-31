@@ -43,6 +43,9 @@ struct TrackpadGuardView: View {
                         hint("已选的触控板未连接，防误触暂未生效。")
                     } else if let lastResult {
                         hint(resultText(lastResult))
+                    } else {
+                        // 没有结果时也占一行。忽隐忽现会让下面的滑块和测试按钮上下跳，指针就点偏了。
+                        hint("保护已开启。")
                     }
                 }
                 Picker("保护模式", selection: $settings.alwaysProtect) {
@@ -72,7 +75,11 @@ struct TrackpadGuardView: View {
                 .padding(.vertical, 4)
                 DisclosureGroup("测试防误触") {
                     VStack(alignment: .leading, spacing: 6) {
-                        hint("将指针移到按钮上，抬手后用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        if settings.alwaysProtect {
+                            hint("将指针移到按钮上，抬手后用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        } else {
+                            hint("将指针移到按钮上，抬手后按一下字母键，马上用上角轻点。成功拦截时，按钮收到的次数不变。")
+                        }
                         Button {
                             arrivals += 1
                         } label: {
