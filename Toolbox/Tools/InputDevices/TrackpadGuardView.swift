@@ -50,6 +50,12 @@ struct TrackpadGuardView: View {
                     Text("始终").tag(true)
                 }
                 .pickerStyle(.segmented)
+                Picker("区域形状", selection: $settings.shape) {
+                    Text("矩形").tag(TrackpadCornerShape.rectangle)
+                    Text("扇形").tag(TrackpadCornerShape.sector)
+                    Text("三角形").tag(TrackpadCornerShape.triangle)
+                }
+                .pickerStyle(.segmented)
                 HStack(spacing: 16) {
                     preview
                     VStack(spacing: 8) {
@@ -90,6 +96,7 @@ struct TrackpadGuardView: View {
                     Button("还原范围和时长") {
                         let defaults = TrackpadGuardSettings()
                         var updated = settings
+                        updated.shape = defaults.shape
                         updated.widthPercent = defaults.widthPercent
                         updated.heightPercent = defaults.heightPercent
                         updated.delayMilliseconds = defaults.delayMilliseconds
@@ -152,13 +159,13 @@ struct TrackpadGuardView: View {
         return VStack(spacing: 5) {
             Text("靠近键盘的一侧").font(.caption).foregroundStyle(.secondary)
             HStack(alignment: .top, spacing: 0) {
-                let corner = Rectangle()
+                let corner = CornerArea(shape: settings.shape)
                     .fill(Color.accentColor.opacity(0.65))
                     .frame(width: 112 * CGFloat(settings.widthPercent) / 100,
                            height: 80 * CGFloat(settings.heightPercent) / 100)
                 corner
                 Spacer(minLength: 0)
-                corner
+                corner.scaleEffect(x: -1)
             }
             .frame(width: 112, height: 80, alignment: .top)
             .background(.secondary.opacity(0.08))
@@ -170,5 +177,31 @@ struct TrackpadGuardView: View {
 
     private func hint(_ text: LocalizedStringKey) -> some View {
         Text(text).font(.callout).foregroundStyle(.secondary)
+    }
+}
+
+/// 预览里左上角的保护区，右上角左右翻转即可。
+private struct CornerArea: Shape {
+    let shape: TrackpadCornerShape
+
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            switch shape {
+            case .rectangle:
+                path.addRect(rect)
+            case .sector:
+                // 宽高不等时，圆弧随之拉伸，和判断触点的算法一致。
+                path.move(to: rect.origin)
+                path.addArc(center: .zero, radius: 1, startAngle: .zero, endAngle: .degrees(90), clockwise: false,
+                            transform: CGAffineTransform(translationX: rect.minX, y: rect.minY)
+                                .scaledBy(x: rect.width, y: rect.height))
+                path.closeSubpath()
+            case .triangle:
+                path.move(to: rect.origin)
+                path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
+                path.addLine(to: CGPoint(x: rect.minX, y: rect.maxY))
+                path.closeSubpath()
+            }
+        }
     }
 }

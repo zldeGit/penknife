@@ -349,6 +349,17 @@
         }
       }
     },
+    "三角形" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triangle"
+          }
+        }
+      }
+    },
     "上半屏" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -976,6 +987,17 @@
         }
       }
     },
+    "区域形状" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corner shape"
+          }
+        }
+      }
+    },
     "区域高度" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1125,7 +1147,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resets only the corner size and time. Your selected trackpads are kept."
+            "value" : "Resets only the corner area and time. Your selected trackpads are kept."
           }
         }
       }
@@ -2303,6 +2325,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Screenshots need Screen Recording access.\nTurn on Penknife in System Settings › Privacy & Security › Screen & System Audio Recording, then quit and reopen Penknife."
+          }
+        }
+      }
+    },
+    "扇形" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quarter Circle"
           }
         }
       }
@@ -4199,6 +4232,17 @@
         }
       }
     },
+    "矩形" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rectangle"
+          }
+        }
+      }
+    },
     "移到下一块显示器" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5041,7 +5085,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reset Size and Time"
+            "value" : "Reset Area and Time"
           }
         }
       }

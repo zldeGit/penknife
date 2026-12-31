@@ -1,5 +1,10 @@
 import Foundation
 
+/// 保护区的形状。都以触控板的上角为顶点，宽和高沿用同一组设置。
+enum TrackpadCornerShape: String, Codable, Sendable {
+    case rectangle, sector, triangle
+}
+
 struct TrackpadGuardSettings: Codable, Equatable, Sendable {
     var enabled = false
     var selectedIDs: Set<String> = []
@@ -20,12 +25,28 @@ struct TrackpadGuardSettings: Codable, Equatable, Sendable {
         set { fullTime = newValue }
     }
 
+    // 老版只有矩形，缺少此字段时仍按矩形处理。
+    private(set) var cornerShape: TrackpadCornerShape? = nil
+    var shape: TrackpadCornerShape {
+        get { cornerShape ?? .rectangle }
+        set { cornerShape = newValue == .rectangle ? nil : newValue }
+    }
+
     func contains(x: Float, y: Float) -> Bool {
         // MultitouchSupport 原点在左下角，和 SwiftUI 的纵坐标方向相反。
         // 掌根贴着玻璃边界时，允许触点中心略超出标称范围，不扩大向内的保护宽度。
-        (-0.02...1.02).contains(x) && (0...1.02).contains(y)
+        guard (-0.02...1.02).contains(x) && (0...1.02).contains(y)
             && (x <= Float(widthPercent) / 100 || x >= Float(100 - widthPercent) / 100)
             && y >= Float(100 - heightPercent) / 100
+        else { return false }
+        // 离上角的横向、纵向距离，各占保护区宽、高的几成。略微越界的触点按贴边算。
+        let across = max(0, min(x, 1 - x)) * 100 / Float(widthPercent)
+        let down = max(0, 1 - y) * 100 / Float(heightPercent)
+        return switch shape {
+        case .rectangle: true
+        case .sector: across * across + down * down <= 1
+        case .triangle: across + down <= 1
+        }
     }
 }
 

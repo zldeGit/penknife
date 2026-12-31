@@ -14,6 +14,7 @@ struct TrackpadGuardTests {
 
     static func main() throws {
         try settingsAndBounds()
+        try cornerShapes()
         devicesAndTiming()
         contactSequences()
         ambiguousSource()
@@ -56,6 +57,52 @@ struct TrackpadGuardTests {
         custom.delayMilliseconds = 99999
         custom.normalize()
         precondition(custom.widthPercent == 5 && custom.heightPercent == 80 && custom.delayMilliseconds == 1000)
+    }
+
+    static func cornerShapes() throws {
+        let old = """
+        {"enabled":true,"selectedIDs":["serial/A"],"widthPercent":20,"heightPercent":30,"delayMilliseconds":300}
+        """
+        var settings = try JSONDecoder().decode(TrackpadGuardSettings.self, from: Data(old.utf8))
+        precondition(settings.shape == .rectangle)
+        settings.widthPercent = 40
+        settings.heightPercent = 40
+        // 从上角往里走的三个点：三角形最小，扇形居中，矩形最大。左右两角应对称。
+        let points: [(inset: Float, shapes: Set<TrackpadCornerShape>)] = [
+            (0.19, [.rectangle, .sector, .triangle]), (0.27, [.rectangle, .sector]), (0.3, [.rectangle]), (0.41, [])
+        ]
+        for shape in [TrackpadCornerShape.rectangle, .sector, .triangle] {
+            settings.shape = shape
+            for point in points {
+                let expected = point.shapes.contains(shape)
+                precondition(settings.contains(x: point.inset, y: 1 - point.inset) == expected)
+                precondition(settings.contains(x: 1 - point.inset, y: 1 - point.inset) == expected)
+            }
+            // 三种形状沿两条边都能到达设定的宽和高，贴边略微越界也算在内。
+            precondition(settings.contains(x: 0.39, y: 1) && settings.contains(x: 0.61, y: 1))
+            precondition(settings.contains(x: 0, y: 0.61) && settings.contains(x: 1, y: 0.61))
+            precondition(settings.contains(x: -0.01, y: 1.01) && settings.contains(x: 1.01, y: 1.01))
+            precondition(!settings.contains(x: 0.5, y: 1) && !settings.contains(x: 0, y: 0.5))
+            let restored = try JSONDecoder().decode(TrackpadGuardSettings.self, from: JSONEncoder().encode(settings))
+            precondition(restored == settings && restored.shape == shape)
+        }
+        settings.shape = .rectangle
+        settings.widthPercent = 20
+        settings.heightPercent = 30
+        precondition(settings == enabled)
+
+        // 形状之外的角落落点应放行，形状之内的照常拦截。
+        func blocks(_ inset: Float) -> Bool {
+            var options = enabled
+            options.shape = .triangle
+            options.widthPercent = 40
+            options.heightPercent = 40
+            var rules = TrackpadGuardRules()
+            rules.configure(options, devices: [pad])
+            let contact = Contact(identifier: 1, state: 4, x: inset, y: 1 - inset)
+            return rules.frame(deviceID: pad.touchID, contacts: [contact], now: 1, sinceKey: 0.1)
+        }
+        precondition(blocks(0.1) && !blocks(0.3))
     }
 
     static func devicesAndTiming() {
