@@ -15,9 +15,21 @@ struct AIStreamTests {
         precondition(parts.first == "你" && parts.allSatisfy { "你好，世界".hasPrefix($0) })
         precondition(bodies.count == 1 && bodies[0]["stream"] as? Bool == true)
 
-        // 没有 [DONE]、正常结束的也算完整。
-        (answer, _, _) = try await ask([.stream(["完整"], end: "")])
+        // 没有 [DONE]、但给了结束原因的也算完整；反过来也一样（上面那次）。
+        func end(_ reason: String) -> String { "data: {\"choices\":[{\"delta\":{},\"finish_reason\":\"\(reason)\"}]}\n\n" }
+        (answer, _, _) = try await ask([.stream(["完整"], end: end("stop"))])
         precondition(answer.text == "完整")
+
+        // 两样都没有，是中途断了；到了长度上限，是被截断了。都要报错，并且先把已有的文字全部交出来。
+        try await checkUnfinished([.stream(["半", "句"], end: "")], "半句") {
+            if case .interrupted = $0 { true } else { false }
+        }
+        try await checkUnfinished([.stream(["半", "句"], end: end("length") + "data: [DONE]\n\n")], "半句") {
+            if case .cutOff("length") = $0 { true } else { false }
+        }
+        try await checkUnfinished(
+            [.json(200, #"{"choices":[{"finish_reason":"length","message":{"content":"一半"}}]}"#)], "一半"
+        ) { if case .cutOff("length") = $0 { true } else { false } }
 
         // 服务不理会 stream，一次性返回。
         (answer, parts, bodies) = try await ask([.json(200, #"{"choices":[{"message":{"content":" 一次给完 "}}]}"#)])
@@ -51,6 +63,22 @@ struct AIStreamTests {
         let plain = try AIClient.makeURLRequest(AIRequest(prompt: "a"), baseURL: "a.com/v1", model: "m", apiKey: "k")
         precondition(!String(decoding: plain.httpBody!, as: UTF8.self).contains("stream"))
         print("AIStreamTests passed")
+    }
+
+    @MainActor static func checkUnfinished(
+        _ replies: [FakeService.Reply], _ expected: String, _ matches: (AIError) -> Bool
+    ) async throws {
+        FakeService.state.withLock { $0 = .init(replies: replies) }
+        var shown = ""
+        do {
+            _ = try await AIClient.complete(
+                AIRequest(prompt: "问"), baseURL: "https://fake.invalid/v1", model: "m", apiKey: "k",
+                onPartial: { shown = $0 }
+            )
+            preconditionFailure("应该报错")
+        } catch let error as AIError {
+            precondition(matches(error) && shown == expected, "\(error) \(shown)")
+        }
     }
 
     static func checkParser() throws {

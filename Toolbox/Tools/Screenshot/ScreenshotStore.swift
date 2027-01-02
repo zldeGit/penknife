@@ -283,14 +283,14 @@ final class ScreenshotStore {
     private func askAI(about screenshot: Screenshot, near anchor: NSRect) {
         let pixelSize = CGSize(width: screenshot.cgImage.width, height: screenshot.cgImage.height)
         askAIPanel.show(image: screenshot.image, pixelSize: pixelSize, near: anchor) { title, prompt in
-            guard let payload = screenshot.dataForAI() else {
+            guard let jpeg = ImageForAI.jpeg(from: screenshot.cgImage) else {
                 Toast.show("这张图没法转成能发送的格式", seconds: 3)
                 return
             }
-            AIRunner.run(
+            AIRunner.ask(
                 title: title,
                 request: AIRequest(
-                    prompt: prompt, text: nil, imageData: payload.data, imageMIMEType: payload.mimeType
+                    prompt: prompt, text: nil, imageData: jpeg, imageMIMEType: "image/jpeg"
                 ),
                 near: anchor
             )

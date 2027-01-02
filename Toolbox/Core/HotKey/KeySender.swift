@@ -28,13 +28,16 @@ enum KeySender {
 
     /// 按一次这组键。
     static func press(_ combo: KeyCombo) async {
-        // 用户是按着自己的快捷键触发到这里的，手可能还没松开。
-        // 等修饰键都松开再发，免得和要发的键叠在一起变成另一组键。最多等 1 秒。
+        await waitForModifiers()
+        post(combo)
+    }
+
+    /// 用户是按着自己的快捷键触发到这里的，手可能还没松开。
+    /// 等修饰键都松开再发，免得和要发的键叠在一起变成另一组键。最多等 1 秒。
+    static func waitForModifiers() async {
         for _ in 0..<50 where physicalModifiersDown {
             try? await Task.sleep(for: .milliseconds(20))
         }
-
-        post(combo)
     }
 
     /// 等这几个键都松开，最多等 2 秒。返回 false 表示一直没松开。

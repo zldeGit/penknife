@@ -95,6 +95,10 @@ final class AISettings {
             && hasAPIKey
     }
 
+    var service: AIService {
+        AIService(baseURL: baseURL, model: model, reasoningEffort: reasoningEffort)
+    }
+
     var translateCommand: AICommand? {
         commands.first { $0.id == AICommand.translateID }
     }

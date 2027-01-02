@@ -78,7 +78,7 @@ enum TrackpadGesture: String, Codable, Hashable, Sendable {
     case threeFingerTap
 }
 
-/// 一组快捷键：一个按键加若干修饰键（⌘ ⌥ ⌃ ⇧），也可以是配合修饰键的触控板手势。
+/// 一组快捷键：一个按键加若干修饰键（⌘ ⌥ ⌃ ⇧），也可以是配合修饰键的鼠标按键或触控板手势。
 /// 修饰键按系统热键接口（Carbon）要求的位来存，注册时可以直接用。
 struct KeyCombo: Codable, Hashable, Sendable {
     var keyCode: UInt32
@@ -96,6 +96,26 @@ struct KeyCombo: Codable, Hashable, Sendable {
     /// 触控板三指轻点（可配合修饰键）。
     static func threeFingerTap(modifiers: UInt32 = 0) -> KeyCombo {
         KeyCombo(keyCode: 0, modifiers: modifiers, gesture: .threeFingerTap)
+    }
+
+    /// 鼠标按键也存在 keyCode 里，从这个数往上排，不会和键盘的编号（最大 127）混淆。
+    private static let mouseKeyBase: UInt32 = 0x1000
+
+    /// 鼠标按键（可配合修饰键）。编号按系统的来：2 是中键，3 是后退，4 是前进。
+    /// 左键和右键不能当快捷键，否则就没法点东西了，返回 nil。
+    static func mouse(button: Int, modifiers: UInt32 = 0) -> KeyCombo? {
+        guard (2...31).contains(button) else { return nil }
+        return KeyCombo(keyCode: mouseKeyBase + UInt32(button), modifiers: modifiers)
+    }
+
+    /// 是鼠标按键时返回它的编号。
+    var mouseButton: Int? {
+        gesture == nil && keyCode >= Self.mouseKeyBase ? Int(keyCode - Self.mouseKeyBase) : nil
+    }
+
+    /// 系统的热键接口认不出左右修饰键，也不收鼠标按键，这两类要靠事件过滤器，需要“辅助功能”授权。
+    var needsEventTap: Bool {
+        !isGesture && (hasSideRestrictions || mouseButton != nil)
     }
 
     /// 是否为触控板手势（而非键盘按键）。
@@ -141,8 +161,14 @@ struct KeyCombo: Codable, Hashable, Sendable {
         return activeModifiers.allSatisfy { $0.matches(side(for: $0), flags: flags) }
     }
 
-    /// 从一次按键事件生成。不满足"能当全局快捷键"的条件时返回 nil。
+    /// 从一次键盘或鼠标按键事件生成。不满足"能当全局快捷键"的条件时返回 nil。
     init?(event: NSEvent) {
+        if event.type == .otherMouseDown {
+            let modifiers = Self.carbonModifiers(from: event.modifierFlags)
+            guard let combo = Self.mouse(button: event.buttonNumber, modifiers: modifiers) else { return nil }
+            self = combo
+            return
+        }
         let keyCode = UInt32(event.keyCode)
         let modifiers = Self.carbonModifiers(from: event.modifierFlags)
         let combo = KeyCombo(keyCode: keyCode, modifiers: modifiers)
@@ -150,10 +176,10 @@ struct KeyCombo: Codable, Hashable, Sendable {
         self = combo
     }
 
-    /// 触控板手势可单独使用；键盘按键必须带 ⌘、⌥、⌃ 之一，或为 F1–F20。
+    /// 触控板手势、鼠标中键和侧键可单独使用；键盘按键必须带 ⌘、⌥、⌃ 之一，或为 F1–F20。
     /// 否则像单按一个字母这样的组合会让这个键在所有应用里都打不出字。
     var isValid: Bool {
-        if gesture != nil { return true }
+        if gesture != nil || mouseButton != nil { return true }
         let strong = UInt32(cmdKey | optionKey | controlKey)
         if modifiers & strong != 0 { return true }
         return Self.functionKeyCodes.contains(Int(keyCode))
@@ -173,7 +199,20 @@ struct KeyCombo: Codable, Hashable, Sendable {
         if gesture == .threeFingerTap {
             return text.isEmpty ? String(localized: "三指轻点") : String(localized: "\(text)三指轻点")
         }
+        if let mouseButton {
+            return text + Self.mouseButtonName(mouseButton)
+        }
         return text + (Self.keyNames[Int(keyCode)] ?? String(localized: "键\(Int(keyCode))"))
+    }
+
+    private static func mouseButtonName(_ button: Int) -> String {
+        switch button {
+        case 2: String(localized: "鼠标中键")
+        case 3: String(localized: "鼠标后退键")
+        case 4: String(localized: "鼠标前进键")
+        // 系统从 0 数起，鼠标说明书一般从 1 数起。
+        default: String(localized: "鼠标键 \(button + 1)")
+        }
     }
 
     /// 模拟按键时用的修饰键标志。

@@ -37,7 +37,7 @@ final class ShortcutRecorder {
         // 录制期间让所有已登记的快捷键暂时失效。否则按到已有的组合键会被系统直接拿去执行，
         // 本窗口收不到这次按键，也就没法把它改给别的用途。
         HotKeyCenter.shared.suspend()
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .otherMouseDown]) { [weak self] event in
             self?.handle(event)
             return nil
         }
@@ -49,6 +49,10 @@ final class ShortcutRecorder {
     }
 
     private func handle(_ event: NSEvent) {
+        if event.type == .otherMouseDown {
+            if let combo = KeyCombo(event: event) { finish(with: .set(combo)) }
+            return
+        }
         let plainKey = event.modifierFlags
             .intersection([.command, .option, .control, .shift]).isEmpty
 
@@ -123,8 +127,8 @@ struct ShortcutRecorderButton: View {
                     Image(systemName: adding ? "minus.circle" : "plus.circle")
                 }
                 .buttonStyle(.borderless)
-                .accessibilityLabel(adding ? "取消添加" : "添加快捷键或三指轻点")
-                .help(adding ? "取消添加" : "保留已有绑定，再添加一个快捷键或三指轻点")
+                .accessibilityLabel(adding ? "取消添加" : "添加快捷键")
+                .help(adding ? "取消添加" : "保留已有绑定，再添加一个快捷键、鼠标侧键或三指轻点")
             }
         }
     }
@@ -134,7 +138,7 @@ struct ShortcutRecorderButton: View {
         let recording = ShortcutRecorder.shared.activeID == recorderID
         let displayed = value ?? (editor?.index == index ? editor?.draft : nil)
         let title = recording
-            ? String(localized: "按键或三指轻点…")
+            ? String(localized: "按键、侧键或三指轻点…")
             : displayed?.displayString ?? String(localized: "录制快捷键")
         let hasPicker = !recording && displayed?.activeModifiers.isEmpty == false
         return HStack(spacing: 8) {
@@ -143,19 +147,19 @@ struct ShortcutRecorderButton: View {
                     .font(.callout)
                     .foregroundStyle(.orange)
                     .help(failureHint(for: value))
-            } else if let value, value.hasSideRestrictions, !value.isGesture,
+            } else if let value, value.needsEventTap,
                       !HotKeyCenter.shared.sideMonitorAvailable {
                 if KeySender.isTrusted {
                     Text("未启用")
                         .foregroundStyle(.orange)
-                        .help("无法启动左右修饰键监听，请重新打开 Penknife。")
+                        .help("无法监听这组快捷键，请重新打开 Penknife。")
                 } else {
                     Button("需授权") {
                         KeySender.promptForTrust()
                         KeySender.openAccessibilitySettings()
                     }
                     .buttonStyle(.link)
-                    .help("请在辅助功能里允许 Penknife 区分左右修饰键。")
+                    .help("区分左右修饰键、识别鼠标按键，都需要“辅助功能”授权。")
                 }
             }
             HStack(spacing: 0) {
@@ -163,14 +167,14 @@ struct ShortcutRecorderButton: View {
                     toggle(value, index: index, recorderID: recorderID)
                 } label: {
                     Text(title)
-                        .font(displayed?.isGesture == false && !recording ? .body.monospaced() : .body)
+                        .font(displayed?.isGesture == false && displayed?.mouseButton == nil && !recording ? .body.monospaced() : .body)
                         .foregroundStyle(recording ? Color.accentColor : displayed == nil ? .secondary : .primary)
                         .lineLimit(1)
                         .padding(.horizontal, 6)
                         .frame(minWidth: hasPicker ? 116 : 142, minHeight: 23)
                         .contentShape(Rectangle())
                 }
-                .help("按快捷键或三指轻点，可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。")
+                .help("按快捷键、三指轻点，或把鼠标指针放在这个窗口里按中键、侧键，都可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。")
                 if let displayed, hasPicker {
                     Divider().frame(height: 15)
                     Button {
@@ -295,13 +299,13 @@ struct ShortcutRecorderButton: View {
         if needsRegistration {
             guard HotKeyCenter.shared.prepareForRegistration(next, replacing: original) else {
                 editor = nil
-                if !next.hasSideRestrictions {
+                if !next.needsEventTap {
                     Toast.show("这组快捷键已被系统或其他应用占用，已保留原设置。", seconds: 4)
                 } else if KeySender.isTrusted {
-                    Toast.show("无法启动左右修饰键监听，已保留原设置。请重新打开 Penknife 再试。", seconds: 4)
+                    Toast.show("无法监听这组快捷键，已保留原设置。请重新打开 Penknife 再试。", seconds: 4)
                 } else {
                     KeySender.promptForTrust()
-                    Toast.show("区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。", seconds: 5)
+                    Toast.show("区分左右修饰键、识别鼠标按键，都需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。", seconds: 5)
                 }
                 return
             }

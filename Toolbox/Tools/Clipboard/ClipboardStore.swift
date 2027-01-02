@@ -1,6 +1,5 @@
 import AppKit
 import Carbon.HIToolbox
-import CryptoKit
 import ImageIO
 import Observation
 
@@ -74,6 +73,11 @@ final class ClipboardStore {
         PasteboardGuard.onForget { [weak self] secret in
             self?.forget(secret)
         }
+        PasteboardGuard.onBorrow { [weak self] in
+            // 暂停记录时没有定时器，这里也不看。
+            guard let self, self.timer != nil else { return }
+            self.checkPasteboard()
+        }
         if !isPaused {
             startTimer()
         }
@@ -125,41 +129,16 @@ final class ClipboardStore {
     }
 
     private func record(from pasteboard: NSPasteboard) {
-        let types = pasteboard.types ?? []
-        // 在访达里复制文件时，剪贴板里放的是文件的位置。这类不记：记下来的只会是文件名或图标，没有用处。
-        guard !types.contains(.fileURL) else { return }
-
-        let hasImage = types.contains(.png) || types.contains(.tiff)
-        let string = pasteboard.string(forType: .string) ?? ""
-        let hasText = !string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-
-        // 文字和图片同时存在时要判断用户复制的到底是哪个：
-        // - 表格、文档类软件复制文字时，会顺带附一张"长什么样"的图。这时要的是文字。
-        // - 浏览器里"拷贝图像"时，会顺带附上图片的网址。这时要的是图。
-        // 所以：附带的文字只是一个网址，就按图片记；其他情况按文字记。
-        if hasText, !(hasImage && isBareURL(string)) {
+        switch PasteboardContent.read(pasteboard) {
+        case .text(let string):
             guard string.count <= Self.maxTextLength else { return }
             addText(string)
-            return
-        }
-
-        if hasImage,
-           let data = pasteboard.data(forType: .png) ?? pngData(fromTIFF: pasteboard.data(forType: .tiff)) {
+        case .image(let data):
             guard data.count <= Self.maxImageBytes else { return }
             addImage(data)
+        case nil:
+            break
         }
-    }
-
-    /// 整段文字是不是只有一个网址（没有空格和换行）。
-    private func isBareURL(_ string: String) -> Bool {
-        let trimmed = string.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.contains(where: \.isWhitespace) else { return false }
-        return ["http://", "https://", "file://", "data:"].contains { trimmed.hasPrefix($0) }
-    }
-
-    private func pngData(fromTIFF data: Data?) -> Data? {
-        guard let data, let bitmap = NSBitmapImageRep(data: data) else { return nil }
-        return bitmap.representation(using: .png, properties: [:])
     }
 
     // MARK: - 增删改
@@ -180,7 +159,7 @@ final class ClipboardStore {
     }
 
     private func addImage(_ data: Data) {
-        let hash = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+        let hash = ImageForAI.fingerprint(data)
         if let index = items.firstIndex(where: { $0.kind == .image && $0.imageHash == hash }) {
             // 同一张图又复制了一遍：挪到最上面。
             var existing = items.remove(at: index)

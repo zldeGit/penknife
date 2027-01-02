@@ -4,7 +4,7 @@ import Observation
 
 /// 全局快捷键的登记处：不管当前在用哪个应用，按下登记过的组合键都会执行对应动作。
 ///
-/// 不限左右的键盘组合仍向系统登记，不需要授权。指定左右的组合共用一个按需启停的事件过滤器，
+/// 不限左右的键盘组合仍向系统登记，不需要授权。指定左右的组合和鼠标按键共用一个按需启停的事件过滤器，
 /// 不向 Carbon 占用整个组合，以便未绑定的一侧继续交给前台应用。
 @MainActor
 @Observable
@@ -57,15 +57,15 @@ final class HotKeyCenter {
     /// 用户主动选择左右时先确认可用，避免用无效的设置覆盖原热键。启动加载时不弹授权提示。
     func prepareForRegistration(_ combo: KeyCombo, replacing original: KeyCombo?) -> Bool {
         guard !combo.isGesture else { return true }
-        if combo.hasSideRestrictions { return ensureSideTap() }
-        // 从限定切回不限时，另一应用可能已占用整个组合。在覆盖旧设置前先试登记。
-        guard original?.hasSideRestrictions == true else { return true }
+        if combo.needsEventTap { return ensureSideTap() }
+        // 从限定切回不限、或从鼠标按键换成键盘时，另一应用可能已占用整个组合。在覆盖旧设置前先试登记。
+        guard original?.needsEventTap == true else { return true }
         return isAvailable(combo)
     }
 
-    /// 向系统试登记一次再马上撤掉，看这组按键有没有被别处占用。手势和限定左右的不向系统登记，不用试。
+    /// 向系统试登记一次再马上撤掉，看这组按键有没有被别处占用。手势、鼠标按键和限定左右的不向系统登记，不用试。
     func isAvailable(_ combo: KeyCombo) -> Bool {
-        guard !combo.isGesture, !combo.hasSideRestrictions else { return true }
+        guard !combo.isGesture, !combo.needsEventTap else { return true }
         var probe: EventHotKeyRef?
         let status = RegisterEventHotKey(
             combo.keyCode, combo.modifiers, EventHotKeyID(signature: Self.signature, id: 0),
@@ -89,7 +89,7 @@ final class HotKeyCenter {
     }
 
     private func updateSideMonitoring() {
-        let restricted = combos.filter { !$0.value.isGesture && $0.value.hasSideRestrictions }
+        let restricted = combos.filter { $0.value.needsEventTap }
         if restricted.isEmpty {
             sideTap?.stop()
             sideTap = nil
@@ -140,10 +140,18 @@ final class HotKeyCenter {
     func registerSelectionKeys(
         cancel: @escaping @MainActor () -> Void, copyColor: @escaping @MainActor () -> Void
     ) -> Registration? {
+        registerTemporarily([
+            (KeyCombo(keyCode: UInt32(kVK_Escape), modifiers: 0), cancel),
+            (KeyCombo(keyCode: UInt32(kVK_ANSI_C), modifiers: 0), copyColor),
+        ])
+    }
+
+    /// 临时借用几个键，这样自己的窗口不用抢走按键，前台应用的输入框也就不会失焦。
+    /// 要么全部借到，要么一个都不借并返回 nil。用完交给 unregister。
+    func registerTemporarily(_ keys: [(KeyCombo, @MainActor () -> Void)]) -> Registration? {
         guard !isSuspended else { return nil }
         var registration = Registration()
-        for (code, action) in [(kVK_Escape, cancel), (kVK_ANSI_C, copyColor)] {
-            let combo = KeyCombo(keyCode: UInt32(code), modifiers: 0)
+        for (combo, action) in keys {
             guard let id = register(combo, action: action) else {
                 unregister(registration)
                 return nil
@@ -157,7 +165,7 @@ final class HotKeyCenter {
         guard !isRegistered(combo) else { return nil }
         let id = nextID
         nextID += 1
-        if combo.isGesture || combo.hasSideRestrictions {
+        if combo.isGesture || combo.needsEventTap {
             actions[id] = action
             combos[id] = combo
             if combo.isGesture { updateGestureMonitoring() }
@@ -202,7 +210,7 @@ final class HotKeyCenter {
         guard isSuspended else { return }
         isSuspended = false
         for (id, combo) in combos {
-            guard !combo.isGesture, !combo.hasSideRestrictions else { continue }
+            guard !combo.isGesture, !combo.needsEventTap else { continue }
             var ref: EventHotKeyRef?
             let status = RegisterEventHotKey(
                 combo.keyCode,

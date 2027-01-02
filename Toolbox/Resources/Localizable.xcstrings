@@ -34,6 +34,28 @@
         }
       }
     },
+    "%@ · 上次" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Last"
+          }
+        }
+      }
+    },
+    "%@ · 剪贴板" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Clipboard"
+          }
+        }
+      }
+    },
     "%@ 已用于“%@”。可%@。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -426,6 +448,17 @@
         }
       }
     },
+    "不用现成的结果，重新问一次 AI" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask the AI again instead of using the saved answer"
+          }
+        }
+      }
+    },
     "不记录的内容：在访达里复制的文件；密码管理器声明不要记录的内容；超过 20 万字的文字。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -525,6 +558,17 @@
         }
       }
     },
+    "介词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "preposition"
+          }
+        }
+      }
+    },
     "从开启时计时，到期或拔电即结束。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -543,6 +587,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remove from the list"
+          }
+        }
+      }
+    },
+    "代词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pronoun"
           }
         }
       }
@@ -569,13 +624,13 @@
         }
       }
     },
-    "使用时，选中的文字和截图会发给你在这里填的这个服务。" : {
+    "使用时，选中的文字、复制的内容和截图会发给你在这里填的这个服务。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selected text and screenshots you use with AI are sent to the service you enter here."
+            "value" : "Selected text, copied content and screenshots you use with AI are sent to the service you enter here."
           }
         }
       }
@@ -701,13 +756,13 @@
         }
       }
     },
-    "保留已有绑定，再添加一个快捷键或三指轻点" : {
+    "保留已有绑定，再添加一个快捷键、鼠标侧键或三指轻点" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep the existing ones and add another hotkey or three-finger tap"
+            "value" : "Keep the existing ones and add another hotkey, mouse button, or three-finger tap"
           }
         }
       }
@@ -719,6 +774,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifier Key Sides"
+          }
+        }
+      }
+    },
+    "停止朗读" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Reading"
           }
         }
       }
@@ -888,6 +954,17 @@
         }
       }
     },
+    "冠词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "article"
+          }
+        }
+      }
+    },
     "分别设置修饰键使用左侧、右侧或不限" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -954,6 +1031,39 @@
         }
       }
     },
+    "剪贴板里有 %lld 个字，确认后才会发给 AI。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clipboard has %lld characters. Nothing is sent to the AI until you confirm."
+          }
+        }
+      }
+    },
+    "剪贴板里的文字太长（%lld 个字），请缩小范围后再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The text on the clipboard is too long (%lld characters). Copy less and try again."
+          }
+        }
+      }
+    },
+    "副词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "adverb"
+          }
+        }
+      }
+    },
     "动作作用在当前最前面的那个窗口上，窗口在哪块显示器，就在哪块显示器上摆。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -976,6 +1086,17 @@
         }
       }
     },
+    "动词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verb"
+          }
+        }
+      }
+    },
     "勾上后开始记录你复制的内容，只存在本机" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -987,13 +1108,24 @@
         }
       }
     },
-    "区分左右修饰键需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。" : {
+    "区分左右修饰键、识别鼠标按键，都需要“辅助功能”授权。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Telling left and right modifier keys apart needs Accessibility access.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility, then set the hotkey again."
+            "value" : "Telling left and right modifier keys apart and detecting mouse buttons both need Accessibility access."
+          }
+        }
+      }
+    },
+    "区分左右修饰键、识别鼠标按键，都需要“辅助功能”授权。\n请在 系统设置 › 隐私与安全性 › 辅助功能 里打开 Penknife，再设置一次。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telling left and right modifier keys apart and detecting mouse buttons both need Accessibility access.\nTurn on Penknife in System Settings › Privacy & Security › Accessibility, then set the hotkey again."
           }
         }
       }
@@ -1082,6 +1214,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send to another app"
+          }
+        }
+      }
+    },
+    "发给 AI（回车）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send to AI (Return)"
           }
         }
       }
@@ -1229,6 +1372,17 @@
         }
       }
     },
+    "名词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "noun"
+          }
+        }
+      }
+    },
     "后台工具没有回报新状态，请检查登录项后重试。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1273,13 +1427,13 @@
         }
       }
     },
-    "回答出现在文字旁边的小窗口里。可以复制，也可以点“替换原文”或按 ⌘回车，把选中的文字换成回答。小窗口按 Esc 或点右上角关闭。" : {
+    "回答出现在旁边的小窗口里。可以复制，也可以点“替换原文”或按 ⌘回车，把选中的文字换成回答。点小窗口外面或按 Esc 关闭，点图钉可以留住它。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The answer appears in a small window next to the text. Copy it, or click Replace Original or press ⌘Return to swap it in. Press Esc or click the close button to close the window."
+            "value" : "The answer appears in a small window nearby. Copy it, or click Replace Original or press ⌘Return to swap it in. Click outside or press Esc to close the window, or click the pin to keep it open."
           }
         }
       }
@@ -1361,13 +1515,13 @@
         }
       }
     },
-    "在任何软件里选中一段文字，按某条指令的快捷键。" : {
+    "在任何软件里选中一段文字，按某条指令的快捷键。没有选中时，处理你刚复制的文字或图片；复制的文字超过 3000 字，会先让你确认。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Select text in any app and press a command’s hotkey."
+            "value" : "Select text in any app and press a command’s hotkey. With nothing selected, it uses the text or image you just copied, and asks first if the copied text is over 3,000 characters."
           }
         }
       }
@@ -2010,6 +2164,17 @@
         }
       }
     },
+    "已钉住，点外面不会关。再点一下取消" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pinned. Clicking outside won’t close it. Click to unpin"
+          }
+        }
+      }
+    },
     "常用的内容可以按 ⌘P 置顶：置顶的排在最前面，清理旧记录时不会被删。不要的按 ⌘D 删除。" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2175,6 +2340,17 @@
         }
       }
     },
+    "形容词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "adjective"
+          }
+        }
+      }
+    },
     "快捷键打开应用" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2259,6 +2435,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Click the Penknife icon in the menu bar whenever you need it."
+          }
+        }
+      }
+    },
+    "感叹词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "exclamation"
           }
         }
       }
@@ -2637,13 +2824,13 @@
         }
       }
     },
-    "按快捷键或三指轻点，可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。" : {
+    "按快捷键、三指轻点，或把鼠标指针放在这个窗口里按中键、侧键，都可配合 ⌘⌥⌃⇧。按 Esc 取消，按删除键清除此项。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Press a hotkey or tap with three fingers, with ⌘⌥⌃⇧ if you like. Press Esc to cancel or Delete to clear this one."
+            "value" : "Press a hotkey, tap with three fingers, or press the middle or a side mouse button with the pointer in this window, with ⌘⌥⌃⇧ if you like. Press Esc to cancel or Delete to clear this one."
           }
         }
       }
@@ -2670,6 +2857,17 @@
         }
       }
     },
+    "按键、侧键或三指轻点…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press keys, mouse button, or tap…"
+          }
+        }
+      }
+    },
     "按键之后" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2677,17 +2875,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "After a key press"
-          }
-        }
-      }
-    },
-    "按键或三指轻点…" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Press keys or tap…"
           }
         }
       }
@@ -3088,28 +3275,6 @@
         }
       }
     },
-    "无法启动左右修饰键监听，已保留原设置。请重新打开 Penknife 再试。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can’t tell left and right modifier keys apart. Your previous setting was kept. Reopen Penknife and try again."
-          }
-        }
-      }
-    },
-    "无法启动左右修饰键监听，请重新打开 Penknife。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Can’t tell left and right modifier keys apart. Reopen Penknife."
-          }
-        }
-      }
-    },
     "无法启用合盖唤醒" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3183,6 +3348,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Can’t watch for power source changes"
+          }
+        }
+      }
+    },
+    "无法监听这组快捷键，已保留原设置。请重新打开 Penknife 再试。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t listen for this hotkey. Your previous setting was kept. Reopen Penknife and try again."
+          }
+        }
+      }
+    },
+    "无法监听这组快捷键，请重新打开 Penknife。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t listen for this hotkey. Reopen Penknife."
           }
         }
       }
@@ -3414,6 +3601,39 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The exact model name from your provider"
+          }
+        }
+      }
+    },
+    "服务提前断开了连接" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service closed the connection early"
+          }
+        }
+      }
+    },
+    "服务没有写完就停了（%@），可能是内容太长" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The service stopped before finishing (%@). The content may be too long"
+          }
+        }
+      }
+    },
+    "朗读" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Aloud"
           }
         }
       }
@@ -3814,13 +4034,24 @@
         }
       }
     },
-    "没有选中文字" : {
+    "没有选中文字，剪贴板里也没有能用的文字或图片" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No text selected"
+            "value" : "No text is selected, and the clipboard has no usable text or image"
+          }
+        }
+      }
+    },
+    "没有选中文字，系统又不允许 Penknife 读剪贴板。\n可以在 系统设置 › 隐私与安全性 里改。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No text is selected, and macOS doesn’t let Penknife read the clipboard.\nYou can change this in System Settings › Privacy & Security."
           }
         }
       }
@@ -3913,13 +4144,13 @@
         }
       }
     },
-    "添加快捷键或三指轻点" : {
+    "添加快捷键" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a hotkey or three-finger tap"
+            "value" : "Add a hotkey"
           }
         }
       }
@@ -4034,13 +4265,13 @@
         }
       }
     },
-    "点快捷键旁的「＋」可为同一条指令添加其他快捷键或三指轻点。选中的文字会随指令一起发给 AI。" : {
+    "点快捷键旁的「＋」可为同一条指令添加其他快捷键、鼠标侧键或三指轻点。选中的文字会随指令一起发给 AI。" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Click ＋ next to a hotkey to add another hotkey or three-finger tap. The selected text is sent to the AI with the command."
+            "value" : "Click ＋ next to a hotkey to add another hotkey, mouse button, or three-finger tap. The selected text is sent to the AI with the command."
           }
         }
       }
@@ -4606,6 +4837,17 @@
         }
       }
     },
+    "缩写" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "abbreviation"
+          }
+        }
+      }
+    },
     "缩小居中" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4650,6 +4892,17 @@
         }
       }
     },
+    "美 /%@/" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "US /%@/"
+          }
+        }
+      }
+    },
     "翻译" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4690,6 +4943,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Custom"
+          }
+        }
+      }
+    },
+    "英 /%@/" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UK /%@/"
           }
         }
       }
@@ -4914,6 +5178,28 @@
         }
       }
     },
+    "词典里只有原形 %@ 的音标" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dictionary only has the base form, %@"
+          }
+        }
+      }
+    },
+    "误关了不要紧：没选中文字、也没复制新东西时再按一次快捷键，会重新打开上次的回答。每条指令记住最近 5 次，同样的内容不会重复请求；想重新问，点小窗口右上角的箭头。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Closed it by accident? Press the hotkey again with nothing selected or newly copied to reopen the last answer. Each command remembers its last 5 answers, so the same content isn’t sent twice. To ask again, click the arrow at the top right of the window."
+          }
+        }
+      }
+    },
     "说明" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4954,17 +5240,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allow Penknife in Login Items & Extensions."
-          }
-        }
-      }
-    },
-    "请在辅助功能里允许 Penknife 区分左右修饰键。" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allow Penknife in Accessibility to tell left and right modifier keys apart."
           }
         }
       }
@@ -5288,6 +5563,17 @@
         }
       }
     },
+    "连词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conjunction"
+          }
+        }
+      }
+    },
     "退出 Penknife" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5387,6 +5673,17 @@
         }
       }
     },
+    "钉住：点外面时不关" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pin: keep open when you click outside"
+          }
+        }
+      }
+    },
     "键%lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5438,6 +5735,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prevent Sleep"
+          }
+        }
+      }
+    },
+    "限定词" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "determiner"
           }
         }
       }
@@ -5519,6 +5827,39 @@
         }
       }
     },
+    "鼠标中键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Middle Click"
+          }
+        }
+      }
+    },
+    "鼠标前进键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouse Forward"
+          }
+        }
+      }
+    },
+    "鼠标后退键" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouse Back"
+          }
+        }
+      }
+    },
     "鼠标滚轮" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5537,6 +5878,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mouse Clicks"
+          }
+        }
+      }
+    },
+    "鼠标键 %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mouse Button %lld"
           }
         }
       }

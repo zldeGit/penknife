@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import os
 
-/// 仅处理指定了左右位置的键盘快捷键。未命中的按键（含另一侧）原样交给前台应用。
+/// 仅处理指定了左右位置的键盘快捷键，和鼠标中键、侧键。未命中的按键（含另一侧）原样交给前台应用。
 struct SideHotKeyFilter: Sendable {
     enum Result: Equatable {
         case pass, consume, trigger(UInt32)
@@ -13,7 +13,7 @@ struct SideHotKeyFilter: Sendable {
 
     mutating func update(_ bindings: [UInt32: KeyCombo]) {
         routes.removeAll(keepingCapacity: true)
-        for (id, combo) in bindings where !combo.isGesture && combo.hasSideRestrictions {
+        for (id, combo) in bindings where combo.needsEventTap {
             routes[combo.keyCode, default: []].append((id, combo))
         }
     }
@@ -22,10 +22,12 @@ struct SideHotKeyFilter: Sendable {
         type: CGEventType, key: UInt32, flags: CGEventFlags, isRepeat: Bool
     ) -> Result {
         // 松开修饰键后，重复事件和抬键仍跟随最初那次按下；不重复执行动作。
-        if type == .keyUp {
+        if type == .keyUp || type == .otherMouseUp {
             return consumed.remove(key) == nil ? .pass : .consume
         }
-        guard type == .keyDown else { return .pass }
+        // 按住鼠标键移动时，前台应用没收到按下，也不该收到拖动。
+        if type == .otherMouseDragged { return consumed.contains(key) ? .consume : .pass }
+        guard type == .keyDown || type == .otherMouseDown else { return .pass }
         if isRepeat { return consumed.contains(key) ? .consume : .pass }
         consumed.remove(key)
         guard let route = routes[key]?.first(where: { $0.combo.matchesModifiers(flags) }) else {
@@ -47,6 +49,9 @@ final class SideHotKeyTap: @unchecked Sendable {
     init?() {
         let mask = CGEventMask(1) << CGEventType.keyDown.rawValue
             | CGEventMask(1) << CGEventType.keyUp.rawValue
+            | CGEventMask(1) << CGEventType.otherMouseDown.rawValue
+            | CGEventMask(1) << CGEventType.otherMouseDragged.rawValue
+            | CGEventMask(1) << CGEventType.otherMouseUp.rawValue
         guard let port = CGEvent.tapCreate(
             tap: .cgSessionEventTap, place: .tailAppendEventTap, options: .defaultTap,
             eventsOfInterest: mask, callback: sideHotKeyCallback,
@@ -66,7 +71,7 @@ final class SideHotKeyTap: @unchecked Sendable {
             CFRunLoopRun()
             CFRunLoopRemoveSource(loop, source, .commonModes)
         }
-        thread.name = "左右修饰键快捷键"
+        thread.name = "左右修饰键和鼠标按键"
         thread.qualityOfService = .userInteractive
         thread.start()
         ready.wait()
@@ -97,10 +102,25 @@ final class SideHotKeyTap: @unchecked Sendable {
             if let port, CFMachPortIsValid(port) { CGEvent.tapEnable(tap: port, enable: true) }
             return false
         }
-        let key = UInt32(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
-        let flags = event.flags
-        let repeated = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
-        let result = filter.withLock {
+        let key: UInt32
+        var flags = event.flags
+        var repeated = false
+        switch type {
+        case .otherMouseDown, .otherMouseDragged, .otherMouseUp:
+            let button = Int(event.getIntegerValueField(.mouseEventButtonNumber))
+            guard let combo = KeyCombo.mouse(button: button) else { return false }
+            key = combo.keyCode
+            // 鼠标事件里不一定写明修饰键是左边还是右边的，缺的时候补读键位。
+            if type == .otherMouseDown {
+                flags = ShortcutModifier.gestureFlags(flags) {
+                    CGEventSource.keyState(.combinedSessionState, key: $0)
+                }
+            }
+        default:
+            key = UInt32(truncatingIfNeeded: event.getIntegerValueField(.keyboardEventKeycode))
+            repeated = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
+        }
+        let result = filter.withLock { [flags, repeated] in
             $0.handle(type: type, key: key, flags: flags, isRepeat: repeated)
         }
         switch result {

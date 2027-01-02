@@ -32,32 +32,6 @@ final class Screenshot {
     func jpegData(quality: Double) -> Data? {
         bitmap.representation(using: .jpeg, properties: [.compressionFactor: quality])
     }
-
-    /// 发给 AI 用的图片内容：长边超过 1600 像素的先缩小，再压成 JPEG。
-    /// 图越大，上传越慢、AI 处理越贵，而这个尺寸对看清文字和界面已经够用。
-    func dataForAI() -> (data: Data, mimeType: String)? {
-        let longSide = max(cgImage.width, cgImage.height)
-        let limit = 1600
-        var source = cgImage
-        if longSide > limit {
-            let ratio = CGFloat(limit) / CGFloat(longSide)
-            let width = max(1, Int(CGFloat(cgImage.width) * ratio))
-            let height = max(1, Int(CGFloat(cgImage.height) * ratio))
-            if let context = CGContext(
-                data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-            ) {
-                context.interpolationQuality = .high
-                context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
-                source = context.makeImage() ?? cgImage
-            }
-        }
-        guard let data = NSBitmapImageRep(cgImage: source)
-            .representation(using: .jpeg, properties: [.compressionFactor: 0.85])
-        else { return nil }
-        return (data, "image/jpeg")
-    }
 }
 
 /// 按下快捷键时一块屏幕的画面和位置。框选、取色、裁图都只读这一帧。

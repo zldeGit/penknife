@@ -25,6 +25,10 @@ enum AIError: LocalizedError {
     case badURL(String)
     case http(status: Int, body: String)
     case unexpectedResponse(String)
+    /// 还没说“结束”，连接就断了。
+    case interrupted
+    /// 服务说回答没写完就停了，例如到了长度上限。参数是服务给的原因。
+    case cutOff(String)
 
     var errorDescription: String? {
         switch self {
@@ -36,6 +40,10 @@ enum AIError: LocalizedError {
             String(localized: "接口返回了错误（状态码 \(status)）：\(body)")
         case .unexpectedResponse(let body):
             String(localized: "接口返回的内容看不懂：\(body)")
+        case .interrupted:
+            String(localized: "服务提前断开了连接")
+        case .cutOff(let reason):
+            String(localized: "服务没有写完就停了（\(reason)），可能是内容太长")
         }
     }
 }
@@ -95,15 +103,17 @@ enum AIClient {
 
     private static func send(
         _ request: AIRequest, baseURL: String, model: String, apiKey: String, reasoningEffort: String?,
-        onPartial: (@MainActor @Sendable (String) -> Void)?
+        stream: Bool = true, onPartial: (@MainActor @Sendable (String) -> Void)?
     ) async throws -> String {
         let urlRequest = try makeURLRequest(
             request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: reasoningEffort,
-            stream: onPartial != nil
+            stream: stream && onPartial != nil
         )
-        guard let onPartial else {
+        guard stream, let onPartial else {
             let (data, response) = try await URLSession.shared.data(for: urlRequest)
-            return try answer(in: data, response: response)
+            let (text, reason) = try answer(in: data, response: response)
+            if let onPartial { try await checkComplete(text, reason: reason, onPartial: onPartial) }
+            return text
         }
 
         let (bytes, response) = try await URLSession.shared.bytes(for: urlRequest)
@@ -114,13 +124,15 @@ enum AIClient {
             var data = Data()
             for try await byte in bytes { data.append(byte) }
             do {
-                return try answer(in: data, response: response)
+                let (text, reason) = try answer(in: data, response: response)
+                try await checkComplete(text, reason: reason, onPartial: onPartial)
+                return text
             } catch AIError.http(let status, let body)
                 where status == 400 && body.localizedCaseInsensitiveContains("stream") {
                 // 服务明说不接受 stream 这个参数，按一次性返回的方式再试。
                 return try await send(
                     request, baseURL: baseURL, model: model, apiKey: apiKey, reasoningEffort: reasoningEffort,
-                    onPartial: nil
+                    stream: false, onPartial: onPartial
                 )
             }
         }
@@ -136,11 +148,27 @@ enum AIClient {
                 await onPartial(parser.text)
             }
         }
-        return parser.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = parser.text.trimmingCharacters(in: .whitespacesAndNewlines)
+        // 有的服务不发 [DONE]，有的不给结束原因。两样都没有，才是中途断了。
+        guard parser.isFinished || parser.finishReason != nil else {
+            await onPartial(text)
+            throw AIError.interrupted
+        }
+        try await checkComplete(text, reason: parser.finishReason, onPartial: onPartial)
+        return text
     }
 
-    /// 从一次性返回的内容里取出回答。
-    private static func answer(in data: Data, response: URLResponse) throws -> String {
+    /// 服务说没写完就停了时，先把已有的文字交出去给用户看，再报错，不当成完整的回答。
+    private static func checkComplete(
+        _ text: String, reason: String?, onPartial: @MainActor @Sendable (String) -> Void
+    ) async throws {
+        guard let reason, ["length", "content_filter"].contains(reason) else { return }
+        await onPartial(text)
+        throw AIError.cutOff(reason)
+    }
+
+    /// 从一次性返回的内容里取出回答，和服务给的结束原因。
+    private static func answer(in data: Data, response: URLResponse) throws -> (text: String, reason: String?) {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200..<300).contains(status) else {
             throw AIError.http(status: status, body: snippet(data))
@@ -152,12 +180,13 @@ enum AIClient {
             throw AIError.unexpectedResponse(snippet(data))
         }
         // 回答通常是一段字符串；个别服务会拆成几段，这里把其中的文字拼起来。
+        let reason = choices.first?["finish_reason"] as? String
         if let content = message["content"] as? String {
-            return content.trimmingCharacters(in: .whitespacesAndNewlines)
+            return (content.trimmingCharacters(in: .whitespacesAndNewlines), reason)
         }
         if let parts = message["content"] as? [[String: Any]] {
-            return parts.compactMap { $0["text"] as? String }.joined()
-                .trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = parts.compactMap { $0["text"] as? String }.joined()
+            return (text.trimmingCharacters(in: .whitespacesAndNewlines), reason)
         }
         throw AIError.unexpectedResponse(snippet(data))
     }
@@ -231,6 +260,8 @@ struct AIStreamParser {
     /// 到目前为止收到的全部文字，开头的空白已去掉。
     private(set) var text = ""
     private(set) var isFinished = false
+    /// 服务给的结束原因：stop 是正常写完，length 是到了长度上限。还没给时为 nil。
+    private(set) var finishReason: String?
 
     /// 处理一行。返回 true 表示有新内容，或者已经结束。
     mutating func consume(_ line: String) throws -> Bool {
@@ -248,8 +279,11 @@ struct AIStreamParser {
             let message = (error as? [String: Any])?["message"] as? String
             throw AIError.unexpectedResponse(message ?? String(payload.prefix(600)))
         }
-        guard let choices = object["choices"] as? [[String: Any]],
-              let delta = choices.first?["delta"] as? [String: Any],
+        let choices = object["choices"] as? [[String: Any]]
+        if let reason = choices?.first?["finish_reason"] as? String, !reason.isEmpty {
+            finishReason = reason
+        }
+        guard let delta = choices?.first?["delta"] as? [String: Any],
               let piece = delta["content"] as? String, !piece.isEmpty
         else { return false }
         text += piece

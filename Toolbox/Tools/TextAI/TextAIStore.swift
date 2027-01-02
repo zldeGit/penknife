@@ -30,14 +30,14 @@ final class TextAIStore {
     private(set) var isTesting = false
     private(set) var testResult: TestResult?
 
-    /// 每条指令上一次开出来的结果小窗口。
-    @ObservationIgnored private var panels: [UUID: ResultPanel] = [:]
     /// 正在取选中文字的指令。
     @ObservationIgnored private var reading: Set<UUID> = []
     @ObservationIgnored private var saveTask: Task<Void, Never>?
 
     /// 一次最多发这么多字给 AI。不小心全选了一整篇长文档再按快捷键时，拦下来，免得白花钱。
     private static let maxCharacters = 30000
+    /// 剪贴板里的文字超过这么多，先让用户点一下再发。主动选中的文字不用确认。
+    private static let confirmAbove = 3000
 
     private var settings: AISettings { AISettings.shared }
 
@@ -95,7 +95,8 @@ final class TextAIStore {
         if let registration = registrations.removeValue(forKey: id) {
             HotKeyCenter.shared.unregister(registration)
         }
-        panels.removeValue(forKey: id)?.close()
+        ResultPanel.closeAll(command: id, includingPinned: true)
+        AIAnswers.shared.forget(command: id)
         settings.commands.removeAll { $0.id == id }
         saveNow()
         for command in orderedCommands where command.combo != nil { register(command) }
@@ -234,7 +235,10 @@ final class TextAIStore {
 
     // MARK: - 选中文字后触发
 
-    /// 用户按下了某条指令的快捷键：取出选中的文字，交给 AI，回答显示在文字旁边的小窗口里。
+    /// 用户按下了某条指令的快捷键：找到要处理的内容，交给 AI，回答显示在旁边的小窗口里。
+    ///
+    /// 内容按这个顺序找：选中的文字；从上次处理到现在没复制过新东西，就重新打开上次的；刚复制的文字或图片。
+    /// 中间那一步是为了误关之后能找回来：点空白处关掉小窗口时，原来的选中往往也没了。
     private func trigger(_ id: UUID) {
         guard let command = settings.commands.first(where: { $0.id == id }) else { return }
 
@@ -256,30 +260,81 @@ final class TextAIStore {
             return
         }
 
-        // 连按的处理分两段：
-        // 1. 还在取选中文字时再按，直接忽略，免得同时替用户按两次 ⌘C。
-        // 2. 取到文字后，先关掉这条指令上一次开的小窗口（不管它答完没有）再开新的。
-        //    这样同一条指令在屏幕上始终只有一个小窗口，不会越按越多。
+        // 还在取选中文字时再按，直接忽略，免得同时替用户按两次 ⌘C。
         guard !reading.contains(id) else { return }
         reading.insert(id)
 
         Task {
             defer { reading.remove(id) }
-            guard let selection = await SelectedText.read() else {
-                Toast.show("没有选中文字")
-                return
+            let pasteboard = NSPasteboard.general
+            // 结果小窗口开着时，按键归它，⌘C 到不了用户的应用。先把按键还回去再取文字。
+            let front = ResultPanel.withKeyboard
+            if let front {
+                front.releaseKeyboard()
+                try? await Task.sleep(for: .milliseconds(150))
             }
-            guard selection.text.count <= Self.maxCharacters else {
-                Toast.show("选中的文字太长（\(selection.text.count) 个字），请缩小范围后再试。", seconds: 4)
-                return
+            defer {
+                // 这次没有打开新窗口的话，按键还给它，Esc 才继续有用。
+                // 打开了就不能还：新窗口特意没拿按键，还回去会让用户的输入框失焦，丢掉选中。
+                if let front, front.isOpen, ResultPanel.withKeyboard == nil, !ResultPanel.isBorrowingKeys {
+                    front.bringToFront()
+                }
             }
-            panels[id]?.close()
-            panels[id] = AIRunner.run(
-                title: command.name,
-                request: AIRequest(prompt: command.prompt, text: selection.text),
-                near: selection.bounds,
-                allowReplace: true
-            )
+            // 反应慢的应用晚交出选中的文字时，把已经打开的窗口换成它的。
+            let selection = await SelectedText.read { self.run(command, on: $0) }
+
+            if let selection {
+                run(command, on: selection)
+            } else if let input = AIAnswers.shared.lastInput(command: id, changeCount: pasteboard.changeCount) {
+                AIRunner.run(command, on: input, title: String(localized: "\(command.name) · 上次"), near: nil)
+            } else {
+                runOnClipboard(command, pasteboard)
+            }
         }
+    }
+
+    private func run(_ command: AICommand, on selection: SelectedText.Selection) {
+        guard selection.text.count <= Self.maxCharacters else {
+            Toast.show("选中的文字太长（\(selection.text.count) 个字），请缩小范围后再试。", seconds: 4)
+            return
+        }
+        AIRunner.run(
+            command, on: .text(selection.text), title: command.name, near: selection.bounds, allowReplace: true
+        )
+    }
+
+    private func runOnClipboard(_ command: AICommand, _ pasteboard: NSPasteboard) {
+        guard pasteboard.accessBehavior != .alwaysDeny else {
+            Toast.show("没有选中文字，系统又不允许 Penknife 读剪贴板。\n可以在 系统设置 › 隐私与安全性 里改。", seconds: 4)
+            return
+        }
+        // 密码管理器声明了"别拿去用"的内容，不发给 AI。
+        let content = PasteboardGuard.isPrivate(pasteboard) ? nil : PasteboardContent.read(pasteboard)
+        let input: AIInput
+        switch content {
+        case .text(let text):
+            guard text.count <= Self.maxCharacters else {
+                Toast.show("剪贴板里的文字太长（\(text.count) 个字），请缩小范围后再试。", seconds: 4)
+                return
+            }
+            input = .text(text)
+        case .image(let data):
+            let fingerprint = ImageForAI.fingerprint(data)
+            if let known = AIAnswers.shared.image(fingerprint: fingerprint) {
+                input = known
+            } else if let jpeg = ImageForAI.jpeg(from: data) {
+                input = .image(fingerprint: fingerprint, jpeg: jpeg)
+            } else {
+                Toast.show("这张图没法转成能发送的格式", seconds: 3)
+                return
+            }
+        case nil:
+            Toast.show("没有选中文字，剪贴板里也没有能用的文字或图片", seconds: 2.5)
+            return
+        }
+        AIRunner.run(
+            command, on: input, title: String(localized: "\(command.name) · 剪贴板"), near: nil,
+            confirmAbove: Self.confirmAbove
+        )
     }
 }

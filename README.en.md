@@ -28,7 +28,7 @@ Clipboard history recognizes timestamps, JSON, Base64, URL-encoded text and JWTs
 
 <img src="docs/images/ai.en.png" width="760" alt="Selected English text with its translation in a small window next to it">
 
-Select text in any app and press a hotkey to translate, polish, explain or summarize it. The answer appears as it’s written, and ⌘Return replaces the original. It uses your own AI service, and you can add your own commands.
+Select text in any app and press a hotkey to translate, polish, explain or summarize it. The answer appears as it’s written, and ⌘Return replaces the original. With nothing selected, it uses the text or image you just copied. Translations can be read aloud, and single English words come with their pronunciation. It uses your own AI service, and you can add your own commands.
 
 The images use demo data.
 
@@ -44,7 +44,7 @@ The images use demo data.
 | <img src="docs/images/tool-input.png" width="32" alt=""> | **Keyboard & Mouse** | Trackpad palm guard, reversed mouse wheel (trackpad unchanged), click feedback, keystroke display, modifier keys per app (for example, swap Option and Command only in a remote desktop) |
 | <img src="docs/images/tool-sleep.png" width="32" alt=""> | **Prevent Sleep** | Keeps your Mac awake on power, with separate options for lid open and closed, and an optional timer |
 
-Hotkeys can also be a three-finger tap on a trackpad, and can tell left and right modifier keys apart.
+Hotkeys can also be a middle or side mouse button or a three-finger tap on a trackpad, and can tell left and right modifier keys apart.
 
 ## Install
 
@@ -99,7 +99,7 @@ Each one is needed only for the features listed:
 
 ## Known limitations
 
-- Three-finger tap, the palm guard and staying awake with the lid closed rely on system interfaces that Apple doesn’t officially support. They may break after a macOS update, and they rule out the App Store.
+- Three-finger tap, the palm guard, word pronunciations and staying awake with the lid closed rely on system interfaces that Apple doesn’t officially support. They may break after a macOS update, and they rule out the App Store.
 - The palm guard and lid-closed mode haven’t been tested on many Mac models. Reports are welcome.
 - Code comments, logs and most project documents are in Chinese.
 

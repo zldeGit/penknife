@@ -11,6 +11,7 @@ struct SideHotKeyTests {
         checkRouting(.control, controlKey, .maskControl, NX_DEVICELCTLKEYMASK, NX_DEVICERCTLKEYMASK)
         checkRouting(.option, optionKey, .maskAlternate, NX_DEVICELALTKEYMASK, NX_DEVICERALTKEYMASK)
         checkRouting(.shift, shiftKey, .maskShift, NX_DEVICELSHIFTKEYMASK, NX_DEVICERSHIFTKEYMASK)
+        checkMouse()
         checkGesture()
         checkOwner()
         print("SideHotKeyTests passed")
@@ -51,6 +52,35 @@ struct SideHotKeyTests {
         precondition(send(.keyDown, r) == .pass)
         filter.update([3: any])
         precondition(send(.keyDown, l) == .pass)
+    }
+
+    static func checkMouse() {
+        // 左键、右键不能当快捷键；中键和侧键单独就能用。
+        precondition(KeyCombo.mouse(button: 0) == nil && KeyCombo.mouse(button: 1) == nil)
+        let back = KeyCombo.mouse(button: 3)!
+        let commandBack = KeyCombo.mouse(button: 3, modifiers: UInt32(cmdKey))!
+        precondition(back.isValid && back.needsEventTap && back.mouseButton == 3 && !back.overlaps(commandBack))
+        precondition(KeyCombo(keyCode: UInt32(kVK_ANSI_A), modifiers: 0).mouseButton == nil)
+        let saved = try! JSONDecoder().decode(KeyCombo.self, from: JSONEncoder().encode(commandBack))
+        precondition(saved == commandBack)
+
+        var filter = SideHotKeyFilter()
+        func send(_ type: CGEventType, _ combo: KeyCombo, _ flags: CGEventFlags = []) -> SideHotKeyFilter.Result {
+            filter.handle(type: type, key: combo.keyCode, flags: flags, isRepeat: false)
+        }
+        filter.update([1: back, 2: commandBack.withSide(.right, for: .command)])
+        // 按下执行一次，之后的拖动和松开都不交给前台应用。
+        precondition(send(.otherMouseDown, back) == .trigger(1))
+        precondition(send(.otherMouseDragged, back) == .consume)
+        precondition(send(.otherMouseUp, back) == .consume)
+        precondition(send(.otherMouseDragged, back) == .pass && send(.otherMouseUp, back) == .pass)
+        // 修饰键对不上、没绑定的键，照常交给前台应用。
+        let right = CGEventFlags(rawValue: CGEventFlags.maskCommand.rawValue | UInt64(NX_DEVICERCMDKEYMASK))
+        precondition(send(.otherMouseDown, back, right) == .trigger(2))
+        precondition(send(.otherMouseDown, back, .maskShift) == .pass)
+        precondition(send(.otherMouseDown, KeyCombo.mouse(button: 2)!) == .pass)
+        filter.update([:])
+        precondition(send(.otherMouseDown, back) == .pass)
     }
 
     static func checkGesture() {

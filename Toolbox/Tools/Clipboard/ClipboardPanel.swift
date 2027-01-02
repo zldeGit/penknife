@@ -148,11 +148,7 @@ final class ClipboardPanel {
         guard let text = item.text else { return }
         let frame = panel?.frame
         close()
-        AIRunner.run(
-            title: command.name,
-            request: AIRequest(prompt: command.prompt, text: text),
-            near: frame
-        )
+        AIRunner.run(command, on: .text(text), title: command.name, near: frame)
     }
 }
 
